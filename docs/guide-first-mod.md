@@ -26,7 +26,7 @@ Claude asks what the mod should do, one or two questions at a time. Answer in yo
 
 > I want to see how much money V has, in a corner of the screen, all the time.
 
-It may ask more: when it should show, whether it's just for you or to share on Nexus. Then it says the mod back in one sentence, such as "A small widget in the top right corner that always shows V's money", and waits for your yes. If it's not what you meant, say so: nothing is built until you agree.
+It may ask more: when it should show, whether it's just for you or to share on Nexus. Then it says the mod back in one sentence, such as "A small window at the right of the screen, under the quest tracker, that always shows V's money", and waits for your yes. If it's not what you meant, say so: nothing is built until you agree.
 
 ## Step 2: It checks the tools and picks the kind of mod
 
@@ -63,7 +63,7 @@ Before writing the code, Claude looks up the game functions it needs, so it uses
 
 With **Hot reload** on, REDnode loads the package as soon as the files are written. Claude then checks its own work: that the package runs, that it logged no errors, and often a screenshot of the game. It tells you what it checked, and what to look at:
 
-> Look at the top right corner: it should show your money, such as "€$ 12,345".
+> Look at the right of the screen, under the quest tracker: it should show your money, such as "€$ 12,345".
 
 Look, and say what you see. If something's off, say that in plain words:
 

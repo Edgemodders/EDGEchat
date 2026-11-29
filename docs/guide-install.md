@@ -92,7 +92,7 @@ The `rednode` connection only works while the game runs, and you allow it once f
 2. Press **F10** to open REDnode's launcher. At the bottom left, open the **REDNODE** tab. Press the gear at the right of the **Theme** row: the Settings panel slides out.
 3. Switch **MCP server** on. While you're there, switch **Hot reload** on too (lesson 2 uses it). Close the launcher with **F10**.
 4. In Claude Code, type `/mcp`. Pick `plugin:edge:rednode` and choose **Authenticate**.
-5. Your browser opens a page titled **Approve in Cyberpunk 2077**, showing a code. In the game, a **Connect** window shows a code too. Check that the two match.
+5. Your browser opens a page titled **Approve in Cyberpunk 2077**, showing a code. In the game, REDnode's **Connect** window, titled **An assistant asks to connect**, names Claude Code and shows a code too. Check that the two match.
 6. Press **F10**, then **Allow** in the Connect window. Back in Claude Code, `/mcp` shows `plugin:edge:rednode` connected.
 
 You stay signed in, also after the game restarts. REDnode's Settings panel lists Claude Code under **Connected assistants**; **Revoke** there takes the access back.
