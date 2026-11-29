@@ -16,7 +16,7 @@ With the rename, write the section's **Nexus summary** under its heading: an HTM
 
 - The EDGEmodders wiki in `edge-tools` is copied again after the 0.2.1 release: its EDGEchat section and the EDGEfab, EDGEhack and EDGEquest pages say they are part of EDGEchat now.
 - `/edge:continue` names REDagent 0.4.6, its first release with the **VS Code** button.
-- edgedeck-mcp 0.34.3, which fixes unpacking after EDGEdeck updated in the background and a double space in the FOMOD installer's messages.
+- edgedeck-mcp 0.34.4, from EDGEdeck's releases 0.34.2 to 0.34.4 (their fixes are in [EDGEdeck's changelog](https://github.com/Edgemodders/EDGEdeck/blob/main/CHANGELOG.md); among them, files a mod ships under `r6\storages` are placed again).
 
 ## 0.2.1 (2026-11-25)
 
