@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgefab/add-to-project.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgefab/add-to-project.html (reviewed 2026-11-17) -->
+<!-- Copied from EDGEweb's docs/wiki/edgefab/add-to-project.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgefab/add-to-project.html (reviewed 2026-11-26) -->
 
 # Add to Project
 
@@ -12,7 +12,7 @@
 | [Collision](https://edgemodders.ai/wiki/edgefab/add-to-project.html#collision) | How the prop is solid |
 | [Into the game](https://edgemodders.ai/wiki/edgefab/add-to-project.html#into-the-game) | Pack, then place |
 | [Changing a prop that's already in](https://edgemodders.ai/wiki/edgefab/add-to-project.html#changing-a-prop-thats-already-in) | |
-| [Game materials on a part](https://edgemodders.ai/wiki/edgefab/add-to-project.html#game-materials-on-a-part) | By asking Claude, for now |
+| [Game materials on a part](https://edgemodders.ai/wiki/edgefab/add-to-project.html#game-materials-on-a-part) | Through EDGEmat, or by asking Claude |
 
 ## How
 

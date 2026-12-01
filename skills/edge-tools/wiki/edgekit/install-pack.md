@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgekit/install-pack.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgekit/install-pack.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/edgekit/install-pack.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgekit/install-pack.html (reviewed 2026-11-26) -->
 
 # Install the EDGEkit extension pack
 
@@ -24,12 +24,13 @@ The EDGEkit extension pack is one extension that installs the published EDGE ext
 | [EDGEmat](https://edgemodders.ai/wiki/edgemat/) | The material editor: find a garment's materials, recolor them, make new ones from your words | Yes | Yes |
 | [EDGEwave](https://edgemodders.ai/wiki/edgewave/) | The sound studio: edit, mix and re-voice the game's sounds | Yes | Yes |
 | [EDGEquest](https://edgemodders.ai/wiki/edgequest/) | The quest maker: read the game's quests, write your own | Yes | Yes |
-| [EDGEhack](https://edgemodders.ai/wiki/edgehack/) | The quickhack editor | Not yet: see [Install and set up EDGEhack](https://edgemodders.ai/wiki/edgehack/install.html) | Yes |
+| [EDGEhack](https://edgemodders.ai/wiki/edgehack/) | The quickhack editor | Yes (from pack 0.7.1) | Yes |
+| [EDGEfab](https://edgemodders.ai/wiki/edgefab/) | The asset maker: props from a 3D model or your words | Yes | Yes |
 | [REDsave](https://edgemodders.github.io/REDsave/) | The save game manager | Yes | Yes |
 | REDnode HUD | A dark theme in the EDGE house style | Yes | Yes |
 | Redscript IDE, by jac3km4 | Language support for redscript, the game's scripting language | Yes | No |
 
-The two editors get their extensions from different places: VS Code from Microsoft's Marketplace, VSCodium from [Open VSX](https://open-vsx.org/). The pack lists only what each place has. EDGEhack isn't on the Marketplace yet, and Redscript IDE isn't on Open VSX.
+The two editors get their extensions from different places: VS Code from Microsoft's Marketplace, VSCodium from [Open VSX](https://open-vsx.org/). The pack lists only what each place has: Redscript IDE isn't on Open VSX.
 
 New EDGE tools join the pack as they are published. If you installed an older pack, your editor updates it and installs what was added.
 
@@ -41,7 +42,7 @@ New EDGE tools join the pack as they are published. If you installed an older pa
 2. Search for **EDGEkit** and pick the one published by Edgemodders (id `edgemodders.edgekit`).
 3. Press **Install**. VS Code installs the pack and every extension in it.
 
-When it finishes, each tool has its own icon in the activity bar, the strip down the left edge of the window: REDcode, EDGEdeck, EDGEmat, EDGEwave, EDGEquest and REDsave.
+When it finishes, each tool has its own icon in the activity bar, the strip down the left edge of the window: REDcode, EDGEdeck, EDGEmat, EDGEwave, EDGEquest, EDGEhack, EDGEfab and REDsave.
 
 Or install it from a terminal:
 
@@ -65,11 +66,12 @@ The pack installs the extensions; each still has its own first steps.
 | EDGEwave | Needs REDcode set up and a REDcode project. See [Install and set up EDGEwave](https://edgemodders.ai/wiki/edgewave/install.html) |
 | EDGEquest | See [Install and set up EDGEquest](https://edgemodders.ai/wiki/edgequest/install.html) |
 | EDGEhack | Needs REDcode set up. See [Install and set up EDGEhack](https://edgemodders.ai/wiki/edgehack/install.html) |
+| EDGEfab | Needs Windows x64. A Tripo key only to make props from words. See [Install EDGEfab](https://edgemodders.ai/wiki/edgefab/install.html) |
 | REDnode HUD | Optional: pick it with **Preferences: Color Theme** |
 
 ## Updates
 
-Each extension updates itself, as VS Code extensions normally do. When a new EDGE tool is published, a new version of the pack adds it. The latest pack is 0.6.0 (2026-11-12).
+Each extension updates itself, as VS Code extensions normally do. When a new EDGE tool is published, a new version of the pack adds it. The latest pack is 0.7.1 (2026-11-20): 0.7.0 added EDGEfab, and 0.7.1 EDGEhack in VS Code.
 
 ## Uninstalling
 

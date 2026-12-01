@@ -1,15 +1,15 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedir/adjust.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedir/adjust.html (reviewed 2026-11-21) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedir/adjust.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedir/adjust.html (reviewed 2026-11-27) -->
 
 # Adjusting and pins
 
 **EDGEdir is not released yet.** This page describes what is built on its `main`, for review before the first release; see the [Overview](https://edgemodders.ai/wiki/edgedir/) for what has been tested.
 
-The 3D preview is good for timing. Where people should stand is easier to judge in the place itself. EDGE Director lets you put that right while you stand there: each change is saved into the scene's file at once, and the scene open in VS Code follows.
+The 3D preview is good for timing. Where people should stand is easier to judge in the place itself. EDGEdirector lets you put that right while you stand there: each change is saved into the scene's file at once, and the scene open in VS Code follows.
 
-**Untested in the game**, like most of EDGE Director; its steps passed by script against a stand-in for the game. Moving a person while they play an animation is one of the things the first tests must show.
+**Untested in the game**, like most of EDGEdirector; its steps passed by script against a stand-in for the game. **Known not to work yet:** REDnode found in the game on 2026-11-27 that a person cannot be moved while they play an animation. So **Move to V**, the nudges and the turns do not move an actor who is playing; the change is still saved to the scene, and the actor stands there at the next **Play**. Moving them at once is to be rebuilt as stop, move, play again.
 
-(Screenshot on the wiki, "Adjust and Pins in EDGE Director": EDGE Director's window with an actor chosen: the header says the scene is at the pin Stairs; Adjust shows the actor's mark with Move to V, Left, Right, Forward, Back and the two Turn buttons; Pins lists two pins with what follows each, their distance, and Go There, the actor Here, Scene Here, Drop Again and Remove.)
+(Screenshot on the wiki, "Adjust and Pins in EDGEdirector": EDGEdirector's window with an actor chosen: the header says the scene is at the pin Stairs; Adjust shows the actor's mark with Move to V, Left, Right, Forward, Back and the two Turn buttons; Pins lists two pins with what follows each, their distance, and Go There, the actor Here, Scene Here, Drop Again and Remove.)
 
 | On this page | |
 |---|---|
@@ -29,9 +29,9 @@ Choose an actor: click their name at the left of the strip, or their row in **Ca
 | **Left**, **Right**, **Forward**, **Back** | Moves the mark 10 cm |
 | **Turn -15**, **Turn +15** | Turns them 15 degrees |
 
-An actor who is in the game moves at once and plays on. With nothing playing, the mark still changes in the file.
+The mark changes in the scene's file at once, playing or not. An actor who is playing in the game is meant to move at once and play on; as said above, that does not work yet, and they stand at the new mark from the next **Play**.
 
-(Screenshot on the wiki, "Moving an actor in the game": The game with a scene playing: an actor with a pin of their name over them, standing where V stood a moment ago, and EDGE Director's Adjust section with Move to V beside them.)
+(Screenshot on the wiki, "Moving an actor in the game": The game with a scene playing: an actor with a pin of their name over them, standing where V stood a moment ago, and EDGEdirector's Adjust section with Move to V beside them.)
 
 Two cases where it says no:
 
@@ -66,14 +66,14 @@ For each pin:
 | **Go There** | Puts V at the pin |
 | The chosen actor's name and **Here** | That actor stands at this pin, and follows it. Choose an actor first |
 | **Scene Here** | The scene's place is this pin, and follows it |
-| **Drop Again** | Moves the pin to where V stands now. Whatever follows it moves with it: an actor in the game at once |
+| **Drop Again** | Moves the pin to where V stands now. Whatever follows it moves with it in the scene's file; an actor who is playing in the game stands there from the next **Play** (see the note at the top) |
 | **Remove** | Takes the pin away. What followed it stays where it is |
 
 **Following** is the point of a pin. An actor "at the pin Doorway" keeps standing at that pin when you move it, in the game and in the file. A mark you nudge or type by hand lets go of its pin.
 
 An actor can stand at a pin only in a scene that has a place: at a pin, at a spot (**The Scene Is Here**), or on a set. In a scene that plays in front of V, places in the world mean nothing, and the window says so.
 
-(Screenshot on the wiki, "A scene's pins in the world": The game with two of the scene's pins standing in the world with their names over them, an actor standing at one, and EDGE Director's Pins section beside them.)
+(Screenshot on the wiki, "A scene's pins in the world": The game with two of the scene's pins standing in the world with their names over them, an actor standing at one, and EDGEdirector's Pins section beside them.)
 
 ## Pins in VS Code
 
@@ -100,8 +100,8 @@ There is one scene file, and both tools change it.
 
 | When | What happens |
 |---|---|
-| EDGE Director changes a scene that is open and saved in VS Code | The editor shows the change by itself |
-| The scene has unsaved changes in VS Code | EDGE Director shows a yellow box within a few seconds. Its own **Play** still plays the scene, as it was last saved; its Adjust and Pins buttons and The Scene Is Here are off until you save. So neither tool overwrites the other. (**Play in Game** in VS Code plays the unsaved changes: see [Playing in the game](https://edgemodders.ai/wiki/edgedir/director.html#play-in-game-from-vs-code)) |
-| VS Code is closed | EDGE Director changes the file; VS Code sees it when it next opens the scene |
+| EDGEdirector changes a scene that is open and saved in VS Code | The editor shows the change by itself |
+| The scene has unsaved changes in VS Code | EDGEdirector shows a yellow box within a few seconds. Its own **Play** still plays the scene, as it was last saved; its Adjust and Pins buttons and The Scene Is Here are off until you save. So neither tool overwrites the other. (**Play in Game** in VS Code plays the unsaved changes: see [Playing in the game](https://edgemodders.ai/wiki/edgedir/director.html#play-in-game-from-vs-code)) |
+| VS Code is closed | EDGEdirector changes the file; VS Code sees it when it next opens the scene |
 
-Against a stand-in for the game, a test by script showed both on 2026-11-21: a change made in EDGE Director's window appeared in the open, saved editor with no click and left the tab saved, and **Ctrl+Z** there took it back. Not checked in the game yet.
+Against a stand-in for the game, a test by script showed both on 2026-11-21: a change made in EDGEdirector's window appeared in the open, saved editor with no click and left the tab saved, and **Ctrl+Z** there took it back. Not checked in the game yet.

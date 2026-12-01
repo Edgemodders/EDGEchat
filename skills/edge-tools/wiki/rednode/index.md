@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/index.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/ (reviewed 2026-11-25) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/index.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/ (reviewed 2026-11-30) -->
 
 # REDnode
 
@@ -28,7 +28,7 @@ Anything REDnode runs is called a **package**. There are two kinds, and one pack
 | [What you need](https://edgemodders.ai/wiki/rednode/#what-you-need) | The short list |
 | [How it fits into EDGE](https://edgemodders.ai/wiki/rednode/#how-it-fits-into-edge) | REDnode beside the other toolkits |
 | [Status](https://edgemodders.ai/wiki/rednode/#status) | The current release, and what comes next |
-| [Optional packs](https://edgemodders.ai/wiki/rednode/#optional-packs) | UI Tools, Admin Tools, Sound Tools |
+| [Optional packs](https://edgemodders.ai/wiki/rednode/#optional-packs) | UI Tools, Admin Tools, Sound Tools, Proton Tools, Mod Editor |
 | [In this section](https://edgemodders.ai/wiki/rednode/#in-this-section) | Every page, for players and for mod makers |
 | [What works today](https://edgemodders.ai/wiki/rednode/#what-works-today) | Each part, and whether it passed its test in the game |
 
@@ -58,7 +58,7 @@ Three things hold for every package:
 
 | You need | Notes |
 |---|---|
-| Cyberpunk 2077 on Windows, game version 2.5 | For a game kept on 2.31, an older REDnode works: see [Install](https://edgemodders.ai/wiki/rednode/install.html) |
+| Cyberpunk 2077 on Windows, game version 2.5 | For a game kept on 2.31, an older REDnode works: see [Install](https://edgemodders.ai/wiki/rednode/install.html). On Linux, REDnode runs under Steam's Proton: see [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html) |
 | RED4ext and redscript | Two free frameworks most modded games already have. RED4ext loads REDnode into the game |
 | About 16 GB of RAM | The game takes most of it. REDnode adds roughly 60 to 100 MB for each open window |
 
@@ -79,7 +79,7 @@ REDnode is the **Run** stage of the EDGE platform.
 
 ## Status
 
-**Released.** The current version is **0.73.1** (2026-11-25), for **game version 2.5**. For a game kept on 2.31, use REDnode 0.37.0, the last release for it.
+**Released.** The current version is **0.81.0** (2026-11-30), for **game version 2.5**. For a game kept on 2.31, use REDnode 0.37.0, the last release for it.
 
 Get it from [Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/35419) or [REDnode's releases](https://github.com/Edgemodders/REDnode/releases) on GitHub, then follow [Install and set up](https://edgemodders.ai/wiki/rednode/install.html).
 
@@ -87,21 +87,23 @@ REDnode is still young. "Passed in game" on these pages means the developer test
 
 | | |
 |---|---|
-| **New in the latest releases** | Mods hear fights: V entering and leaving combat, and every person downed with their faction and whether V did it; people you spawn stand on the ground, so their animations don't float; rays and picks that see the objects EDGEbuilder bakes; a list of every mod that provides a role; mods choosing REDagent's model, or an answer with no tools (0.73.1). Scenes loaded only in part (only their people, or without some objects), tools on your PC that call a mod's functions once you allow them, pins that keep their id and the way V faced, tooltips on the buttons and switches Node mods build, and the overlay's cursor following the pointer in a windowed game (0.70.0). A switch that hides all of REDnode, HUD widgets too, when you click in the game (0.69.0). A dropdown for the windows Node mods build and for pages, each app's version beside its title, and a Mod log you can resize (0.68.2). A key of your own for any app, and REDnode stepping aside in the pause menu (0.67.3). You choose which mods may call another mod's tools (0.67.3). Mods can set the weather and animate the people they spawn (0.67.3). A **Pins** window, a filter box in the launcher, and the controller in mods (0.65.3). [EDGEhack](https://edgemodders.ai/wiki/edgehack/assistants.html)'s quickhack tools for REDagent (0.65.3) |
-| **Coming next** (agreed, not built yet) | A scene spike for EDGEdir: people walking between workspots, and a copy of V as an actor |
+| **New in the latest releases** | Two new optional packs, [Mod Editor](https://edgemodders.ai/wiki/rednode/mod-editor.html) and [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html), and **Edit** in the Mod Manager to open a mod in an editor; far fewer overlay processes under Proton on Linux, and Get REDbridge working there; the Console resizable, asking before it closes with TweakDB changes in place; a click on a package's name in the launcher closes the launcher, and a package you switch on takes the keyboard; mods reading a skeleton's live pose and playing workspots on V; Claude Code reading where each window is on screen (0.81.0). A launcher switch that loads saves made with mods with no Mod Verification popup, and scene loads that read EDGEbuilder's scene format 3 (0.75.0). Mods hear fights: V entering and leaving combat, and every person downed with their faction and whether V did it; people you spawn stand on the ground, so their animations don't float; rays and picks that see the objects EDGEbuilder bakes; a list of every mod that provides a role; mods choosing REDagent's model, or an answer with no tools (0.73.1). Scenes loaded only in part (only their people, or without some objects), tools on your PC that call a mod's functions once you allow them, pins that keep their id and the way V faced, tooltips on the buttons and switches Node mods build, and the overlay's cursor following the pointer in a windowed game (0.70.0). A switch that hides all of REDnode, HUD widgets too, when you click in the game (0.69.0). A dropdown for the windows Node mods build and for pages, each app's version beside its title, and a Mod log you can resize (0.68.2). A key of your own for any app, and REDnode stepping aside in the pause menu (0.67.3). You choose which mods may call another mod's tools (0.67.3). Mods can set the weather and animate the people they spawn (0.67.3). A **Pins** window, a filter box in the launcher, and the controller in mods (0.65.3). [EDGEhack](https://edgemodders.ai/wiki/edgehack/assistants.html)'s quickhack tools for REDagent (0.65.3) |
+| **Coming next** (agreed, not released yet) | The Mod Editor's API Docs window and completion as you type (planned). A scene spike for EDGEdir, built and waiting for its in-game test: people walking between workspots, and a copy of V as an actor |
 | **Planned** | Clicks and typing on panels the game draws itself. HDR, frame generation and ultrawide screens. TweakDB without the game running |
 
 What each release added is in the [changelog](https://edgemodders.github.io/REDnode/changelog.html). Part by part, see [What works today](https://edgemodders.ai/wiki/rednode/#what-works-today).
 
 ## Optional packs
 
-Three app packs come as their own zips, attached to each REDnode release and on their own Nexus pages. Install them only if you want them.
+Five app packs come as their own zips, attached to each REDnode release and on their own Nexus pages. Install them only if you want them.
 
 | Pack | Apps | For | Needs | Read more |
 |---|---|---|---|---|
 | **REDnode Admin Tools** | Task Manager, Tools Manager | Seeing what each package costs, ending a stuck one, and choosing which tools AI assistants and other mods may use | REDnode 0.66.0 or later for version 0.2.0, so 0.67.3 or later among releases | [Admin Tools](https://edgemodders.ai/wiki/rednode/admin-tools.html) |
 | **REDnode Sound Tools** | Sound Tracer, Sound Search, Hot swap | Sound modders: see and hear every sound the game plays, and swap an archive in without a restart | REDnode 0.41.0 or later | [Sound Tools](https://edgemodders.ai/wiki/rednode/sound-tools.html) |
 | **REDnode UI Tools** | UI Workbench | UI modders, and anyone curious how the game's UI is built: inspect it, try changes live, and write HUD panels of your own | REDnode 0.56.0 or later, Codeware 1.16 or later | [UI Tools](https://edgemodders.ai/wiki/rednode/ui-tools.html) |
+| **Mod Editor for REDnode** | Mod Editor | Mod makers: write a REDnode mod in the game, with errors as you type, Save to run, its log and its debuggers beside it, and new mods from templates | REDnode 0.80.0 or later, so 0.81.0 or later among releases, and its admin permission allowed | [Mod Editor](https://edgemodders.ai/wiki/rednode/mod-editor.html) |
+| **Proton Tools for REDnode** | Proton Tools | Players and modders on Linux under Proton: check the setup, find every folder in its Linux form, read the logs, and the Linux fixes with your paths. It only reads | REDnode 0.75.0 or later, game 2.5 under Proton | [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html) |
 
 ## In this section
 
@@ -115,6 +117,7 @@ Three app packs come as their own zips, attached to each REDnode release and on 
 | [Spaces and layers](https://edgemodders.ai/wiki/rednode/spaces.html) | Sets of windows you switch between, the tool layer, solo mode |
 | [Admin Tools](https://edgemodders.ai/wiki/rednode/admin-tools.html) | An optional pack: the Task Manager and the Tools Manager |
 | [Sound Tools](https://edgemodders.ai/wiki/rednode/sound-tools.html) | An optional pack: Sound Tracer, Sound Search and Hot swap |
+| [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html) | An optional pack, and the setup for REDnode on Linux under Proton |
 | [REDswap](https://edgemodders.ai/wiki/rednode/redswap.html) | Swapping a changed archive into the running game |
 | [Agents and MCP](https://edgemodders.ai/wiki/rednode/agents.html) | Connecting Claude Code to the running game, what it can do, and what it asks first |
 | [Settings and controls](https://edgemodders.ai/wiki/rednode/settings.html) | Every switch, the shared keys, keyboard shortcuts, files and folders |
@@ -133,6 +136,7 @@ Three app packs come as their own zips, attached to each REDnode release and on 
 | [The world](https://edgemodders.ai/wiki/rednode/world.html) | Placing objects and people, EDGEbuilder scenes, what is near V, animating people, the weather, the world's own objects, pins |
 | [More of the game](https://edgemodders.ai/wiki/rednode/more-apis.html) | Quests, text, quickhacks, sound, the controller, the game's files, the game's own UI |
 | [Debugging](https://edgemodders.ai/wiki/rednode/debugging.html) | The Mod log, Developer mode, DevTools in the game, attaching VS Code |
+| [Mod Editor](https://edgemodders.ai/wiki/rednode/mod-editor.html) | An optional pack: write, run and debug a mod in the game |
 
 **UI Tools** (an optional pack)
 
@@ -169,7 +173,8 @@ Each part of REDnode, and whether it passed the developer's test in the game. "E
 | [Shared keys](https://edgemodders.ai/wiki/rednode/settings.html#shared-keys): your AI service keys, set once for every EDGE tool | Passed in game |
 | [Claude Code connected to the game](https://edgemodders.ai/wiki/rednode/agents.html), with sign-in by allowing it in the game | Passed in game |
 | [Swapping changed archives](https://edgemodders.ai/wiki/rednode/redswap.html) into the running game | Passed in game. Archives that change the game's sound are untested on game 2.5 |
-| The optional packs: [Admin Tools](https://edgemodders.ai/wiki/rednode/admin-tools.html), [Sound Tools](https://edgemodders.ai/wiki/rednode/sound-tools.html), [UI Tools](https://edgemodders.ai/wiki/rednode/ui-tools.html) | Released |
+| REDnode on Linux under Proton, with far fewer overlay processes there, and Get REDbridge | Passed in game on one Linux PC (Pop!_OS, Steam as a Flatpak). The Steam Deck is untested. See [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html) |
+| The optional packs: [Admin Tools](https://edgemodders.ai/wiki/rednode/admin-tools.html), [Sound Tools](https://edgemodders.ai/wiki/rednode/sound-tools.html), [UI Tools](https://edgemodders.ai/wiki/rednode/ui-tools.html), [Mod Editor](https://edgemodders.ai/wiki/rednode/mod-editor.html), [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html) | Released. The Mod Editor's API Docs and completion are planned |
 | HDR brightness, frame generation, ultrawide screens | Planned |
 
 **For mod makers**
@@ -184,6 +189,8 @@ Each part of REDnode, and whether it passed the developer's test in the game. "E
 | World pins: labelled posts in the world, drawn by the overlay | Passed in game. Experimental |
 | The weather: setting and holding it, then giving it back | Passed in game |
 | Animations on people a mod spawns: the game's workspots, and workspots a mod writes | Passed in game. The game's quest workspots play once, briefly |
+| [V as an actor](https://edgemodders.ai/wiki/rednode/world.html#v-as-an-actor): workspots played on V, in first person | Passed in game. The scene tier option is experimental |
+| [Bones](https://edgemodders.ai/wiki/rednode/world.html#bones): the live pose of a person's skeleton | Passed in game |
 | The world's own objects: picking, outlining and hiding what the game placed | Experimental. Passed in game on static objects, such as a bench and a ground decal. Objects placed as entities, such as street lamps, can't be picked yet |
 | Quickhack functions: a mod decides whether a quickhack can be used on a target, and what happens when it lands | Passed in game |
 | Sound: the game's UI sounds, and a package's own audio files | Passed in game |
@@ -194,6 +201,7 @@ Each part of REDnode, and whether it passed the developer's test in the game. "E
 | Pages that cover the whole game view, and frames from other web addresses | Passed in game |
 | A window that holds the cursor, for example to turn a 3D camera (pointer lock) | Passed in game |
 | Mod services: mods calling each other, and offering tools to AI assistants | Passed in game |
+| **Edit** in the Mod Manager, opening a mod in an installed editor such as the [Mod Editor](https://edgemodders.ai/wiki/rednode/mod-editor.html) | Passed in game |
 | Calls from mods: the player allows each call that changes something | Passed in game |
 | The controller: hearing the player's Xbox or Sony pad | Passed in game |
 | Roles: asking for a kind of service, such as a voice, whichever package provides it | Passed in game |

@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgekit/first-session.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgekit/first-session.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/edgekit/first-session.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgekit/first-session.html (reviewed 2026-11-26) -->
 
 # Your first session in EDGEkit
 
@@ -16,7 +16,7 @@ If you have used VS Code, you know this window. If not, four parts are enough to
 | **The editor** | The large middle area | Whatever you open: a file, a material, a quest, the Welcome page |
 | **The command palette** | Press **Ctrl+Shift+P** | A search box for every command. Type a tool's name, such as `EDGEdeck`, to see what it can do |
 
-(Screenshot on the wiki, "The EDGEkit window": The EDGEkit window with the activity bar on the left, each EDGE tool's icon labelled: REDcode, EDGEdeck, EDGEmat, EDGEwave, REDsave, EDGEquest and EDGEhack, with REDcode's side bar open beside it.)
+(Screenshot on the wiki, "The EDGEkit window": The EDGEkit window with the activity bar on the left, each EDGE tool's icon labelled: REDcode, EDGEdeck, EDGEmat, EDGEwave, REDsave, EDGEquest, EDGEhack and EDGEfab, with REDcode's side bar open beside it.)
 
 ## Where each tool lives
 
@@ -30,6 +30,7 @@ Each built-in tool has its own icon in the activity bar. Hover over an icon to s
 | **EDGEwave** | Sounds and Game Assets | [EDGEwave](https://edgemodders.ai/wiki/edgewave/) |
 | **EDGEquest** | Project Quests and Game Quests | [EDGEquest](https://edgemodders.ai/wiki/edgequest/) |
 | **EDGEhack** | The Desk, the Library and Quickhacks | [EDGEhack](https://edgemodders.ai/wiki/edgehack/) |
+| **EDGEfab** (the **EF** icon) | The Desk and the Library: your props | [EDGEfab](https://edgemodders.ai/wiki/edgefab/) |
 | **REDsave** | **Saves**: your save games | [REDsave's docs](https://edgemodders.github.io/REDsave/) |
 
 Claude Code adds its own icon once it is installed.
@@ -38,8 +39,8 @@ Claude Code adds its own icon once it is installed.
 
 The tools are installed, but two of them need a first step before anything else works, because every tool reads the game through them.
 
-1. **Tell REDcode where the game is.** On the Welcome page, open the step **Point REDcode at the game** and press **Set Game Folder**. Pick your Cyberpunk 2077 folder. You do this once.
-2. **Get REDbridge.** REDbridge is the engine that reads the game's files. Press **Ctrl+Shift+P**, type `REDcode: Install REDbridge` and press Enter. REDcode downloads it. More in [Install and set up REDcode](https://edgemodders.ai/wiki/redcode/install.html).
+1. **Get REDbridge.** REDbridge is the engine that reads the game's files. At the first start REDcode offers it in a notification at the bottom right ("REDcode needs REDbridge"): say yes, and REDcode downloads it. Missed it? Press **Ctrl+Shift+P**, type `REDcode: Install REDbridge` and press Enter. More in [Install and set up REDcode](https://edgemodders.ai/wiki/redcode/install.html).
+2. **Tell REDcode where the game is.** Once REDbridge runs, REDcode looks for the game itself, and asks if it can't find it. If REDcode's views still say **Set Game Folder**, open the Welcome page's step **Point REDcode at the game**, press **Set Game Folder** and pick your Cyberpunk 2077 folder. You do this once.
 3. **Set up EDGEdeck**, if you want to manage mods. Click the EDGEdeck icon and follow its **Set up** steps. See [Install and set up EDGEdeck](https://edgemodders.ai/wiki/edgedeck/install.html).
 
 The other tools set themselves up the first time you use them:
@@ -50,6 +51,7 @@ The other tools set themselves up the first time you use them:
 | EDGEwave | Needs a REDcode project open. See [Install and set up EDGEwave](https://edgemodders.ai/wiki/edgewave/install.html) |
 | EDGEquest | See [Install and set up EDGEquest](https://edgemodders.ai/wiki/edgequest/install.html) |
 | EDGEhack | Reads the game's quickhacks the first time its view opens, about 15 seconds. See [Install and set up EDGEhack](https://edgemodders.ai/wiki/edgehack/install.html) |
+| EDGEfab | Works with a 3D model you bring. To make props from your words it needs a Tripo key, which it asks for the first time. See [Install EDGEfab](https://edgemodders.ai/wiki/edgefab/install.html) |
 
 ## The Welcome walkthrough
 
@@ -81,7 +83,7 @@ Claude Code is Anthropic's AI assistant: a chat panel in EDGEkit that can read f
 
 (Screenshot on the wiki, "Set up Claude Code for EDGE": EDGEkit's one-time question Set up Claude Code for EDGE?, with its Set Up and No, Thanks buttons, and Claude Code's plugin dialog open on EDGEchat.)
 
-This passed the developer's test on a fresh install of EDGEkit 1.140.2.
+This passed the developer's test on a fresh install of EDGEkit 1.140.2. The first start as a whole, REDbridge's notification and the game found included, passed again on a fresh install of 1.143.1.
 
 ## Try it
 

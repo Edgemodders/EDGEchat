@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/tweakdb.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/redcode/tweakdb.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/tweakdb.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/redcode/tweakdb.html (reviewed 2026-11-29) -->
 
 # TweakDB and tweaks
 
@@ -41,6 +41,7 @@ The record page shows every flat of a record, with its type and value.
 - **Resource paths** open the game file they point to.
 - Click a flat's **name** to copy its full path, such as `Items.money.quality`.
 - The **filter box** narrows the flats by name or value.
+- When another tool claims the record, the page has an **Open in** button with that tool's name, such as EDGEhack for a quickhack.
 
 (Screenshot on the wiki, "The record page": A weapon record open on its record page: flats with types and values, a record link, a LocKey with its text, and the filter box.)
 

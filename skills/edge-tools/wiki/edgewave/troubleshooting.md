@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgewave/troubleshooting.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgewave/troubleshooting.html (reviewed 2026-11-22) -->
+<!-- Copied from EDGEweb's docs/wiki/edgewave/troubleshooting.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgewave/troubleshooting.html (reviewed 2026-11-26) -->
 
 # Troubleshooting EDGEwave
 
@@ -112,7 +112,7 @@ To take a sound mod out, see [Take it out again](https://edgemodders.ai/wiki/edg
 | "Cancelled: no clone was made." | You said no to the question about cloning. Nothing was sent. See [Voice clones](https://edgemodders.ai/wiki/edgewave/voices.html#voice-clones) |
 | **In the selected line's voice** is off, or Re-Voice's buttons are off, saying the game's own audio is not sent | Expected: EDGEwave never sends the game's audio to ElevenLabs. Use one of your voices, or [design a character's voice](https://edgemodders.ai/wiki/edgewave/voices.html#character-voices) |
 | ElevenLabs refuses to clone a voice | ElevenLabs can block voices, and its rules forbid cloning a real person's voice without consent. EDGEwave can't change that |
-| EDGEwave asks whether a tool may spend your credits | Another EDGE tool, such as EDGEfab, asked EDGEwave to speak a line. Answer once: EDGEwave keeps the answer for that tool. See [Character voices](https://edgemodders.ai/wiki/edgewave/voices.html#character-voices) |
+| EDGEwave asks whether a tool may spend your credits | Another EDGE tool, such as REDcode's [Lip Sync editor](https://edgemodders.ai/wiki/redcode/lipsync.html#adding-a-line), asked EDGEwave to speak a line. Answer once: EDGEwave keeps the answer for that tool. See [Character voices](https://edgemodders.ai/wiki/edgewave/voices.html#character-voices) |
 | "That take is gone: generate it again." | Takes live only while the window is open, and only the last 20. Generate again |
 | My ElevenLabs account is out of voice slots | Delete the ones EDGEwave made: **EDGEwave: ElevenLabs Voices Made by EDGEwave...** |
 

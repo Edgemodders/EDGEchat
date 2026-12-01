@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/troubleshooting.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/troubleshooting.html (reviewed 2026-11-25) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/troubleshooting.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/troubleshooting.html (reviewed 2026-11-30) -->
 
 # Troubleshooting REDnode
 
@@ -7,7 +7,7 @@ Find the part where you are stuck, then what you see in the left column. If it i
 
 | Where you are stuck | |
 |---|---|
-| [Starting up](https://edgemodders.ai/wiki/rednode/troubleshooting.html#starting-up) | No REDNODE tab, GAME OFF, the game won't start, Vortex's "Invalid package" |
+| [Starting up](https://edgemodders.ai/wiki/rednode/troubleshooting.html#starting-up) | No REDNODE tab, GAME OFF, the game won't start, Vortex's "Invalid package", Linux under Proton |
 | [Windows and the overlay](https://edgemodders.ai/wiki/rednode/troubleshooting.html#windows-and-the-overlay) | A window is missing, flicker, the cursor, the pause menu, app keys, slow game, F9 |
 | [Packages and mods](https://edgemodders.ai/wiki/rednode/troubleshooting.html#packages-and-mods) | Not in the launcher, CRASHED, NEEDS, a feature does nothing, a call that is not allowed |
 | [The Console](https://edgemodders.ai/wiki/rednode/troubleshooting.html#the-console) | Errors, and commands that do nothing |
@@ -15,7 +15,7 @@ Find the part where you are stuck, then what you see in the left column. If it i
 | [Claude Code](https://edgemodders.ai/wiki/rednode/troubleshooting.html#claude-code) | It can't reach REDnode, or shows it twice |
 | [Making mods](https://edgemodders.ai/wiki/rednode/troubleshooting.html#making-mods) | Hot reload, and two errors mods run into |
 | [The logs](https://edgemodders.ai/wiki/rednode/troubleshooting.html#the-logs) | Which log is which, and what to send when you ask for help |
-| [UI Tools](https://edgemodders.ai/wiki/rednode/troubleshooting.html#ui-tools) | The optional pack's UI Workbench |
+| [UI Tools](https://edgemodders.ai/wiki/rednode/troubleshooting.html#ui-tools) | The optional pack's UI Workbench. The [Mod Editor](https://edgemodders.ai/wiki/rednode/mod-editor.html#good-to-know) and [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html#questions) packs have their own notes on their pages |
 | [Building from source](https://edgemodders.ai/wiki/rednode/troubleshooting.html#building-from-source) | For developers working on REDnode itself |
 
 ## Starting up
@@ -46,6 +46,8 @@ The tab sits at the lower left of the screen. Work down this list:
 | REDnode is gone after a game update | A game update needs a REDnode, and a RED4ext, made for the new game version. Check [REDnode's Status](https://edgemodders.ai/wiki/rednode/index.html#status) for the game version it supports, and update all three together |
 | I want to see the Welcome window again | Switch on **Welcome** in the launcher |
 | A mod manager can't update REDnode: files are in use | The game is still running, or stuck while closing. End it in Windows' Task Manager, then deploy again |
+| On Linux: "RED4ext (error 998)", or "REDscript compilation has failed" naming `Codeware.Global.reds` | The game's Proton prefix needs Visual C++ 2022, and redscript must be 0.5.32 for now. See [Set up REDnode under Proton](https://edgemodders.ai/wiki/rednode/proton-tools.html#set-up-rednode-under-proton) |
+| On Linux: REDnode uses a lot of memory | Under Proton every overlay process costs about 600 MB. Update to REDnode 0.81.0 or later, which uses far fewer of them there. See [Shared process](https://edgemodders.ai/wiki/rednode/mod-manager.html#node-mods-restart-and-shared-process) |
 
 ## Windows and the overlay
 

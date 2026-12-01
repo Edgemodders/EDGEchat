@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgekit/install.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgekit/install.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/edgekit/install.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgekit/install.html (reviewed 2026-11-27) -->
 
 # Install the EDGEkit app
 
@@ -36,6 +36,8 @@ On Nexus Mods, each file has a **Mod manager download** button. Only one program
 
 The installer asks once. Later updates leave your choice alone. You can change it at any time: see [Nexus Mods in EDGEdeck](https://edgemodders.ai/wiki/edgedeck/nexus.html#download-links).
 
+**Update to 1.143.2 if you ticked this box in an older EDGEkit.** From 1.140.3 to 1.143.1 the box set up a small PowerShell link handler, and a crafted Nexus link opened from a web page could use it to run its own commands on your PC. From 1.143.2 Windows starts EDGEkit directly with the link, and installing or updating EDGEkit, **Restart to Update** included, replaces the old handler. EDGEdeck 0.33.0 and later replace it too, the first time they start. If Vortex or another program holds the links, nothing changes.
+
 (Screenshot on the wiki, "The installer's Nexus links box": EDGEkit's installer on the Select Additional Tasks page, with the box Send Nexus Mods download links (Mod manager download) to EDGEdeck.)
 
 ## 3. The first start
@@ -53,6 +55,8 @@ Start EDGEkit. Three things happen, in this order:
 
 **One question about EDGEchat.** Once Claude Code is in, EDGEkit asks: "Set up Claude Code for EDGE?" EDGEchat is the add-on that makes Claude Code a modding assistant. **Set Up** starts it, **No, Thanks** skips it, and you can do it later. What happens next is in [Your first session](https://edgemodders.ai/wiki/edgekit/first-session.html#claude-code-and-edgechat).
 
+The built-in tools may show notifications of their own at the bottom right while this happens, such as REDcode offering to install REDbridge. They appear in front of the welcome screens (from 1.143.1), so you can answer them straight away.
+
 Then the **Welcome** page shows, with EDGEkit's own walkthrough. That is where [Your first session](https://edgemodders.ai/wiki/edgekit/first-session.html) picks up.
 
 (Screenshot on the wiki, "The first start": EDGEkit's welcome screens at the first start: the Sign in with GitHub screen.)
@@ -61,7 +65,7 @@ Then the **Welcome** page shows, with EDGEkit's own walkthrough. That is where [
 
 EDGEkit checks for a new release when it starts, and then every hour. When one is out, open the gear menu at the bottom left of the window and choose **Restart to Update**.
 
-This button hasn't been confirmed in a released copy yet. If it doesn't appear or doesn't work, download the new installer and run it over the old one; your settings and mods stay.
+An **Update** button may show in the title bar too, and the gear shows a badge. Click **Restart to Update**: EDGEkit closes and comes back on the new version within seconds (tested from 1.143.1 to 1.143.2). If it doesn't appear or doesn't work, download the new installer and run it over the old one; your settings and mods stay.
 
 The EDGE tools inside EDGEkit update themselves between releases, so you rarely need a new EDGEkit to get a fix.
 

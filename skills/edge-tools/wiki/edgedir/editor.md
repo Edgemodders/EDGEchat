@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedir/editor.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedir/editor.html (reviewed 2026-11-21) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedir/editor.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedir/editor.html (reviewed 2026-11-26) -->
 
 # The scene editor
 
@@ -101,12 +101,12 @@ The Desk is where EDGEdir keeps scenes you are working on. It is a folder on you
 | **Sequences** | The [sequences](https://edgemodders.ai/wiki/edgedir/transitions.html#sequences) you saved, under their own heading |
 | **Recent** | Scenes you opened from somewhere else on the PC |
 
-(Screenshot on the wiki, "The Desk view": EDGEdir's Desk view in VS Code: New Scene at the top, a few scenes, the Sequences heading with one sequence, and Recent.)
+(Screenshot on the wiki, "The Desk view": EDGEdir's Desk view in VS Code: two scenes, and the Sequences heading with one sequence under it. New Scene is a button in the view's title bar, which shows when the mouse is over the view.)
 
-EDGE Director in the game lists the same Desk, so a scene made here can be opened there.
+EDGEdirector in the game lists the same Desk, so a scene made here can be opened there.
 
 ## The scene's file
 
 A scene is one text file ending in `.edgedir`: readable JSON that names the tracks, the clips and the actors. It names animations by where they are in the game; it holds no game data itself, so it is small and safe to share. If a scene's file is ever damaged, the editor says what is wrong and offers **Open as Text** beside it.
 
-Two tools can change a scene: this editor and EDGE Director in the game. A change made in the game shows in the open editor by itself. While a scene has unsaved changes here, EDGE Director plays it as it was last saved and does not change it, so neither overwrites the other.
+Two tools can change a scene: this editor and EDGEdirector in the game. A change made in the game shows in the open editor by itself. While a scene has unsaved changes here, EDGEdirector plays it as it was last saved and does not change it, so neither overwrites the other.

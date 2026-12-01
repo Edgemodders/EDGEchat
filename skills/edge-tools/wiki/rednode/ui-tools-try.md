@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/ui-tools-try.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/ui-tools-try.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/ui-tools-try.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/ui-tools-try.html (reviewed 2026-11-29) -->
 
 # UI Workbench: Try
 
@@ -14,7 +14,7 @@ Nothing Try does is kept. Each change remembers the value the widget had, **Rese
 1. In the **Inspect** tab, select a widget: pick it on screen with **Pick**, or click its row in the tree. See [Inspect](https://edgemodders.ai/wiki/rednode/ui-tools-inspect.html).
 2. In the details, open **Try**. It is folded at first; once you open it, it stays open for the next widget.
 
-(Screenshot on the wiki, "The Try part": The details of a picked HUD text with the Try part open: the visible switch, the opacity slider, the tint, text, font size, size, margin and x y fields filled with the widget's values, the line saying the value now and before, and Reset, Reset all and the count of changes tried.)
+{% include shot.html caption="The Try part" src="/assets/shots/rednode/ui-tools-try-the-try-part.png" alt="The UI Workbench with the quest tracker's objective text picked and outlined on the HUD, and the Try part open in its details: the visible switch, the opacity slider at 100%, and the tint, text, font size, size, margin and x y fields filled with the text's values, above Reset, Reset all and the words nothing tried." shows="The details of a picked HUD text with the Try part open: the visible switch, the opacity slider, the tint, text, font size, size, margin and x y fields filled with the widget's values, the line saying the value now and before, and Reset, Reset all and the count of changes tried." %}
 
 ## The fields
 

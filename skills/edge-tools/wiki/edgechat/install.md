@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgechat/install.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgechat/install.html (reviewed 2026-11-25) -->
+<!-- Copied from EDGEweb's docs/wiki/edgechat/install.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgechat/install.html (reviewed 2026-11-28) -->
 
 # Install and connect
 
@@ -129,7 +129,7 @@ The `rednode` connection works only while the game runs. You allow it once, from
 2. Press **F10** to open REDnode's launcher. On the **REDNODE** tab, at the bottom left, press the gear at the right of the **Theme** row: the [Settings drawer](https://edgemodders.ai/wiki/rednode/settings.html) opens.
 3. Switch **MCP server** on. This lets assistants on your PC reach the game. Switch **Hot reload** on too: [Your first mod](https://edgemodders.ai/wiki/edgechat/first-mod.html) uses it. Close the launcher with **F10**.
 4. Switch to Claude Code (**Alt+Tab**). Type `/mcp`, pick `plugin:edge:rednode` and choose **Authenticate**.
-5. Your browser opens a page titled **Approve in Cyberpunk 2077**, with a code. In the game, a **Connect** window shows a code too. Check that the two codes match, so you know the request you are about to allow is your own.
+5. Your browser opens a page titled **Approve in Cyberpunk 2077**, with a code. In the game, REDnode's **Connect** window, titled **An assistant asks to connect**, names Claude Code and shows a code too. Check that the two codes match, so you know the request you are about to allow is your own.
 6. In the game, press **F10** to get the mouse cursor, then press **Allow** in the Connect window. You have two minutes.
 
 (Screenshot on the wiki, "Allow Claude Code in the game": The game with REDnode's Connect window asking to allow Claude Code, its code matching the code on the Approve in Cyberpunk 2077 page in the browser beside it.)

@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/settings.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/redcode/settings.html (reviewed 2026-11-25) -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/settings.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/redcode/settings.html (reviewed 2026-11-29) -->
 
 # Settings and commands
 
@@ -21,7 +21,7 @@ Open VS Code's settings (`Ctrl+,`) and search for `redcode`. Most people never c
 
 | Setting | Default | What it does | Change it when |
 |---|---|---|---|
-| `redcode.gamePath` | Steam's default folder, `C:\Program Files (x86)\Steam\steamapps\common\Cyberpunk 2077` | The Cyberpunk 2077 folder, the one with `bin`, `archive` and `r6`. If it isn't the game, REDcode offers one it finds on start | The game is somewhere else. **REDcode: Set Game Folder** sets it for you |
+| `redcode.gamePath` | Steam's default folder, `C:\Program Files (x86)\Steam\steamapps\common\Cyberpunk 2077` | The Cyberpunk 2077 folder, the one with `bin`, `archive` and `r6`. If it isn't the game, REDcode offers one it finds on start | The game is somewhere else. **REDcode: Set Game Folder** sets it for you: in your user settings, or in the workspace's when the workspace has its own value |
 | `redcode.bridgePath` | empty | Path to `REDbridge.exe`, or its folder. **Install REDbridge** fills it in. While it is empty, REDcode only finds a REDbridge that is on your PATH; none comes inside the extension | Rarely. Write the old value down before you change it by hand, so you can go back: Install REDbridge overwrites it |
 | `redcode.dotnetRoot` | empty | Where the .NET 10 runtime is, for REDbridge only, when it's installed for your user rather than the whole PC | REDbridge can't find a .NET runtime that is installed |
 | `redcode.bridgeRepository` | `Edgemodders/REDbridge` | The GitHub repository Install and Update REDbridge download from | Only if told to, for example to test a REDbridge build |

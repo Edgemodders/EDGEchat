@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgequest/checking.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgequest/checking.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgequest/checking.html (reviewed 2026-11-13) -->
 
 # Checking a quest

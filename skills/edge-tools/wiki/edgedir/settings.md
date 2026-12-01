@@ -1,11 +1,11 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedir/settings.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedir/settings.html (reviewed 2026-11-21) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedir/settings.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedir/settings.html (reviewed 2026-11-27) -->
 
 # Settings, commands and keys
 
 **EDGEdir is not released yet.** This page describes what is built on its `main`, for review before the first release; see the [Overview](https://edgemodders.ai/wiki/edgedir/) for what has been tested.
 
-A reference for EDGEdir 0.0.30 and EDGE Director 0.6.1.
+A reference for EDGEdir 0.0.36 and EDGEdirector 0.7.2.
 
 | On this page | |
 |---|---|
@@ -13,7 +13,7 @@ A reference for EDGEdir 0.0.30 and EDGE Director 0.6.1.
 | [Views](https://edgemodders.ai/wiki/edgedir/settings.html#views) | |
 | [Commands](https://edgemodders.ai/wiki/edgedir/settings.html#commands) | |
 | [Keys in the scene editor](https://edgemodders.ai/wiki/edgedir/settings.html#keys-in-the-scene-editor) | |
-| [EDGE Director's window](https://edgemodders.ai/wiki/edgedir/settings.html#edge-directors-window) | |
+| [EDGEdirector's window](https://edgemodders.ai/wiki/edgedir/settings.html#edgedirectors-window) | |
 | [Where things are kept](https://edgemodders.ai/wiki/edgedir/settings.html#where-things-are-kept) | |
 
 ## Settings
@@ -22,7 +22,7 @@ In VS Code's settings, search for `edgedir`. All three can stay empty when REDco
 
 | Setting | Means |
 |---|---|
-| `edgedir.gamePath` | The Cyberpunk 2077 folder. Empty: EDGEdir uses REDcode's or EDGEdeck's, or looks for the game itself |
+| `edgedir.gamePath` | The Cyberpunk 2077 folder. Empty: EDGEdir uses REDcode's or EDGEdeck's, or looks for the game itself. A folder that is not the game's (no `bin\x64\Cyberpunk2077.exe` in it) is not used, and a warning says so |
 | `edgedir.bridgePath` | `REDbridge.exe`, or its folder. Empty: REDcode's copy |
 | `edgedir.dotnetRoot` | The folder of a .NET runtime installed for one user, for REDbridge. Empty: REDcode's setting, or the system's .NET |
 
@@ -33,7 +33,7 @@ In VS Code's settings, search for `edgedir`. All three can stay empty when REDco
 | **Desk** | Your scenes and sequences; scenes opened from elsewhere under Recent |
 | **Sets** | EDGEbuilder scenes in the EDGE Library and the open REDcode project |
 | **Library** | Empty in this version |
-| **Animations** | The game's animations, and ones made in EDGEfab |
+| **Animations** | The game's animations, and ones made in REDcode |
 
 ## Commands
 
@@ -55,9 +55,9 @@ From the command palette (`Ctrl+Shift+P`, type `EDGEdir`), or from the views' bu
 | **Refresh** | Looks again for made animations |
 | **New Scene on This Set**, **Refresh Sets**, **Reveal in File Explorer** | In the Sets view |
 | **Show Log** | EDGEdir's log, for when something fails |
-| **Copy the Development Director into the Game** | For people working on EDGEdir itself: copies a built EDGE Director into the game folder. Players install its zip instead |
+| **Copy the Development Director into the Game** | For people working on EDGEdir itself: copies a built EDGEdirector into the game folder. Players install its zip instead |
 
-In the scene editor's toolbar: the transport, **Play in Game**, **Add Track**, **Add Clip**, **Add Transition**, **Split**, **Save as Sequence**, **Delete**, zoom out and in, **Fit**, **Snap**.
+In the scene editor's toolbar: the transport, **Play in Game**, **Add Track**, **Add Clip** (on an audio track **Add Sound File** and **Add Game Sound** instead), **Add Transition**, **Split**, **Save as Sequence**, **Delete**, zoom out and in, **Fit**, **Snap**.
 
 ## Keys in the scene editor
 
@@ -80,7 +80,7 @@ They work while the timeline has the focus, not while you type in a field.
 | **Alt**, while dragging | No snapping for that drag |
 | **Ctrl** + scroll | Zoom the timeline. **Shift** + scroll moves along it |
 
-## EDGE Director's window
+## EDGEdirector's window
 
 | Where | Buttons |
 |---|---|
@@ -100,9 +100,10 @@ It asks for two of REDnode's permissions, **bridge** and **archives**, to write 
 |---|---|
 | Your scenes and sequences (the Desk) | `%LOCALAPPDATA%\EDGEdir\desk` |
 | A scene's own pins | `<scene>.pins.json`, beside the scene's file on the Desk |
+| A scene's sound files | A folder named `audio`, beside the scene's file. On the Desk it is inside the scene's own folder |
 | What was read from the game, and bodies and animations for the preview | `%LOCALAPPDATA%\EDGEdir\cache`. Safe to delete: EDGEdir reads it again |
-| The folder EDGEdir and EDGE Director talk through | `%LOCALAPPDATA%\EDGEdir\play` |
-| EDGE Director, in the game | `red4ext\plugins\REDnode\apps\edge-director` |
+| The folder EDGEdir and EDGEdirector talk through | `%LOCALAPPDATA%\EDGEdir\play` |
+| EDGEdirector, in the game | `red4ext\plugins\REDnode\apps\edgedirector` |
 | Your own pin sets from REDnode's Pins window | `%APPDATA%\@rednode\overlay\pins`. EDGEdir reads them and never changes them |
 
 EDGEdir changes nothing in the game's own files, and keeps no game data in a scene: a scene names animations by where they are in your game.

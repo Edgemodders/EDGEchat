@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedeck/nexus.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedeck/nexus.html (reviewed 2026-11-23) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedeck/nexus.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedeck/nexus.html (reviewed 2026-11-29) -->
 
 # Nexus Mods
 
@@ -35,7 +35,7 @@ You sign in by giving EDGEdeck a **personal API key**: a long password that Nexu
 | **If the box closed** | Run **Nexus: set API key (paste, instead of signing in)** from the command palette. It asks for the key without opening the browser |
 | **Nexus rejects the key** | Copy the whole key and paste it again. See [Troubleshooting](https://edgemodders.ai/wiki/edgedeck/troubleshooting.html#nexus-mods) |
 
-**Signing in through the browser, with no key to copy, is not available yet.** It is built, but Nexus has to approve EDGEdeck first. When that happens, the same **Sign in** button will open a Nexus page where you approve EDGEdeck, and the key route stays as an alternative.
+**Signing in through the browser, with no key to copy, is not available**, and none is planned for now. The personal key above is the way to sign in.
 
 ## Download links
 
@@ -53,7 +53,7 @@ To make EDGEdeck that program, press **Handle Nexus download links** in the Set 
 | **Giving the links up** | **Nexus: stop handling download links**, in the command palette |
 | **Without link handling** | Run **Nexus: add from a link** and paste an `nxm://` link |
 | **Who has the links** | Each time EDGEdeck starts, its log has a line "Nexus download links go to:" |
-| **EDGEdeck 0.32.0 and older** | A crafted link opened from a web page could run commands on your PC through the link handler those versions registered. Update to 0.33.0 or later: it replaces that handler the first time it starts. See the [security advisory](https://github.com/Edgemodders/EDGEdeck/security/advisories/GHSA-crv2-8m58-wxvv) |
+| **EDGEdeck 0.32.0 and older** | A crafted link opened from a web page could run commands on your PC through the link handler those versions registered. Update to 0.33.0 or later: it replaces that handler the first time it starts. The EDGEkit app's installer wrote the same handler from 1.140.3 to 1.143.1; EDGEkit 1.143.2 replaces it. See the [security advisory](https://github.com/Edgemodders/EDGEdeck/security/advisories/GHSA-crv2-8m58-wxvv) |
 
 ## Downloads
 

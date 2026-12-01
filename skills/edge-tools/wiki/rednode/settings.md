@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/settings.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/settings.html (reviewed 2026-11-25) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/settings.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/settings.html (reviewed 2026-11-30) -->
 
 # Settings and controls
 
@@ -40,6 +40,7 @@ REDnode's settings are in the **Settings** drawer: press F10, open the launcher 
 | **Tooltips** | on | Hints when you hover a control, in every window | You know REDnode well and they get in the way |
 | **Versions in title bars** | on | Each app's version, dimmed, beside its window's title (since 0.68.2) | You report a bug and want the version at a glance, or you'd rather not see it |
 | **Hide on a click in the game** | off | A click outside REDnode's windows hides all of REDnode, HUD widgets and windows pinned to the HUD too, instead of going back to passive mode. Press F10 to bring it back (since 0.69.0) | You're testing and need the whole screen. Switch it off again for your usual setup |
+| **Load modded saves without the mod check** | off | Game 2.5 marks a save made with mods as modded, and loading one shows its Mod Verification popup. On: the title screen's Continue and the Load menu (on the title screen and in the pause menu) load such a save as any other, with no popup (since 0.75.0). It works beside Remove Mods Menu, which does the same | You play with mods and are tired of the popup |
 | **Hide in the pause menu** | on | Hides REDnode's windows, HUD widgets and tab while the game's pause menu is open. They come back as they were when it closes, and F10 still brings REDnode up there. See [In the pause menu](https://edgemodders.ai/wiki/rednode/overlay.html#in-the-pause-menu) | You want your windows on screen in the pause menu |
 
 The bottom of the launcher itself has:
@@ -58,7 +59,7 @@ For each package, in the launcher or the [Mod Manager](https://edgemodders.ai/wi
 | On or off | Whatever the package's author chose. The samples start off | Whether the app is open or the mod runs |
 | **Pin to launcher** | Off for packages installed after REDnode | Lists the package in the launcher |
 | **Pin to HUD** | Off for packages installed after REDnode | Keeps its windows on screen during gameplay |
-| **Shared process** | Off | Runs the Node mod in one process with other shared mods, to save memory |
+| **Shared process** | Off on Windows. On under Proton on Linux (since 0.81.0) | Runs the Node mod in one process with other shared mods, to save memory. See [Shared process](https://edgemodders.ai/wiki/rednode/mod-manager.html#node-mods-restart-and-shared-process) |
 | **Allowed**, per permission | Off | Grants a [permission](https://edgemodders.ai/wiki/rednode/mod-manager.html#permissions) the package asks for |
 | **Allowed**, per call | Off | Lets the package call another mod's tool that changes something. See [Calls](https://edgemodders.ai/wiki/rednode/mod-manager.html#calls) |
 | **Key** | None | For an app: a key that shows only it, or hides it. See [App keys](https://edgemodders.ai/wiki/rednode/overlay.html#app-keys) |
@@ -122,10 +123,11 @@ The F10 key can't be changed yet.
 | Shared keys | `%APPDATA%\Edgemodders\keys`, one encrypted file per service |
 | REDbridge, when **Get REDbridge** installed it | `%LOCALAPPDATA%\REDnode\bridge` |
 | The [UI Workbench](https://edgemodders.ai/wiki/rednode/ui-tools.html)'s projects, and its exports | `Documents\REDnode\UI projects` (watched as a development folder) and `Documents\REDnode\UI exports` |
+| The [Mod Editor](https://edgemodders.ai/wiki/rednode/mod-editor.html)'s mods | `Documents\REDnode\Mods` (watched as a development folder), with deleted files in its `.trash` folder |
 | Logs | `red4ext\logs` in the game folder. [The logs](https://edgemodders.ai/wiki/rednode/troubleshooting.html#the-logs) says which is which |
 | For tools on your PC that talk to the game: a port and a token, written new each run | `%LOCALAPPDATA%\REDnode\editor.json` |
 
-`%APPDATA%` and `%LOCALAPPDATA%` are folders in your Windows user profile. Paste either into File Explorer's address bar to open it.
+`%APPDATA%` and `%LOCALAPPDATA%` are folders in your Windows user profile. Paste either into File Explorer's address bar to open it. Under Proton on Linux they are inside the game's prefix: [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html#paths) shows each in its Linux form.
 
 ## Development folders
 
@@ -155,7 +157,7 @@ For mod makers. What a package can ask for in its manifest's `permissions`, and 
 | `solo` | hiding every other package's windows while it asks (solo mode) | `ui.solo()` |
 | `archives` | swapping archives in the game's mod folder while the game runs (hot-loading) | `archives.reload()`, through [REDswap](https://edgemodders.ai/wiki/rednode/redswap.html) |
 | `keys:<service>`, such as `keys:anthropic` | your Anthropic key (or the service's), shared with every EDGE tool (calls with it may cost you) | `secrets.shared()` and `secrets.askShared()`: the player's [shared key](https://edgemodders.ai/wiki/rednode/settings.html#shared-keys) |
-| `admin` | managing REDnode: what every package costs, ending or restarting any package, and switching AI assistants' tools on and off | `admin`, as the [Admin Tools](https://edgemodders.ai/wiki/rednode/admin-tools.html) pack uses; also switching packages on and off (`admin.setOpen`), a projects folder under Documents (`admin.projectsFolder`) and changing the game's own UI widgets live (`ink.try`), as the [UI Workbench](https://edgemodders.ai/wiki/rednode/ui-tools.html) uses. The Mod Manager shows a warning under it |
+| `admin` | managing REDnode: what every package costs, ending or restarting any package, and switching AI assistants' tools on and off | `admin`, as the [Admin Tools](https://edgemodders.ai/wiki/rednode/admin-tools.html) pack uses; also switching packages on and off (`admin.setOpen`), a projects folder under Documents (`admin.projectsFolder`) and changing the game's own UI widgets live (`ink.try`), as the [UI Workbench](https://edgemodders.ai/wiki/rednode/ui-tools.html) uses; and listing every package with its folder, a package's Debug switch, opening its debuggers and reading the mod log (`admin.packages`, `admin.setDebug`, `admin.inspect`, `admin.log`, `admin.onLog`, since 0.81.0), as the [Mod Editor](https://edgemodders.ai/wiki/rednode/mod-editor.html) uses. The Mod Manager shows a warning under it |
 
 ## Manifest fields
 
@@ -194,6 +196,7 @@ A few settings have no switch. They are in the file `settings.json` in `%APPDATA
 | `"edgematTools": "all"` | in-game assistants only | Also shows EDGEmat's tools to desktop assistants such as Claude Code | Rarely: Claude Code gets EDGEmat through [EDGEchat](https://edgemodders.ai/wiki/edgechat/), and would then see each tool twice |
 | `"edgehackTools": "all"` | in-game assistants only | Also shows EDGEhack's tools to desktop assistants such as Claude Code | Rarely, for the same reason as EDGEmat's |
 | `"edgematBridge": "own"` | shared | Makes EDGEmat's tools start a REDbridge of their own in place of REDnode's | A problem with the shared one |
+| `"fewProcesses"` | `"auto"` | Fewer overlay processes: app pages share one, the network part runs inside the overlay host, and Node mods share one process unless you set one apart (since 0.81.0). `"auto"` is on under Proton on Linux and off on Windows; `"on"` and `"off"` force it. Read at the start: the host log says which, `Fewer processes (under Wine)` or `A process per app page and per Node mod` | Rarely. Under Proton it saves several GB of memory. With it on, a busy page can slow the other pages, and a crash of their shared process reloads them all |
 
 **The editor channel** lets EDGE tools on your PC, such as VS Code extensions, reach the running game without an MCP server. Through it a tool can play a game sound in the game, so you hear it with the game's own mix. Since 0.70.0 a tool can also call a mod's functions, as EDGEdir plays its scenes: the first time, the **Editor request** window names the tool and the mod, and your **Allow** holds for that tool and that mod until the game closes. A tool can also try a change in the game while you play, as [EDGEhack's Try Live](https://edgemodders.ai/wiki/edgehack/try-live.html) does: the first time, REDnode's **Editor request** window names the tool and waits for your **Allow** or **Deny**. The tool's changes are undone when REDnode stops. Only programs running as you, on your own PC, can use the channel.
 

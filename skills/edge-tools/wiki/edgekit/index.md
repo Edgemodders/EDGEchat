@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgekit/index.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgekit/ (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/edgekit/index.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgekit/ (reviewed 2026-11-27) -->
 
 # EDGEkit
 
@@ -28,6 +28,7 @@ Both give you the same tools. The app adds Claude Code, the AI assistant, at its
 | EDGEwave | Edit, mix and re-voice the game's sounds | [EDGEwave](https://edgemodders.ai/wiki/edgewave/) |
 | EDGEquest | Read the game's quests and write your own | [EDGEquest](https://edgemodders.ai/wiki/edgequest/) |
 | EDGEhack | Change the game's quickhacks and make new ones | [EDGEhack](https://edgemodders.ai/wiki/edgehack/) |
+| EDGEfab | Turn a 3D model, or your own words, into a prop the game can use | [EDGEfab](https://edgemodders.ai/wiki/edgefab/) |
 | REDsave | Search your save games, keep sets of them and name them | [REDsave's docs](https://edgemodders.github.io/REDsave/) |
 | Redscript IDE, by jac3km4 | Help with redscript, the game's scripting language, for those who write it | |
 | REDnode HUD | The dark theme EDGEkit starts in | |
@@ -61,9 +62,9 @@ EDGEkit and the EDGE tools are free and open source. Claude Code is Anthropic's,
 
 | | |
 |---|---|
-| **The app** | A preview. The latest is 1.140.6 (2026-11-12), for Windows x64 |
-| **The extension pack** | A preview. The latest is 0.6.0 (2026-11-12), on the VS Code Marketplace and Open VSX |
-| **Good to know** | The installer isn't signed yet, so Windows may warn before it runs. Updating with **Restart to Update** was tested on the developer's PC, by running what the button runs; a click on the button in a released copy is not confirmed yet |
+| **The app** | A preview. The latest is 1.143.2 (2026-11-26), for Windows x64: a security fix for Nexus Mods download links (see [Install the app](https://edgemodders.ai/wiki/edgekit/install.html#2-the-nexus-mods-box)). 1.143.1 (2026-11-19) moved to a newer Code - OSS and added EDGEfab |
+| **The extension pack** | A preview. The latest is 0.7.1 (2026-11-20), on the VS Code Marketplace and Open VSX |
+| **Good to know** | The installer isn't signed yet, so Windows may warn before it runs. Updating with **Restart to Update** is tested: a released 1.143.1 updated itself to 1.143.2 with one click (2026-11-27) |
 | **Next** | Following newer releases of Code - OSS, the open-source editor EDGEkit is built from. A Linux build may come later |
 
 ## In this section

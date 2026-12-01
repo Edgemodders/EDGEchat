@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedeck/settings.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedeck/settings.html (reviewed 2026-11-23) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedeck/settings.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedeck/settings.html (reviewed 2026-11-29) -->
 
 # Settings and commands
 
@@ -25,7 +25,7 @@ Open the editor's settings (`Ctrl+,`) and type `edgedeck` in the search box.
 | `edgedeck.bridgePath` | empty | Path to `REDbridge.exe` or its folder. Empty means the copy **Get REDbridge** fetched, else a REDbridge checkout next to EDGEdeck's, else REDbridge on your PATH | You build REDbridge yourself |
 | `edgedeck.dotnetRoot` | empty | Where REDbridge, and only REDbridge, looks for .NET. Empty means the .NET 10 that Get REDbridge installed for your Windows user, else whatever the PC has | Rarely. See the warning below |
 | `edgedeck.nexusCheckUpdatesOnStart` | on | Asks Nexus once a day whether your mods have newer files. Needs a Nexus sign-in | You don't want daily update checks |
-| `edgedeck.nexusClientId` | empty | The id Nexus will assign to EDGEdeck for signing in through the browser. Not assigned yet | Only when told to in EDGEdeck's release notes |
+| `edgedeck.nexusClientId` | empty | An id from Nexus for signing in through the browser. EDGEdeck has none, so this sign-in isn't available | Only when told to in EDGEdeck's release notes |
 | `edgedeck.nexusApplication` | empty | The application name for Nexus's older browser sign-in, used when there's no client id | Only when told to in EDGEdeck's release notes |
 | `edgedeck.vortexStagingPath` | empty | Where Vortex keeps its Cyberpunk mods, for **Import from Vortex**. Empty means EDGEdeck looks in the usual places and asks when it finds none | Vortex keeps its mods somewhere unusual. Import sets it for you when it asks |
 

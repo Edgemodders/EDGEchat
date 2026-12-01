@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/projects.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/redcode/projects.html (reviewed 2026-11-22) -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/projects.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/redcode/projects.html (reviewed 2026-11-29) -->
 
 # Projects
 
@@ -34,7 +34,7 @@ Two more folders show only when a project has them:
 | `source/scenes` | **Scenes** | [EDGEbuilder](https://edgemodders.ai/wiki/edgebuilder/)'s scenes. They aren't packed |
 | `source/customSounds` | **Custom Sounds** | Only in REDmod projects that add new sounds: the WAV files the mod's `info.json` lists. See [Packing as a REDmod](https://edgemodders.ai/wiki/redcode/pack-install.html#packing-as-a-redmod) |
 
-REDcode adds one folder of its own, `.redcode`, only when it installs a mod without EDGEdeck. It records which files it put in the game.
+REDcode adds one folder of its own, `.redcode`, only when it has something to keep there: which files it put in the game when it installs a mod without EDGEdeck, and the project's [sector scripts](https://edgemodders.ai/wiki/redcode/sectors.html) under `.redcode\scripts`, with their requests to an assistant under `.redcode\requests`. It isn't packed.
 
 ## Make a new project
 

@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgechat/first-mod.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgechat/first-mod.html (reviewed 2026-11-25) -->
+<!-- Copied from EDGEweb's docs/wiki/edgechat/first-mod.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgechat/first-mod.html (reviewed 2026-11-28) -->
 
 # Your first mod, no code
 
@@ -30,7 +30,7 @@ Type `/edge:new-mod` and press Enter. Claude asks what the mod should do, a ques
 
 > I want to see how much money V has, in a corner of the screen, all the time.
 
-It may ask more, such as when the line should show, or whether the mod is just for you or to share on Nexus. Then it says the mod back in one sentence, such as "A small widget in the top right corner that always shows V's money", and waits for your yes.
+It may ask more, such as when the line should show, or whether the mod is just for you or to share on Nexus. Then it says the mod back in one sentence, such as "A small window at the right of the screen, under the quest tracker, that always shows V's money", and waits for your yes.
 
 If that's not what you meant, say so. Nothing is built until you agree.
 
@@ -71,7 +71,7 @@ Before writing the code, Claude looks up the game functions it needs, so it uses
 
 ## Step 4: Claude tests it in the game, with you
 
-With **Hot reload** on, REDnode loads the package as soon as its files are written. Claude checks its own work: that the package runs, that it logged no errors, and often a screenshot of the game. Then it tells you what to look at, such as "the top right corner should show your money".
+With **Hot reload** on, REDnode loads the package as soon as its files are written. Claude checks its own work: that the package runs, that it logged no errors, and often a screenshot of the game. Then it tells you what to look at, such as "your money should show at the right of the screen, under the quest tracker".
 
 (Screenshot on the wiki, "The money widget": The game with a small HUD widget in the top right corner showing V's money, made with /edge:new-mod.)
 
@@ -79,7 +79,7 @@ Switch to the game and look.
 
 | You should see | If not |
 |---|---|
-| A line with V's money, in the corner Claude named | Tell Claude what you see instead |
+| A line with V's money, where Claude said it would be | Tell Claude what you see instead |
 | The number changing when V's money does: buy or sell something to try it | Say "it doesn't update when I buy something" |
 
 If something's off, say it plainly:

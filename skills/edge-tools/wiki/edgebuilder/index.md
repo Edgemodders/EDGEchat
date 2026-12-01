@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgebuilder/index.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgebuilder/ (reviewed 2026-11-23) -->
+<!-- Copied from EDGEweb's docs/wiki/edgebuilder/index.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgebuilder/ (reviewed 2026-11-27) -->
 
 # EDGEbuilder
 
@@ -17,7 +17,7 @@ EDGEbuilder lets you do it where you can see it: in the game, with the real ligh
 
 | You want to | You do this | Read |
 |---|---|---|
-| Find something to place | Search the game's models, the game's people, and the models in your mods | [Browsing and dropping](https://edgemodders.ai/wiki/edgebuilder/browsing.html) |
+| Find something to place | Search the game's models, the game's people, and the models in your mods, see them in 3D, or walk the game's folders in the Explorer | [Browsing and dropping](https://edgemodders.ai/wiki/edgebuilder/browsing.html) |
 | Place a model of your own | Import a GLB from Blender, a store or an AI model maker into the game | [Importing a model](https://edgemodders.ai/wiki/edgebuilder/importing.html) |
 | Put it in the world | Pick it and drop it where you look, or where you click | [Browsing and dropping](https://edgemodders.ai/wiki/edgebuilder/browsing.html#drop-it) |
 | Get it exactly right | Move, turn and scale it with the mouse, with keys or with typed numbers | [Positioning objects](https://edgemodders.ai/wiki/edgebuilder/positioning.html) |
@@ -26,8 +26,9 @@ EDGEbuilder lets you do it where you can see it: in the game, with the real ligh
 | Keep your work | Save it as a named scene, and open it again later | [Scenes and the Library](https://edgemodders.ai/wiki/edgebuilder/scenes.html) |
 | Open up a doorway | Remove one of the game's own doors, see it at once, and bake the removal into your mod | [Removing the game's doors](https://edgemodders.ai/wiki/edgebuilder/doors.html) |
 | Hold a door open, or shut | Open, close or lock one of the game's doors, kept while your scene is open | [Opening, closing and locking](https://edgemodders.ai/wiki/edgebuilder/doors.html#opening-closing-and-locking) |
-| Find what the game placed | List the entries of a streaming sector, and pick, fly to, hide or remove one | [Sectors](https://edgemodders.ai/wiki/edgebuilder/sectors.html) |
+| Find what the game placed | Pick any mesh under the cursor, see whether it is solid, and drop a copy of it into your scene. Or list the entries of a streaming sector, and pick, fly to, hide or remove one | [Pick under the cursor](https://edgemodders.ai/wiki/edgebuilder/doors.html#pick-under-the-cursor), [Sectors](https://edgemodders.ai/wiki/edgebuilder/sectors.html) |
 | Make it part of the game | Bake the scene into a mod | [Baking](https://edgemodders.ai/wiki/edgebuilder/baking.html) |
+| Bake a scene a program wrote | Check and bake a scene file from the command line, with the game closed | [Baking from the command line](https://edgemodders.ai/wiki/edgebuilder/baking.html#baking-from-the-command-line) |
 
 Two words you will meet on every page:
 
@@ -39,6 +40,7 @@ Two words you will meet on every page:
 - **Build where you see it.** Place objects in the running game, in its own lighting, instead of guessing coordinates in a file.
 - **The game's own models, with nothing to download.** EDGEbuilder reads a list of about 31,500 models from your own game files, in a few seconds, and about 6,600 of the game's people.
 - **Your mods' models too.** The models in your installed mods are listed beside the game's, tagged with the mod they come from.
+- **See it before you drop it.** Search results as small 3D pictures, an Explorer of the game's own folders, and the object's own outline under the cursor where a click would drop it.
 - **Your own models.** Import a textured GLB and it is a prop in the running game a few minutes later, ready to drop. Change it, import it again, and every placed copy changes.
 - **Precise placement.** Drag with the mouse, use the keys G, R and S, or type exact numbers. Snap to steps, and drop an object onto the floor.
 - **A free camera that leaves V alone.** Fly anywhere to place objects from any angle. V stays where V stood.
@@ -46,7 +48,7 @@ Two words you will meet on every page:
 - **Nothing is lost.** A scene is saved after every change, and opens again the next time you play.
 - **Take things away too.** Remove the game's own doors, painted-on ones included, and see the doorway open at once. Restore or Undo brings a door back.
 - **Doors that do what your scene needs.** Keep a door open, closed or locked while your scene is open.
-- **See what a place is made of.** List everything the game placed in one piece of the world, and pick, fly to, hide or remove any of it.
+- **See what a place is made of.** Pick anything the game placed with the mouse, see whether it is solid and has collision data, and drop a copy into your scene. Or list everything one piece of the world places, and pick, fly to, hide or remove any of it.
 - **A real mod at the end.** A baked scene works with EDGEbuilder closed or uninstalled.
 
 ## What you need, in short
@@ -60,14 +62,14 @@ Two words you will meet on every page:
 
 ## Status
 
-**Released, as a public preview.** The latest is EDGEbuilder 0.13.2 (2026-11-23), for game 2.5, on [Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/36627) and [GitHub](https://github.com/Edgemodders/EDGEbuilder/releases). Everything on these pages passed its test in the game, unless a page says otherwise.
+**Released, as a public preview.** The latest is EDGEbuilder 0.14.0 (2026-11-27), for game 2.5, on [Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/36627) and [GitHub](https://github.com/Edgemodders/EDGEbuilder/releases). Everything on these pages passed its test in the game, unless a page says otherwise.
 
 | | |
 |---|---|
-| **Works today** | Meshes and entities from the game, your mods and your REDcode project. People (NPCs). The editor camera. Groups, copy and paste, undo. Named scenes. Baking into a REDcode project, with solid meshes and a draw distance for each object. Bakes kept in the EDGE Library. Importing your own 3D model. Removing the game's own doors, live and baked. Opening, closing and locking doors while a scene is open. World > Sectors. Choosing between several open REDcode projects |
+| **Works today** | Meshes and entities from the game, your mods and your REDcode project. People (NPCs). The editor camera. Groups, copy and paste, undo. Named scenes. Baking into a REDcode project, with solid meshes and a draw distance for each object. Bakes kept in the EDGE Library. Importing your own 3D model. Removing the game's own doors, live and baked. Opening, closing and locking doors while a scene is open. World > Sectors. Choosing between several open REDcode projects. Previews in 3D and the Explorer. Pick under the cursor, with Solid and Collision data, and Drop a copy. A command line that checks and bakes a scene file with the game closed, and a JSON Schema for each scene format |
 | **Not baked yet** | People. They show while EDGEbuilder is running, and a bake leaves them out |
-| **Coming next** | Scenes written by a program: a documented scene format and a bake from a command line, with the game closed. Then importing a model again each time you save it (Watch) |
-| **Planned, not started** | Picking and changing the rest of what the game itself placed. Places for quests. Lights, decals, effects and sounds. Favourites and prefabs. Working on a scene in REDcode with the game closed |
+| **Coming next** | For big scenes a program writes: the level of detail a baked object is drawn at, and collision boxes. Then lights and the rest of the game's kinds of object |
+| **Planned, not started** | Changing the rest of what the game itself placed. Places for quests. Importing a model again each time you save it (Watch). Lights, decals, effects and sounds. Favourites and prefabs. Working on a scene in REDcode with the game closed |
 
 EDGEbuilder is inspired by World Builder by keanuWheeze, a Cyber Engine Tweaks mod that showed a world editor can live inside the running game. EDGEbuilder is its own design and uses none of World Builder's code, files or data.
 
@@ -89,22 +91,23 @@ EDGEbuilder is an add-on that [REDnode](https://edgemodders.ai/wiki/rednode/) ru
 |---|---|
 | [Install and set up](https://edgemodders.ai/wiki/edgebuilder/install.html) | What you need, installing, allowing its permissions, the three status pills |
 | [Your first scene](https://edgemodders.ai/wiki/edgebuilder/first-scene.html) | A walk through from start to finish: make a scene, drop and stack crates, group and copy them, undo, bake them into the world |
-| [Browsing and dropping](https://edgemodders.ai/wiki/edgebuilder/browsing.html) | Meshes, entities and people, search, your mods and project, appearances, dropping |
+| [Browsing and dropping](https://edgemodders.ai/wiki/edgebuilder/browsing.html) | Meshes, entities and people, search, Previews in 3D, the Explorer, your mods and project, appearances, dropping |
 | [Importing a model](https://edgemodders.ai/wiki/edgebuilder/importing.html) | A GLB or an EDGEfab prop into your project and the game: what you need, the Import box, the wait, importing again |
 | [Positioning objects](https://edgemodders.ai/wiki/edgebuilder/positioning.html) | The Edit switch, the gizmo, G R S, typed numbers, snapping, drop to floor |
 | [The camera and builder mode](https://edgemodders.ai/wiki/edgebuilder/camera.html) | Flying the editor camera, orbit, pan, frame, the hidden HUD and other windows |
 | [Arranging a scene](https://edgemodders.ai/wiki/edgebuilder/arranging.html) | Several objects at once, groups, duplicate, copy, cut and paste, undo and redo |
-| [Scenes and the Library](https://edgemodders.ai/wiki/edgebuilder/scenes.html) | Previews and scenes, where scenes are kept, the Scene tab, the Library tab |
-| [Removing the game's doors](https://edgemodders.ai/wiki/edgebuilder/doors.html) | The World tab, picking a door, Remove from world, Restore, stand-ins, baking the removals, and opening, closing and locking, with walkthroughs |
+| [Scenes and the Library](https://edgemodders.ai/wiki/edgebuilder/scenes.html) | Previews and scenes, where scenes are kept, the Scene tab, Bring V, the Library tab and its drawer, the Objects drawer |
+| [Removing the game's doors](https://edgemodders.ai/wiki/edgebuilder/doors.html) | The World tab, picking a door, Pick under the cursor and Show tooltip, Remove from world, Restore, stand-ins, baking the removals, and opening, closing and locking, with walkthroughs |
 | [Sectors](https://edgemodders.ai/wiki/edgebuilder/sectors.html) | World > Sectors: finding the game's streaming sectors, the Sector drawer, picking, hiding and removing an entry |
 | [Remove Doors](https://edgemodders.ai/wiki/edgebuilder/remove-doors.html) | A small REDnode app of its own, beside EDGEbuilder: remove doors near V while you play, no REDbridge or project needed |
-| [Baking](https://edgemodders.ai/wiki/edgebuilder/baking.html) | Turning a scene into a mod: what you need, solid objects, draw distance, sharing, bakes in the Library |
-| [Settings and keys](https://edgemodders.ai/wiki/edgebuilder/settings.html) | Every tab, setting, key and mouse control |
+| [Baking](https://edgemodders.ai/wiki/edgebuilder/baking.html) | Turning a scene into a mod: what you need, solid objects, draw distance, sharing, bakes in the Library, the command line |
+| [Settings and keys](https://edgemodders.ai/wiki/edgebuilder/settings.html) | Every tab, setting, key and mouse control. In the game, the About tab is a one-page quickstart |
 | [Troubleshooting](https://edgemodders.ai/wiki/edgebuilder/troubleshooting.html) | What to do when something goes wrong |
 
 ## Reference
 
 - [EDGEbuilder docs](https://edgemodders.github.io/EDGEbuilder/): the design, and the result of each test in the game
 - [Changelog](https://edgemodders.github.io/EDGEbuilder/changelog.html): what changed in each release
-- [Scene format](https://edgemodders.github.io/EDGEbuilder/scene.html), for mod makers
+- [Scene format](https://edgemodders.github.io/EDGEbuilder/scene.html), for mod makers, with a JSON Schema for each version
+- [Generated scenes](https://edgemodders.github.io/EDGEbuilder/generated-scenes.html): the command line, for scenes a program writes
 - [Source and issues](https://github.com/Edgemodders/EDGEbuilder)

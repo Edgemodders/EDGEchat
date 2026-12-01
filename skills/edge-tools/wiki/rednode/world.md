@@ -1,9 +1,9 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/world.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/world.html (reviewed 2026-11-25) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/world.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/world.html (reviewed 2026-11-30) -->
 
 # The world: objects, scenes and pins
 
-The `world` part of the `rednode` package puts things into the running game: a prop, a person, a whole scene, or a labelled pin over a place. It can also animate the people you spawn and set the weather. EDGEbuilder, EDGE's world builder, is built on it.
+The `world` part of the `rednode` package puts things into the running game: a prop, a person, a whole scene, or a labelled pin over a place. It can also animate the people you spawn, and V, set the weather, and read a skeleton's live pose. EDGEbuilder, EDGE's world builder, is built on it.
 
 | On this page | Needs | Status |
 |---|---|---|
@@ -11,8 +11,10 @@ The `world` part of the `rednode` package puts things into the running game: a p
 | [Objects far from V](https://edgemodders.ai/wiki/rednode/world.html#objects-far-from-v) | Codeware; REDnode 0.58.0 or later | Passed in game with boxes. Heavier objects and people are untried |
 | [Scenes, and what's near V](https://edgemodders.ai/wiki/rednode/world.html#scenes-and-whats-near-v) | Codeware | Passed in game |
 | [Animations on people you spawn](https://edgemodders.ai/wiki/rednode/world.html#animations-on-people-you-spawn) | Codeware; REDnode 0.67.3 or later. [Your own workspots](https://edgemodders.ai/wiki/rednode/world.html#your-own-workspots) also need REDbridge and two permissions | Passed in game |
+| [V as an actor](https://edgemodders.ai/wiki/rednode/world.html#v-as-an-actor) | Codeware; REDnode 0.81.0 or later. A workspot written for V also needs REDbridge and two permissions | Passed in game. The scene tier option is experimental |
 | [Weather](https://edgemodders.ai/wiki/rednode/world.html#weather) | REDnode 0.67.3 or later | Passed in game |
 | [The world's own objects](https://edgemodders.ai/wiki/rednode/world.html#the-worlds-own-objects) | REDnode 0.67.3 or later | Experimental. Passed in game on static objects; objects placed as entities can't be picked yet |
+| [Bones](https://edgemodders.ai/wiki/rednode/world.html#bones) | Codeware; REDnode 0.81.0 or later | Passed in game |
 | [Pins](https://edgemodders.ai/wiki/rednode/world.html#pins) | REDnode 0.59.1 or later. Styles, pins on objects and `label` need 0.62.4; `goTo` and pin sets 0.65.3 | Passed in game |
 
 New to calling the game? Read [The game API](https://edgemodders.ai/wiki/rednode/game-api.html) first: every call here needs `await`.
@@ -137,7 +139,7 @@ In REDnode's test it worked at 300 m, 1 km and 4 km, and the objects stayed with
 
 | Call | Does |
 |---|---|
-| `world.load(scene, options)` | Loads an EDGEbuilder scene into the running game: its meshes, entities and people, but not lights yet. Pass a `.scene.json` file's path in your package, or the scene itself. Loading a scene of the same name again replaces it. It gives back what it spawned and what it skipped, with the reason. Since 0.70.0, `kinds` loads only some kinds of object, such as `{ kinds: ['npc'] }` for a scene whose props are already baked into the game, and `skip` leaves out objects by their id in the scene |
+| `world.load(scene, options)` | Loads an EDGEbuilder scene into the running game: its meshes, entities and people, but not lights yet. Pass a `.scene.json` file's path in your package, or the scene itself. Loading a scene of the same name again replaces it. It gives back what it spawned and what it skipped, with the reason. Since 0.70.0, `kinds` loads only some kinds of object, such as `{ kinds: ['npc'] }` for a scene whose props are already baked into the game, and `skip` leaves out objects by their id in the scene. Since 0.75.0 it also reads scene format 3, the scenes that change the game's own world, such as a door taken away: their objects load as before, the changes to the game's own objects are not made yet, and the answer's `notes` say how many were left out |
 | `world.unload(name)` | Removes what `world.load` spawned for that scene |
 | `world.near({ radius, files, uses })` | The entities near V, nearest first (within 15 m unless you give `radius`), with each one's class, distance and appearance. With `files: true`, the files each one uses; with `uses`, only the entities that use one of the files you name |
 | `world.files(entity)` | The files one entity uses: its template and everything its components name, as path [hashes](https://edgemodders.ai/wiki/glossary.html) |
@@ -219,6 +221,41 @@ await world.jumpWorkspot(id, 'crossed');
 | A T pose, once | Each person shows a brief T pose the first time they play a written workspot. Start it while they are out of view |
 | What a clip can't do | A clip has no in or out point, speed or repeat count. To cut one short, jump to the next on a timer of your own |
 
+## V as an actor
+
+Since 0.81.0 the same calls play a workspot on **V**: pass `"player"` in place of a person's id. It is for directing V in a scene, as EDGEdir does, or for watching an animation on V, as REDcode's Animation Tools do. The workspot can be one of the game's own player workspots, or one you write with `world.writeWorkspot` on V's skeleton.
+
+```js
+import { world } from 'rednode';
+
+const r = await world.useWorkspot('player', {
+  workspot: 'base\\workspots\\player\\ground\\player__stand__dance__01.workspot',
+});
+console.log(r.started ? 'V is dancing' : `Not started: ${r.why}`);
+// later
+await world.stopWorkspot('player');
+```
+
+| Do | You should see |
+|---|---|
+| Load a save, stand on open flat ground, outside combat, and run the code | V dances, seen in first person, and `V is dancing` in the log. When the dance ends, V walks again |
+| Run `await world.workspotState('player')` while it plays | `inWorkspot` true, the workspot's path, and `tier` |
+
+| Call with `"player"` | Does |
+|---|---|
+| `world.useWorkspot("player", { workspot, entry?, camera?, tier? })` | Plays the workspot on V where V stands. `entry` starts at one animation by name. `camera: false` holds the view still; by default the player can look round. A second call replaces the first |
+| `world.jumpWorkspot("player", name)` | Moves V to another animation at once. `false` when V isn't in a workspot your package started |
+| `world.workspotState("player")` | As for a person, plus V's scene tier |
+| `world.stopWorkspot("player")` | Ends it and gives V back |
+
+**V is always given back:** when the workspot ends by itself, at `stopWorkspot`, when a save loads, and when your package stops, crashes or is switched off. REDnode takes V out of the workspot before it removes anything else your package spawned.
+
+| Good to know | |
+|---|---|
+| First person | V plays it in first person, so you see V's arms. A third-person view of V acting passed a test as a spike, and is not a call yet |
+| V's own workspots | Write them on V's skeleton: `rig: 'base\\characters\\entities\\player\\player_woman_skeleton.rig'`, or `player_man_skeleton.rig` for a man's body, with clips from V's own animation sets under `base\animations\player\`. See [Your own workspots](https://edgemodders.ai/wiki/rednode/world.html#your-own-workspots) |
+| `tier`, experimental | Raises V's **scene tier** while the workspot plays, as the game's own scenes do, from 2 to 5. At tier 3 the player can look round but can't walk V out of it or draw a weapon; tiers 4 and 5 only shifted the view slightly in the test. It goes back to tier 1 when V is given back |
+
 ## Weather
 
 Set the weather and hold it, as a quest does, then give it back:
@@ -281,6 +318,36 @@ await world.setVisible(hits[0].id, false);   // hidden for the session
 | When your mod stops | What it hid shows again, and its outlines go |
 | Only when used | Nothing of it runs until a mod calls it |
 | Credit | A port of [RED Hot Tools](https://github.com/psiberx/cp2077-red-hot-tools)' world node registry (MIT licence) to game 2.5 |
+
+## Bones
+
+For animation tools, such as REDcode's: `world.bones` reads the **live pose** of a person's skeleton (since 0.81.0), as the game holds it in that frame. Game 2.5 has no script call for this, so REDnode reads it itself.
+
+```js
+import { world } from 'rednode';
+
+const read = await world.bones(id, { bones: ['LeftHand', 'Head'], space: 'both' });
+for (const c of read.components) {
+  if (c.sameAs) continue;                       // the same skeleton, read once
+  for (const b of c.bones) console.log(c.name, b.name, b.parent, b.model.t);
+}
+```
+
+| Option | Means |
+|---|---|
+| `components` | Only these animated components, by name, such as `root` or `deformations`. Default: all |
+| `bones` | Only these bones, by name. Default: every bone, about 500 for a person |
+| `space` | `"local"` (each bone relative to its parent, the default), `"model"` (relative to the entity), or `"both"` |
+| `bind` | `true` adds each bone's bind pose from its own rig |
+
+Each bone has its name, its parent's name, and its transforms as `{ t, r, s }`: the place, the rotation as a quaternion, and the scale. The entity is an id from `world.spawn` or `world.near`, or a game reference.
+
+| Good to know | |
+|---|---|
+| Deformation helpers | A person's helper bones, which bulge elbows and shoulders, are in it. Past about 20 m the game stops moving them, and they read their bind pose |
+| One skeleton, several components | A person's `root`, `face_rig` and `deformations` share one skeleton: it is read once, and the others answer `sameAs` |
+| Cost | A read holds the game thread about 70 ms. Read on a button or now and then, not every frame |
+| Assistants | Claude Code can read it through the read-only MCP tool `world_bones`, with no ask. See [Agents and MCP](https://edgemodders.ai/wiki/rednode/agents.html) |
 
 ## Pins
 

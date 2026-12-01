@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/ui-tools.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/ui-tools.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/ui-tools.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/ui-tools.html (reviewed 2026-11-29) -->
 
 # REDnode UI Tools
 
@@ -71,7 +71,7 @@ Install it after REDnode: it goes into REDnode's apps folder. To remove it, remo
 
 The Workbench window opens. Its **Inspect** tab works straight away; the other tabs need a permission first (next section).
 
-(Screenshot on the wiki, "The UI Workbench in the Mod Manager": The Mod Manager with UI Workbench selected: its details on the right with the Running switch on, Pin to launcher, and the Permissions part with the red warning under managing REDnode and its Allowed switch.)
+(Screenshot on the wiki, "The UI Workbench in the Mod Manager": The Mod Manager with UI Workbench selected in the list: the top of its details on the right, with the Open switch on and Pin to launcher under it.)
 
 ### The admin permission
 
@@ -81,7 +81,9 @@ Four of the Workbench's jobs need REDnode's **admin** permission, shown in the M
 |---|---|
 | **Try**, **To source**, the **Edit** and **Projects** tabs, **Export** | **Inspect**: the tree, Pick, the details, Path, JSON, Read all |
 
-To allow it: in the Mod Manager, select **UI Workbench**, read the warning under **Permissions**, and switch **Allowed** on for **managing REDnode**. Then open the tab you wanted again. Without it, Edit and Projects say: "Edit and Projects need the admin permission: allow it for UI Workbench in the Mod Manager (Permissions), then open this tab again."
+To allow it: in the Mod Manager, select **UI Workbench**, scroll its details down to **Permissions**, read the warning there, and switch **Allowed** on for **managing REDnode**. Then open the tab you wanted again. Without it, Edit and Projects say: "Edit and Projects need the admin permission: allow it for UI Workbench in the Mod Manager (Permissions), then open this tab again."
+
+(Screenshot on the wiki, "The admin permission in the Mod Manager": The Mod Manager with UI Workbench selected and its details scrolled down to the Permissions part: managing REDnode with the red warning under it, and its Allowed switch on.)
 
 It is a strong permission: a package that has it can stop or start any other package. The Workbench uses it only to run your projects and for Try. Allow it for tools you trust. You can switch it off again at any time, and Inspect keeps working.
 

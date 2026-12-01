@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/debugging.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/debugging.html (reviewed 2026-11-21) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/debugging.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/debugging.html (reviewed 2026-11-30) -->
 
 # Debugging
 
@@ -94,11 +94,13 @@ Open it from the window's debug button in Developer mode, or from the [Mod Manag
 For a Node mod, select it in the Mod Manager and switch on **Debug (Node inspector)**:
 
 1. REDnode restarts the mod in a process of its own, even if it was in a shared one, with Node's inspector switched on. The inspector is the part of Node a debugger connects to. Its address appears in the Mod Manager with a **Copy** button.
-2. **Node debugger: In the game** opens Chromium's DevTools for Node as an overlay window. Its Console runs inside your mod.
+2. **Node debugger: In the game** opens Chromium's DevTools for Node as an overlay window. Its Console runs inside your mod. If the debugger is open already, behind other windows, it comes to the front (since 0.81.0).
 3. In **Sources**, press **Ctrl+P** and type your file's name to open it. Click a line number to set a breakpoint.
 4. Do whatever runs that line, for example press your mod's button. The mod stops there. Step through, then press Resume (**F8**).
 
 **On the desktop** opens the same debugger in a desktop window.
+
+With the [Mod Editor](https://edgemodders.ai/wiki/rednode/mod-editor.html) pack, its own **Debug** button does steps 1 and 2 for you: it restarts the mod with the inspector and opens the debugger in the game by itself.
 
 | Good to know | |
 |---|---|

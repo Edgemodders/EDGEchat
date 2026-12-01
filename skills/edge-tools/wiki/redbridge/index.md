@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/redbridge/index.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/redbridge/ (reviewed 2026-11-22) -->
+<!-- Copied from EDGEweb's docs/wiki/redbridge/index.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/redbridge/ (reviewed 2026-11-30) -->
 
 # REDbridge
 
@@ -57,7 +57,7 @@ REDbridge needs Microsoft's free .NET 10 runtime. EDGEdeck and REDnode install i
 
 ## Status
 
-**Released.** The latest is REDbridge 0.19.0 (2026-11-22), for game 2.5, built with WolvenKit 10.0.0-beta.1. 0.19.0 names Uthana in the shared key store, and an animation imported from Blender no longer crashes the game when it starts, for REDcode's Animation Tools. 0.18.0 keeps the EDGE tools' shared AI service keys, for REDcode's Keys view: only a tool that asks for the key store when it starts REDbridge can read them, so REDnode's mods cannot. 0.17.0 reads where each member of a synced animation stands, for REDcode's synced sets, and fixes animations that collapsed to one point or moved too fast. 0.16.0 removes things such as doors from the game's own world, for EDGEbuilder. 0.15.0 imports animations from Blender. 0.14.0 reads the game's animations without unpacking them, for EDGEdir's animation index. It is on [GitHub](https://github.com/Edgemodders/REDbridge/releases), and the tools fetch it from there.
+**Released.** The latest is REDbridge 0.22.0 (2026-11-30), for game 2.5, built with WolvenKit 10.0.0-beta.1. 0.22.0 adds a second download with .NET 10 built in, for Linux under Proton, where .NET can't be installed: REDnode's next release fetches it there. It also keeps the game's window drawn right in REDcode's coming Game view when the window changes size or your monitors use different scaling. 0.21.0 reads, for each mesh in a world sector, the distances at which the game hides it: a stand-in mesh for distance goes when you come close, and detail goes from far. It also reads every copy of an occluder (a shape the game uses to skip drawing what is behind it) and gives each copy its own box. Both are for REDcode's sector view. 0.20.0 lets REDcode's file editor read and change what is packed inside a world sector, such as each copy of an instanced mesh, which before was one block of data. It also lists a sector's variants (the versions of an area that quests switch between) and the sectors that installed mods and your own project add, for REDcode's sector layers. And it can hold the game's window inside a VS Code tab, for REDcode's coming Game view; that part is off unless REDcode asks for it. 0.19.0 names Uthana in the shared key store, and an animation imported from Blender no longer crashes the game when it starts, for REDcode's Animation Tools. 0.18.0 keeps the EDGE tools' shared AI service keys, for REDcode's Keys view: only a tool that asks for the key store when it starts REDbridge can read them, so REDnode's mods cannot. 0.17.0 reads where each member of a synced animation stands, for REDcode's synced sets, and fixes animations that collapsed to one point or moved too fast. 0.16.0 removes things such as doors from the game's own world, for EDGEbuilder. 0.15.0 imports animations from Blender. 0.14.0 reads the game's animations without unpacking them, for EDGEdir's animation index. It is on [GitHub](https://github.com/Edgemodders/REDbridge/releases), and the tools fetch it from there.
 
 | | |
 |---|---|
@@ -65,7 +65,7 @@ REDbridge needs Microsoft's free .NET 10 runtime. EDGEdeck and REDnode install i
 | **Game version** | 2.5. On a game kept at 2.31, see [Game 2.31](https://edgemodders.ai/wiki/redbridge/install.html#game-231) |
 | **Used by** | EDGEdeck, REDcode, REDnode, EDGEbuilder, EDGEmat, EDGEwave, EDGEquest and EDGEchat |
 | **In the game** | The baking it does for EDGEbuilder passed its tests in game 2.5: baked objects are in the world, solid, and drawn at the distance the scene sets |
-| **Planned** | Linux. Not scheduled |
+| **On Linux** | Under Proton, the build with .NET inside (0.22.0 and later) runs in the game's prefix. A Linux program of its own is planned, not scheduled |
 
 What changed in each release is in the [changelog](https://github.com/Edgemodders/REDbridge/blob/main/CHANGELOG.md).
 

@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/assistants.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/redcode/assistants.html (reviewed 2026-11-25) -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/assistants.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/redcode/assistants.html (reviewed 2026-11-29) -->
 
 # Assistants and MCP
 
@@ -143,7 +143,7 @@ claude mcp add redcode -- npx -y @edgemodders/redcode-mcp --bridge "D:\Tools\RED
 - The server starts REDbridge on the first tool call. Loading the list of game files takes about three seconds; after that it stays up for the session.
 - The first TweakDB call takes about 12 seconds, as in REDcode.
 - If REDbridge stops, the next call starts it again. Files the assistant had open for editing are closed by that, so it has to open them again.
-- It works with the REDbridge that REDcode installs. A few of the newest options need REDbridge 0.12.0 or later.
+- It works with the REDbridge that REDcode installs.
 - `redcode-mcp` needs no key of its own. The assistant you connect it to has its own account and its own costs.
 - `redcode-mcp` 0.7.0 is the latest, released with REDcode 0.10.17. It works with REDbridge 0.18.0, as REDcode does. The animation tools take your Uthana key from the shared store you set in the [Keys view](https://edgemodders.ai/wiki/redcode/settings.html#the-keys-view), or from the `UTHANA_API_KEY` environment variable.
 - REDnode adds two more tools when REDcode is open, through REDnode's own MCP server: `redcode__project`, the project open in REDcode, and `redcode__display`, the game's window mode and resolution with the sizes it offers. See [REDnode](https://edgemodders.ai/wiki/redcode/other-tools.html#rednode).

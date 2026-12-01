@@ -1,11 +1,13 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/install.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/install.html (reviewed 2026-11-18) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/install.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/install.html (reviewed 2026-11-30) -->
 
 # Install and set up REDnode
 
-REDnode comes as one zip, laid out like the game folder, so you can install it with Vortex, [EDGEdeck](https://edgemodders.ai/wiki/edgedeck/) or by hand. The current release is **0.67.3** (2026-11-18), for **game version 2.5**. Allow about fifteen minutes.
+REDnode comes as one zip, laid out like the game folder, so you can install it with Vortex, [EDGEdeck](https://edgemodders.ai/wiki/edgedeck/) or by hand. The current release is **0.81.0** (2026-11-30), for **game version 2.5**. Allow about fifteen minutes.
 
 If you kept your game on version 2.31, install REDnode **0.37.0** instead, the last release for 2.31. The two don't mix: a REDnode made for 2.5 won't load on 2.31, and 0.37.0 won't load on 2.5.
+
+**On Linux,** the same zip runs under Steam's Proton, with two extra steps (a Visual C++ runtime in the game's prefix, and a launch option). They are on [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html#set-up-rednode-under-proton).
 
 If the steps below look like too much, ask on [Discord](https://discord.gg/63qP3Erw43): someone can walk you through it.
 
@@ -26,7 +28,7 @@ If the steps below look like too much, ask on [Discord](https://discord.gg/63qP3
 
 | You need | Notes |
 |---|---|
-| Cyberpunk 2077 on Windows, **version 2.5** | Tested on Steam. GOG and Epic copies are untested. For 2.31, REDnode 0.37.0 |
+| Cyberpunk 2077 on Windows, **version 2.5** | Tested on Steam. GOG and Epic copies are untested. For 2.31, REDnode 0.37.0. On Linux, under Proton: see [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html) |
 | [RED4ext](https://github.com/WopsS/RED4ext/releases) 1.31 or later | Required. RED4ext is the framework that loads plugins such as REDnode into the game |
 | [redscript](https://github.com/jac3km4/redscript/releases) | Required. redscript compiles scripts into the game, and REDnode adds a few small scripts of its own |
 | [Codeware](https://github.com/psiberx/cp2077-codeware) | Optional. Only packages that place objects in the world (1.14 or later) or work with the game's own UI (the Ink samples and the [UI Tools](https://edgemodders.ai/wiki/rednode/ui-tools.html) pack ask for 1.16 or later) need it |

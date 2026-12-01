@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgemat/tutorial-worn-leather.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgemat/tutorial-worn-leather.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgemat/tutorial-worn-leather.html (reviewed 2026-11-22) -->
 
 # Tutorial: worn leather

@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgechat/recolor.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgechat/recolor.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/edgechat/recolor.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgechat/recolor.html (reviewed 2026-11-26) -->
 
 # Recolor a jacket
 

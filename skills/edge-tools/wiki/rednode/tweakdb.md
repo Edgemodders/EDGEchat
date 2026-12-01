@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/tweakdb.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/tweakdb.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/tweakdb.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/tweakdb.html (reviewed 2026-11-30) -->
 
 # TweakDB from code
 
@@ -104,6 +104,8 @@ REDnode remembers each flat's value from before your package first changed it, a
 | Set your values every time your package starts | They are gone after each stop |
 | Switching your mod off really removes its changes | Players can trust the switch |
 | Records you clone or create stay until the game closes | TweakDB can't remove a record |
+
+`tweakdb.changes()` lists your package's own changes that are still in place, which REDnode will undo when it stops (since 0.81.0). Use it to warn the player before your package closes, as the Console does.
 
 **Things already in the game may not follow.** An item V already carries, or a car already spawned, may keep the values it copied when it was made. Which ones do is not yet confirmed. If a change doesn't show, try a fresh object: a new item, or a save load.
 

@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedir/sets.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgedir/sets.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgedir/sets.html (reviewed 2026-11-21) -->
 
 # Sets
@@ -62,6 +62,6 @@ Each person stands at their place from the set, facing as placed. Each prop show
 
 ## In the game
 
-A scene on a set plays **where the set is** in the world, not in front of V. When it plays, EDGE Director loads the set's props and its other people, and spawns the people the scene directs at their places. **Stop** removes all of it.
+A scene on a set plays **where the set is** in the world, not in front of V. When it plays, EDGEdirector loads the set's props and its other people, and spawns the people the scene directs at their places. **Stop** removes all of it.
 
 This has run only against a stand-in, not in the game, and only with a set file written by hand in EDGEbuilder's format. Treat it as untested.

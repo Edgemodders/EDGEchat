@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedir/actors.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedir/actors.html (reviewed 2026-11-21) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedir/actors.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedir/actors.html (reviewed 2026-11-29) -->
 
 # Actors and animations
 
@@ -13,7 +13,7 @@ An **actor** is a character of the game chosen for a track. An **animation** is 
 | [Animations](https://edgemodders.ai/wiki/edgedir/actors.html#animations) | The Animations view, search and filters |
 | [Putting an animation on a track](https://edgemodders.ai/wiki/edgedir/actors.html#putting-an-animation-on-a-track) | |
 | [The rig rule](https://edgemodders.ai/wiki/edgedir/actors.html#the-rig-rule) | Why some animations do not fit |
-| [Animations made in EDGEfab](https://edgemodders.ai/wiki/edgedir/actors.html#animations-made-in-edgefab) | |
+| [Made animations](https://edgemodders.ai/wiki/edgedir/actors.html#animations-made-in-edgefab) | Clips made in REDcode |
 
 ## Actors
 
@@ -25,7 +25,7 @@ Select an actor track and click **Choose Actor...** in the inspector.
 | **V (the player)** | On top, once for each body. A scene has V once at most |
 | An appearance | Most characters have several looks. A second list offers them; "Any" lets the game pick |
 
-(Screenshot on the wiki, "Choosing an actor": The Choose Actor list in VS Code with a few letters typed: V on top in two bodies, then matching characters of the game, each with its record name.)
+(Screenshot on the wiki, "Choosing an actor": The Choose Actor list in VS Code before anything is typed: V on top in two bodies, then characters of the game, each with its record name.)
 
 The inspector then shows the actor, their **record** (the game's name for the character), appearance and **rig** (their skeleton). **Change Actor...** swaps in someone else and keeps the track's clips.
 
@@ -34,7 +34,7 @@ V in a scene:
 | Where | What happens |
 |---|---|
 | The preview | V shows as the game's base body for V's rig, without a head: your V's own head and looks cannot be read from the game's files |
-| The game | **V does not play in the game yet.** V's track is left out, and EDGEdir says so before it plays. It waits on work in REDnode |
+| The game | **V does not play in the game yet.** V's track is left out, and EDGEdir says so before it plays. REDnode tried it in the game on 2026-11-23: V can be put into the game's own player poses, but the animations of the game's other people do not play on V, whose skeleton is another one. So V will need animations made for V's own skeleton; how EDGEdir offers that is not designed yet |
 
 ## Animations
 
@@ -43,10 +43,10 @@ The **Animations** view lists what EDGEdir read from your game.
 | Group | Holds |
 |---|---|
 | **Game** | The game's animation files, about 14,000, by folder. Open a file to see the animations in it, each with its length |
-| **Project** | Animations made in EDGEfab in the open REDcode project |
-| **Library** | Animations made in EDGEfab and kept in your EDGE Library |
+| **Project** | Animations made in REDcode in the open REDcode project |
+| **Library** | Made animations kept in your EDGE Library |
 
-(Screenshot on the wiki, "The Animations view": The Animations view with a search typed: a list of the game's animations that match, each with its length and its file, and a + at the right of the row under the mouse.)
+(Screenshot on the wiki, "The Animations view": The Animations view with a search typed: a list of the game's animations that match, each with its length and its file. A + shows at the right of a row when the mouse is over it.)
 
 | In the view's title bar | Does |
 |---|---|
@@ -75,8 +75,8 @@ Every animation is made for one **rig**, a skeleton. Most women of the game shar
 
 Turning on **Only What Fits the Selected Actor** keeps unfit animations out of sight.
 
-## Animations made in EDGEfab
+## Made animations {#animations-made-in-edgefab}
 
-[EDGEfab](https://edgemodders.ai/wiki/edgefab/) is the EDGE tool for making single animations, for instance from a video. An animation it stores shows here under **Project** or **Library**, and goes onto a lane with **+** like the game's.
+[REDcode](https://edgemodders.ai/wiki/redcode/) is the EDGE tool that makes and edits single animations, from a file or from words. A clip it stores in the open project shows here under **Project**, and goes onto a lane with **+** like the game's; one kept in your EDGE Library is meant to show under **Library**.
 
-Two limits for now. EDGEfab does not store animations yet, so these groups are normally empty. And **a made animation does not play in the game yet**: EDGEdir leaves such a clip out of the game and says so, and the clip before it goes on.
+Two limits for now. A clip REDcode made in a project was read and put on a track in a test by script on 2026-11-27; **a clip REDcode puts in the Library does not show here with the REDcode that is released now** (it stores it in another shape than EDGEdir reads). REDcode's next release stores it in the shape EDGEdir reads: in a test by script on 2026-11-29 with that unreleased REDcode, a Library clip was listed with no project open, went onto a track and played in the preview. Until then, keep the project open to use a made clip. And **a made animation does not play in the game from EDGEdir yet**: EDGEdir leaves such a clip out of the game and says so, and the clip before it goes on.

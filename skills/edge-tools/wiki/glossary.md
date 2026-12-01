@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/glossary.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/glossary.html (reviewed 2026-11-25) -->
+<!-- Copied from EDGEweb's docs/wiki/glossary.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/glossary.html (reviewed 2026-11-28) -->
 
 # Glossary
 
@@ -40,7 +40,7 @@ The words this wiki uses, in plain language. Every term has its own address, so 
 | <a id="activity-bar"></a>Activity bar | The strip of icons down the left edge of VS Code and EDGEkit. One icon per tool; click one to open that tool's panel |
 | <a id="command-palette"></a>Command palette | A search box for every command in the editor. Press **Ctrl+Shift+P** and type a tool's name |
 | <a id="edgekit"></a>EDGEkit | The EDGEmodders editor: a free app for Windows that looks and works like VS Code, with the EDGE editor tools built in. See [EDGEkit](https://edgemodders.ai/wiki/edgekit/) |
-| <a id="extension"></a>Extension | An add-on for VS Code or EDGEkit. REDcode, EDGEdeck, EDGEmat, EDGEwave, EDGEquest and EDGEhack are extensions |
+| <a id="extension"></a>Extension | An add-on for VS Code or EDGEkit. REDcode, EDGEdeck, EDGEmat, EDGEwave, EDGEquest, EDGEhack, EDGEfab and REDsave are extensions |
 | <a id="extension-pack"></a>Extension pack | An extension that only installs other extensions. EDGEkit's pack installs the EDGE tools in VS Code in one go |
 | <a id="open-vsx"></a><a id="vs-code-marketplace"></a>VS Code Marketplace, Open VSX | The two stores editors install extensions from. VS Code uses Microsoft's Marketplace; EDGEkit and VSCodium use Open VSX |
 | <a id="vs-code"></a>VS Code | Visual Studio Code, a free editor from Microsoft. Most EDGE tools run inside it or inside EDGEkit |
@@ -86,7 +86,7 @@ The words this wiki uses, in plain language. Every term has its own address, so 
 | <a id="deploy"></a>Deploy | EDGEdeck putting your switched-on mods into the game folder. On the same drive as the game it links the files (hardlinks), so they take no extra space; if your library is on another drive it copies them. Either way it records every file in its manifest |
 | <a id="desk"></a>The Desk | One tool's own scratch area for work in progress, kept across restarts until the work goes into a project or the EDGE Library. EDGEmat, EDGEhack, EDGEdir and EDGEwave have one |
 | <a id="edge"></a>EDGE | The platform: the EDGE toolkits working together |
-| <a id="edge-director"></a>EDGE Director | [EDGEdir](https://edgemodders.ai/wiki/edgedir/)'s app in the game, a REDnode window. It plays the scenes made in EDGEdir on real people and lets you adjust them where you stand. Not released yet |
+| <a id="edge-director"></a>EDGEdirector | [EDGEdir](https://edgemodders.ai/wiki/edgedir/)'s app in the game, a REDnode window. It plays the scenes made in EDGEdir on real people and lets you adjust them where you stand. Not released yet |
 | <a id="edge-library"></a>EDGE Library | One folder of your own where the EDGE tools keep finished work for good, outside any project: scenes, bakes, quickhacks, sounds and game files you set aside. Optional. See [The EDGE Library](https://edgemodders.ai/wiki/library.html) |
 | <a id="hardlink"></a>Hardlink | One file that appears in two folders at once. A deployed mod shows up in the game folder without taking extra space, because it is the very file in your library. It only works within one drive |
 | <a id="kind"></a>Kind | What is inside a mod, shown by EDGEdeck as small labels on each mod, such as framework or REDmod |
@@ -113,6 +113,7 @@ The words this wiki uses, in plain language. Every term has its own address, so 
 | <a id="hud-widget"></a>HUD widget | An overlay app the player only looks at, such as a clock in a corner of the screen |
 | <a id="ink-markup"></a>Ink markup | REDnode's way to write a panel the game draws on its own HUD: an `.ink.html` file with tags such as `<column>` and `<text>`. See [Native UI: ink markup](https://edgemodders.ai/wiki/rednode/ink-markup.html) |
 | <a id="launcher"></a>Launcher | REDnode's home in the game, behind the **REDNODE** tab: the list where you switch windows and mods on and off |
+| <a id="mod-editor"></a>Mod Editor | The app in REDnode's optional Mod Editor pack: a code editor in the game for REDnode mods, where Save runs your change. See [Mod Editor](https://edgemodders.ai/wiki/rednode/mod-editor.html) |
 | <a id="mod-log"></a>Mod log | A built-in REDnode window with every line every Node mod prints, live |
 | <a id="mod-manager"></a>Mod Manager | REDnode's in-game list of installed packages. New packages appear there first; you switch them on, allow their permissions and pin them. Not EDGEdeck, which manages game mods before the game starts |
 | <a id="mod-service"></a><a id="service"></a>Mod service | Functions a REDnode package offers for other packages to call. A package can offer some of them to AI assistants as tools |

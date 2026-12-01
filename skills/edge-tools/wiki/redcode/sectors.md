@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/sectors.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/redcode/sectors.html (reviewed 2026-11-25) -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/sectors.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/redcode/sectors.html (reviewed 2026-11-28) -->
 
 # The sector view
 
@@ -103,7 +103,11 @@ The buttons above the list act on the whole selection. They are icons too:
 
 ## Search
 
-The search box at the bottom of a sector's 3D view selects what it finds: every thing whose node data or node holds the words, such as a mesh's name or a class. `soda` selects the soda cans. The count shows beside the box. Clearing the box clears the count; **Back** returns to the selection before.
+The search box at the bottom of a sector's 3D view selects what it finds when you press Enter: every thing whose node data or node holds the words in its values, such as a mesh's path or a debug name. `soda` selects the soda cans. The status line says how many matched and how many things were selected. Esc clears the box and that line and keeps the selection; the selection list's **Back** returns to the one before.
+
+Tested by script: the search selecting, Esc and Back.
+
+In 0.10.17 the search reads the file's values only. It does not find a class name (`worldEntityNode`), or the mesh of a cooked or instanced node, such as the catwalks: those say "none is a thing in the view". [Sector scripts](https://edgemodders.ai/wiki/redcode/sectors.html#sector-scripts) find those for now. The next release finds both.
 
 On a mesh's or an animation's 3D view, the same box finds values in the file, and shows the matches in **Tree**.
 

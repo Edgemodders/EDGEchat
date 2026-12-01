@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgebuilder/arranging.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgebuilder/arranging.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/edgebuilder/arranging.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgebuilder/arranging.html (reviewed 2026-11-27) -->
 
 # Arranging a scene
 
@@ -49,7 +49,7 @@ Everything on [Positioning objects](https://edgemodders.ai/wiki/edgebuilder/posi
 | **S** | They scale from their middle: they spread out and grow |
 | **Delete**, **Drop to floor** | Each object is deleted, or lowered to the floor below it |
 
-With several objects selected, the **Selected** panel changes too:
+With several objects selected, the **Selected Object** panel changes too:
 
 | Field | With several objects selected |
 |---|---|
@@ -72,9 +72,9 @@ A **group** keeps objects together, so one click picks them all. Group a table w
 
 The **Scene** tab's list is a tree: each group shows **group of N** at its right, and its objects under it. The arrow beside a group folds them away and back. Groups can hold other groups.
 
-With a group selected, the **Selected** panel has a **Group name** field. Type a name and press **Enter**.
+With a group selected, the **Selected Object** panel has a **Group name** field. Type a name and press **Enter**.
 
-(Screenshot on the wiki, "Groups in the Scene tab": The Scene tab's list as a tree: a group with its name and arrow, three crates under it, a second group folded, and the Group name field in the Selected panel.)
+(Screenshot on the wiki, "Groups in the Scene tab": The Scene tab's list as a tree: a group with its name and arrow, three crates under it, a second group folded, and the Group name field in the Selected Object panel.)
 
 ## Duplicate
 

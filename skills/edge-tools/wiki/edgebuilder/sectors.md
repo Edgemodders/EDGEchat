@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgebuilder/sectors.md at b4b8f65 2026-11-25 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgebuilder/sectors.html (reviewed 2026-11-23) -->
+<!-- Copied from EDGEweb's docs/wiki/edgebuilder/sectors.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgebuilder/sectors.html (reviewed 2026-11-27) -->
 
 # Sectors: what the game placed, piece by piece
 
@@ -54,12 +54,14 @@ Click a sector. A drawer opens to the left of the window with everything that se
 
 | Do | Result |
 |---|---|
-| Click a row | The entry is picked: the **Picked in the world** panel on the World tab describes it, and it gets an outline in the game when it is loaded and draws something |
+| Click a row | The entry is picked: the **Selected Node** panel on the World tab describes it, and it gets an outline in the game when it is loaded and draws something. A quick tap of the right button in the world unpicks it (0.14.0) |
 | Click it twice | Edit goes on and the camera flies to it |
 | Press its eye | It disappears from the game until you press the eye again or EDGEbuilder stops |
 | **Remove from world** in the panel | The entry is removed as part of the open scene, and the bake keeps it removed, exactly as with a [door](https://edgemodders.ai/wiki/edgebuilder/doors.html#removing-and-bringing-back). **Restore** on the Scene tab brings it back |
 
 An entry that places a working door is picked as that door, so it also has **Open**, **Close** and **Lock**.
+
+**The other way round.** To find which sector and entry placed something you can see, switch on [Pick under the cursor](https://edgemodders.ai/wiki/edgebuilder/doors.html#pick-under-the-cursor) and click it: its drawer names the **Node** and the **Sector** (0.14.0).
 
 ## Try it
 
