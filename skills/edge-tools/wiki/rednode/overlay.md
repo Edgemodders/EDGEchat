@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/overlay.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/overlay.html (reviewed 2026-11-30) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/overlay.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/overlay.html (reviewed 2026-12-01) -->
 
 # Using the overlay
 
@@ -267,6 +267,8 @@ Every item has an id in **TweakDB**, the game's database of items and stats, suc
 | **Stop** (a button) | Ends a line that never finishes, such as an endless loop. The Console starts again; the game and your other mods carry on |
 
 The Console's window can be resized: drag the grip in its bottom-right corner (since 0.81.0).
+
+While a line runs, a dim **Running…** line under it counts the seconds, and after 10 s it points to **Stop**; the result takes its place (since 0.84.0).
 
 Closing the Console's window ends the Console. What you typed before is kept for next time. Closing it also undoes any TweakDB changes made from it, so while some are in place its **✕** asks first: **Close and undo**, or **Keep open** (since 0.81.0). The Console's switch in the launcher closes it at once, without asking.
 

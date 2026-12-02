@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/lipsync.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/lipsync.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/redcode/lipsync.html (reviewed 2026-11-29) -->
 
 # The Lip Sync editor

@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/redagent/index.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/redagent/index.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/redagent/ (reviewed 2026-11-25) -->
 
 # REDagent

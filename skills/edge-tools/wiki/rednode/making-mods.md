@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/making-mods.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/making-mods.html (reviewed 2026-11-30) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/making-mods.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/making-mods.html (reviewed 2026-12-01) -->
 
 # Making mods and apps
 
@@ -165,6 +165,7 @@ try {
 | `front` | Your windows stay above other packages' windows, with REDnode's own tools | [Spaces and layers](https://edgemodders.ai/wiki/rednode/spaces.html) |
 | `solo` | Solo mode: hiding every other package's windows while your tool works | [Spaces and layers](https://edgemodders.ai/wiki/rednode/spaces.html) |
 | `archives` | Swapping changed archives into the running game, through [REDswap](https://edgemodders.ai/wiki/rednode/redswap.html) | [Swapping archives](https://edgemodders.ai/wiki/rednode/more-apis.html#swapping-archives-into-the-running-game) |
+| `saves` | Loading, making and deleting the player's saves (since 0.84.0). Listing them needs nothing | [Saves](https://edgemodders.ai/wiki/rednode/more-apis.html#saves) |
 | `keys:<service>` | The player's [shared key](https://edgemodders.ai/wiki/rednode/settings.html#shared-keys) for an AI service, such as `keys:anthropic` | [Data and secrets](https://edgemodders.ai/wiki/rednode/node-mods.html#data-and-secrets) |
 | `admin` | Managing REDnode itself: stopping and starting other packages, and changing the game's own UI widgets live. For tools such as the [UI Workbench](https://edgemodders.ai/wiki/rednode/ui-tools.html) and the [Mod Editor](https://edgemodders.ai/wiki/rednode/mod-editor.html). Players see a warning | REDnode's [Admin Tools guide](https://edgemodders.github.io/REDnode/admin-tools.html#the-admin-permission) |
 
@@ -227,6 +228,7 @@ Every package imports its tools from `rednode`. REDnode provides it: there is no
 | `quickhacks` | Your own logic for a quickhack | [More of the game](https://edgemodders.ai/wiki/rednode/more-apis.html#quickhack-functions) |
 | `audio` | Your own sound files, following the game's volume | [More of the game](https://edgemodders.ai/wiki/rednode/more-apis.html#sound) |
 | `archives` | Swapping archives into the running game | [More of the game](https://edgemodders.ai/wiki/rednode/more-apis.html#swapping-archives-into-the-running-game) |
+| `game.saves`, `game.load`, `game.save`, `game.deleteSave` | The player's saves: list, load, make, delete | [More of the game](https://edgemodders.ai/wiki/rednode/more-apis.html#saves) |
 | `ink` | The game's own UI: panels on the HUD, and reading the game's widgets (experimental, needs Codeware) | [Native UI: ink markup](https://edgemodders.ai/wiki/rednode/ink-markup.html), [More of the game](https://edgemodders.ai/wiki/rednode/more-apis.html#the-games-own-ui) |
 | `admin` | For admin tools: what every package costs, stopping and switching packages, and since 0.81.0 every package's folder, its Debug switch, its debuggers and the mod log | [Admin Tools guide](https://edgemodders.github.io/REDnode/admin-tools.html#the-admin-permission) |
 

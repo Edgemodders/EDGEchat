@@ -14,7 +14,7 @@ With the rename, write the section's **Nexus summary** under its heading: an HTM
 
 **Changed**
 
-- The EDGEmodders wiki in `edge-tools` is copied again after the 0.2.1 release, last on 2026-11-30: its EDGEchat section and the EDGEfab, EDGEhack and EDGEquest pages say they are part of EDGEchat now; EDGEdir's window in the game is named EDGEdirector; new pages for EDGEdir's sound, REDnode's Mod Editor and REDnode's Proton tools.
+- The EDGEmodders wiki in `edge-tools` is copied again after the 0.2.1 release, last on 2026-12-01: its EDGEchat section and the EDGEfab, EDGEhack and EDGEquest pages say they are part of EDGEchat now; EDGEdir's window in the game is named EDGEdirector; new pages for EDGEdir's sound, REDnode's Mod Editor, Proton tools and Save Manager.
 - `/edge:continue` names REDagent 0.4.6, its first release with the **VS Code** button.
 - edgedeck-mcp 0.34.4, from EDGEdeck's releases 0.34.2 to 0.34.4 (their fixes are in [EDGEdeck's changelog](https://github.com/Edgemodders/EDGEdeck/blob/main/CHANGELOG.md); among them, files a mod ships under `r6\storages` are placed again).
 

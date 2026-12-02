@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/spaces.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/spaces.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/spaces.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/spaces.html (reviewed 2026-11-30) -->
 
 # Spaces and layers
 
@@ -104,4 +104,4 @@ Solo mode ends when:
 - you withdraw the permission in the Mod Manager;
 - you press **End** beside the launcher tab.
 
-Everything that was hidden comes back. While solo mode is on, the other packages' windows stay hidden in every space.
+Everything that was hidden comes back, above the package that had solo mode (since 0.81.0; before, a full-screen package such as EDGEbuilder in Edit mode stayed on top and took the clicks meant for them). While solo mode is on, the other packages' windows stay hidden in every space.

@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedir/settings.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgedir/settings.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgedir/settings.html (reviewed 2026-11-27) -->
 
 # Settings, commands and keys
@@ -55,7 +55,7 @@ From the command palette (`Ctrl+Shift+P`, type `EDGEdir`), or from the views' bu
 | **Refresh** | Looks again for made animations |
 | **New Scene on This Set**, **Refresh Sets**, **Reveal in File Explorer** | In the Sets view |
 | **Show Log** | EDGEdir's log, for when something fails |
-| **Copy the Development Director into the Game** | For people working on EDGEdir itself: copies a built EDGEdirector into the game folder. Players install its zip instead |
+| **Copy the Development EDGEdirector into the Game** | For people working on EDGEdir itself: copies a built EDGEdirector into the game folder. Players install its zip instead |
 
 In the scene editor's toolbar: the transport, **Play in Game**, **Add Track**, **Add Clip** (on an audio track **Add Sound File** and **Add Game Sound** instead), **Add Transition**, **Split**, **Save as Sequence**, **Delete**, zoom out and in, **Fit**, **Snap**.
 

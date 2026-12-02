@@ -1,9 +1,9 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/install.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/install.html (reviewed 2026-11-30) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/install.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/install.html (reviewed 2026-12-01) -->
 
 # Install and set up REDnode
 
-REDnode comes as one zip, laid out like the game folder, so you can install it with Vortex, [EDGEdeck](https://edgemodders.ai/wiki/edgedeck/) or by hand. The current release is **0.81.0** (2026-11-30), for **game version 2.5**. Allow about fifteen minutes.
+REDnode comes as one zip, laid out like the game folder, so you can install it with Vortex, [EDGEdeck](https://edgemodders.ai/wiki/edgedeck/) or by hand. The current release is **0.84.0** (2026-12-01), for **game version 2.5**. Allow about fifteen minutes.
 
 If you kept your game on version 2.31, install REDnode **0.37.0** instead, the last release for 2.31. The two don't mix: a REDnode made for 2.5 won't load on 2.31, and 0.37.0 won't load on 2.5.
 

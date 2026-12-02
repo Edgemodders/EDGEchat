@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/agents.md at f24cdee 2026-11-30 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/agents.html (reviewed 2026-11-30) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/agents.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/agents.html (reviewed 2026-12-01) -->
 
 # Agents and MCP
 
@@ -97,7 +97,8 @@ The question comes from Claude Code, in its own window, not from the game. For t
 | `api_call` | Calls any game function. It can change your game, such as V's money or health |
 | `archives_reload` | Swaps changed archives into the running game, through [REDswap](https://edgemodders.ai/wiki/rednode/redswap.html). It replaces files in your game's mod folder, and a broken archive can crash the game |
 | `game_facts_set`, `game_journal_set` | Change quest facts or journal entries in your save |
-| `game_teleport` | Moves V |
+| `game_teleport` | Moves V, to a place or (since 0.84.0) to a journal entry's place, such as `points_of_interest/safehouses/judys_apartment` |
+| `game_load` | Loads a save by name, or the last one (since 0.84.0). The game you are in is left, and what you have not saved is lost |
 | `world_spawn`, `world_remove`, `world_load` | Put a prop, an object or a person in the world, remove it, or load an EDGEbuilder scene (since 0.70.0 only some kinds of object, or without some, with `kinds` and `skip`) |
 | `world_animate` | Plays, stops or reads a workspot (an animation) on a person the assistant spawned |
 | `world_weather_set` | Sets and holds the weather, or gives it back to the game |
@@ -123,6 +124,8 @@ The question comes from Claude Code, in its own window, not from the game. For t
 | `world_near`, `world_spawned` | What is around V, with the files each thing uses, and what the assistant put in the world |
 | `world_weather` | The weather now, who holds it, and every weather state |
 | `world_bones` | The live pose of a person's skeleton: each bone's name, parent and place (since 0.81.0). See [Bones](https://edgemodders.ai/wiki/rednode/world.html#bones) |
+| `game_saves` | Your saves, newest first, with location, quest and level (since 0.84.0) |
+| `world_place` | Where a place is, by a journal entry's path or a node's name, even far from V (since 0.84.0). See [Places by name](https://edgemodders.ai/wiki/rednode/world.html#places-by-name) |
 | `world_pin`, `world_unpin`, `world_pins` | Drop a labelled pin in the world, at a place or on an object. Pins are only drawn over the game and change nothing in it |
 | `mod_services`, `mod_read` | List the tools your mods offer, and run the ones that only read |
 

@@ -1,4 +1,4 @@
-<!-- Made from EDGEweb's docs/wiki at f24cdee 2026-11-30 by tools/sync-docs.mjs. -->
+<!-- Made from EDGEweb's docs/wiki at cbedb6a 2026-12-01 by tools/sync-docs.mjs. -->
 
 # The EDGEmodders wiki: every page
 
@@ -178,6 +178,7 @@ Live at https://edgemodders.ai/wiki/. A page's file here is its live URL's path 
 | REDnode | [Using the overlay](rednode/overlay.md) | REDnode's overlay in the game: F10 and the three modes, the pause menu, the launcher, moving and closing windows, app keys, HUD widgets, the Pins window, themes, the Console and keyboard shortcuts. |
 | REDnode | [Proton Tools: REDnode on Linux](rednode/proton-tools.md) | Proton Tools for REDnode, an optional pack for Cyberpunk 2077 under Proton on Linux: setting REDnode up there, then checking the setup, finding every folder in its Linux form and reading the logs from inside the game. |
 | REDnode | [REDswap: swapping archives into the running game](rednode/redswap.md) | REDswap, the plugin that loads a changed archive into the running game on version 2.5: what it does, a first swap to try, how to use it from REDnode, AI assistants and your own tools, and what to do when a swap does not show. |
+| REDnode | [Save Manager: your saves like files](rednode/save-manager.md) | Save Manager for REDnode, an optional pack for players: the game's saves shown like files in File Explorer, in folders of your own, with the game's pictures as large icons or a sortable details list, Save here with a name, Load, Move and Delete. Your saves never move or change. |
 | REDnode | [REDnode settings and controls](rednode/settings.md) | Every REDnode setting: the Settings drawer, per-package settings, shared keys, where REDnode keeps its files, and for mod makers development folders, permissions and manifest fields. |
 | REDnode | [Sound Tools: Sound Tracer, Sound Search and Hot swap](rednode/sound-tools.md) | REDnode's optional Sound Tools pack: see every sound the game plays as it plays, search and play the game's sound events, and swap an archive into the running game with Hot swap. |
 | REDnode | [Spaces and layers](rednode/spaces.md) | Sort REDnode's windows into spaces you switch between like virtual desktops, and how the tool layer and solo mode keep the right windows on top. |
