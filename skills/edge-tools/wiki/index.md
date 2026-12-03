@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/index.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/index.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/ (reviewed 2026-11-27) -->
 
 # The EDGE platform
@@ -16,7 +16,7 @@ EDGE is a family of toolkits. Five of them cover the whole life of a mod, and th
 | Stage | Toolkit | What it does | Latest release |
 |---|---|---|---|
 | Ask | [REDagent](https://edgemodders.ai/wiki/redagent/) | An AI assistant inside the game, powered by Claude. It writes, runs, checks and fixes mods with you while you play | 0.4.1 |
-| Create | [REDcode](https://edgemodders.ai/wiki/redcode/) | An editor for the game's files, built on VS Code. Browse the game's files, change them and pack your mod | 0.10.17, a preview |
+| Create | [REDcode](https://edgemodders.ai/wiki/redcode/) | An editor for the game's files, built on VS Code. Browse the game's files, change them and pack your mod | 0.10.18, a preview |
 | Build | [REDbridge](https://edgemodders.ai/wiki/redbridge/) | The helper that reads and writes the game's files for the other tools, with WolvenKit's own code. The tools download it for you | 0.22.0 |
 | Deploy | [EDGEdeck](https://edgemodders.ai/wiki/edgedeck/) | A mod manager. Add mods, turn them on or off, deploy them to the game, and undo | 0.34.4, a preview |
 | Run | [REDnode](https://edgemodders.ai/wiki/rednode/) | The part that runs in the game. Mods load and reload while you play, and draw their windows over the game | 0.81.0 |

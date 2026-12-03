@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/lipsync.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/lipsync.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/redcode/lipsync.html (reviewed 2026-11-29) -->
 
 # The Lip Sync editor
@@ -24,7 +24,7 @@ The **Lip Sync editor** shows those lines the way they play. Pick a character, p
 |---|---|
 | The Command Palette | Press `Ctrl+Shift+P` and run **REDcode: Open Lip Sync**. Pick a character from the list: the ones with the most scenes come first (V, Johnny, Panam), and you can type to filter. A tab **Lip Sync: \<character\>** opens |
 | A voice line in the [audio player](https://edgemodders.ai/wiki/redcode/viewers.html#sounds) | A **Lip Sync** button shows a moment after the sound loads, when the game has lip sync for that line. It opens the tab at the line. Sounds that are no voice line have no such button |
-| A lip sync set in the [animation view](https://edgemodders.ai/wiki/redcode/viewers.html#animations) | **Open in Lip Sync**, in the view's bar, opens the tab at the line of the clip you picked. Other `.anims` files have no such button |
+| A lip sync set in the [animation view](https://edgemodders.ai/wiki/redcode/animations.html#the-animation-view) | **Open in Lip Sync**, in the view's bar, opens the tab at the line of the clip you picked. Other `.anims` files have no such button |
 
 The audio player and the animation view stay each file's basic view: the Lip Sync editor adds to them. The tab comes back after a window reload, on the same character and line.
 

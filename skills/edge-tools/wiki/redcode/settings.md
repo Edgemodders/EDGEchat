@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/settings.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/settings.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/redcode/settings.html (reviewed 2026-11-29) -->
 
 # Settings and commands
@@ -53,7 +53,7 @@ Open VS Code's settings (`Ctrl+,`) and search for `redcode`. Most people never c
 
 ## The Keys view
 
-Some EDGE tools use an AI service on your own account: Uthana for [making animations](https://edgemodders.ai/wiki/redcode/viewers.html#making-a-clip), and OpenAI, Anthropic, Gemini, ElevenLabs or Tripo in other tools. Each needs your **[API key](https://edgemodders.ai/wiki/glossary.html#api-key)** for it. The EDGE tools share one store of keys, in VS Code and in the game, so you type each key once. REDcode keeps that store for every EDGE tool in VS Code: the others ask REDcode for a key, and REDcode asks you.
+Some EDGE tools use an AI service on your own account: Uthana for [making animations](https://edgemodders.ai/wiki/redcode/animations.html#making-a-clip), and OpenAI, Anthropic, Gemini, ElevenLabs or Tripo in other tools. Each needs your **[API key](https://edgemodders.ai/wiki/glossary.html#api-key)** for it. The EDGE tools share one store of keys, in VS Code and in the game, so you type each key once. REDcode keeps that store for every EDGE tool in VS Code: the others ask REDcode for a key, and REDcode asks you.
 
 The **Keys** view is in REDcode's sidebar, below LocKeys. It starts folded: click its title to open it. It needs REDbridge 0.18.0 or later, and says so on an older one.
 
@@ -111,7 +111,7 @@ Open the command palette (`Ctrl+Shift+P`) and type `REDcode` to see them. Most a
 | Export to Raw | An arrow out of a box | Converts a game file to PNG, glTF, Ogg and so on under Raw |
 | Import from Raw | An arrow into a screen | Converts it back into the game's format under Archive. Also takes sound effect WAVs named after their hash |
 | Edit in Blender | A pencil | On a `.mesh` under Archive or a `.glb`/`.gltf` under Raw: opens it in Blender and imports each save |
-| Add a Clip from GLB | | On a `.glb` with an animation on the game's rig: makes an animation clip from it on the game's rig, in a set of its own. See [Making a clip](https://edgemodders.ai/wiki/redcode/viewers.html#making-a-clip) |
+| Add a Clip from GLB | | On a `.glb` with an animation on the game's rig: makes an animation clip from it on the game's rig, in a set of its own. See [Making a clip](https://edgemodders.ai/wiki/redcode/animations.html#making-a-clip) |
 | Add to Library... | Books | On a file under Archive: saves it with the files it needs as an item in the EDGE Library |
 | Open as JSON | | Opens the game file as WolvenKit JSON |
 | Open in CR2W Editor | | On a texture: opens it in the CR2W editor |
@@ -187,11 +187,11 @@ Open the command palette (`Ctrl+Shift+P`) and type `REDcode` to see them. Most a
 
 | Command | Icon | Does |
 |---|---|---|
-| Generate an Animation with Uthana | A sparkle | Asks the rig, the words and the length, makes the clip with Uthana and opens it. Paid, with your own key. Needs a project. See [Making a clip](https://edgemodders.ai/wiki/redcode/viewers.html#making-a-clip) |
+| Generate an Animation with Uthana | A sparkle | Asks the rig, the words and the length, makes the clip with Uthana and opens it. Paid, with your own key. Needs a project. See [Making a clip](https://edgemodders.ai/wiki/redcode/animations.html#making-a-clip) |
 | Add a Clip from GLB | | Makes a clip from a `.glb` on the game's rig, in a set of its own. Needs a project. Also on a `.glb` in the Project view |
 | Replace a Game Clip | | Puts a clip from Uthana or a `.glb` in place of one of the game's clips, in a copy of its set. Needs a project |
 
-The **Make** panel, in the animation view's **Clip** tab, does all three with buttons. Editing a made clip is in its **Edit** tab: see [Editing a made clip](https://edgemodders.ai/wiki/redcode/viewers.html#editing-a-made-clip).
+The **Make** panel, in the animation view's **Clip** tab, does all three with buttons. Editing a made clip is in its **Edit** tab: see [Editing a made clip](https://edgemodders.ai/wiki/redcode/animations.html#editing-a-made-clip).
 
 ### Lip Sync
 

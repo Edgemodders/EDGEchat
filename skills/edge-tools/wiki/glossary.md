@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/glossary.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/glossary.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/glossary.html (reviewed 2026-12-01) -->
 
 # Glossary
@@ -31,7 +31,7 @@ The words this wiki uses, in plain language. Every term has its own address, so 
 | <a id="permission-prompt"></a>Permission prompt | The box Claude Code shows before an action that needs your OK. It names the tool and what it is about to do. See [EDGEchat: Safety](https://edgemodders.ai/wiki/edgechat/safety.html) |
 | <a id="plugin"></a>Plugin | An add-on. For Claude Code, a plugin adds connections, knowledge and commands: EDGEchat is one. For the game, a RED4ext plugin is a program RED4ext loads into the game: REDnode is one |
 | <a id="skill"></a>Skill | A piece of knowledge a plugin gives Claude, loaded when a task needs it. EDGEchat's skills teach Claude how the EDGE tools and the game's files work |
-| <a id="uthana"></a>Uthana | An AI service ([uthana.com](https://uthana.com)) that makes body motion from a sentence. REDcode uses it to [make animations](https://edgemodders.ai/wiki/redcode/viewers.html#making-a-clip) on the game's own skeleton. It is paid, with your own account and key. Under Uthana's terms a paying customer owns what it makes, and Uthana may train on what you send and get back |
+| <a id="uthana"></a>Uthana | An AI service ([uthana.com](https://uthana.com)) that makes body motion from a sentence. REDcode uses it to [make animations](https://edgemodders.ai/wiki/redcode/animations.html#making-a-clip) on the game's own skeleton, and so does [EDGEanim](https://edgemodders.ai/wiki/redcode/edgeanim.html) in the game. It is paid, with your own account and key. Under Uthana's terms a paying customer owns what it makes, and Uthana may train on what you send and get back |
 
 ## The editor
 

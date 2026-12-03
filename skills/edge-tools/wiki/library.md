@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/library.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/library.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/library.html (reviewed 2026-11-22) -->
 
 # The EDGE Library
@@ -37,7 +37,7 @@ The first tool that needs the Library asks where to put it and offers **`Documen
 | [EDGEbuilder](https://edgemodders.ai/wiki/edgebuilder/scenes.html) | Scenes in Library folders, the in-game **Library** tab, scenes shown beside the one you edit | Released. Passed in the game |
 | [EDGEbuilder](https://edgemodders.ai/wiki/edgebuilder/baking.html#bakes-in-the-library) | Bakes in the Library, and **Include in project** | Released. Passed in the game |
 | [EDGEhack](https://edgemodders.ai/wiki/edgehack/desk-library.html) | Quickhacks kept in the Library: **Add to Library**, **Add to Project**, a Library view and **Refresh from Library** | Released. Tested in VS Code |
-| [REDcode](https://edgemodders.ai/wiki/redcode/other-tools.html#the-edge-library) | **Add to Library** on a game file or a project file, with the files it needs; a [Library view](https://edgemodders.ai/wiki/redcode/other-tools.html#the-library-view) with **Add to Project** and **Refresh Project from Library** | Released. Tested by hand |
+| [REDcode](https://edgemodders.ai/wiki/redcode/other-tools.html#the-edge-library) | **Add to Library** on a game file or a project file, with the files it needs, and on a made animation clip, kept as one animation item that EDGEdirector lists; a [Library view](https://edgemodders.ai/wiki/redcode/other-tools.html#the-library-view) with **Add to Project** and **Refresh Project from Library** | Released. Tested by hand |
 | [EDGEwave](https://edgemodders.ai/wiki/edgewave/finding.html#the-library-view) | Sounds as Library items: **Add to Library** from its Desk, a Library view with **Add to Project** and **Edit on the Desk**, and **Refresh from Library** | In EDGEwave 0.3.0. Tested in VS Code |
 | [EDGEmat](https://edgemodders.ai/wiki/edgemat/) | Materials and looks on Library assets | Planned, later |
 | [EDGEfab](https://edgemodders.ai/wiki/edgefab/library.html) | Props as Library items: **Add to Library**, a Library view, **Add to Project**, **Edit on the Desk** and **Refresh Project from Library** | In EDGEfab 0.1.0 |

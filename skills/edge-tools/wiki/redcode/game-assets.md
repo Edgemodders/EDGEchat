@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/game-assets.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/game-assets.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/redcode/game-assets.html (reviewed 2026-11-22) -->
 
 # Game Assets
@@ -26,7 +26,7 @@ Folders open when you expand them and show how many files they hold. Click a fil
 |---|---|
 | A texture (`.xbm`) | The [texture viewer](https://edgemodders.ai/wiki/redcode/viewers.html#textures) |
 | A mesh (`.mesh`) | The CR2W editor's [3D view](https://edgemodders.ai/wiki/redcode/viewers.html#meshes-in-3d) |
-| Animations (`.anims`) | The [Animations view](https://edgemodders.ai/wiki/redcode/viewers.html#animations) |
+| Animations (`.anims`) | The [Animations view](https://edgemodders.ai/wiki/redcode/animations.html#the-animation-view) |
 | A streaming sector (`.streamingsector`) | The CR2W editor's [3D view of the sector](https://edgemodders.ai/wiki/redcode/sectors.html) |
 | A sound (`.wem`) | The [audio player](https://edgemodders.ai/wiki/redcode/viewers.html#sounds) |
 | The sound effect index (`sfx_container.opusinfo`) | The [game sound list](https://edgemodders.ai/wiki/redcode/viewers.html#the-games-sound-effects) |

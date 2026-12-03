@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/other-tools.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/other-tools.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/redcode/other-tools.html (reviewed 2026-11-25) -->
 
 # Working with other tools
@@ -90,7 +90,7 @@ The bigger loop is still **planned, not built**: write a REDnode mod in REDcode,
 
 ## EDGEdir and EDGEfab
 
-Each animation REDcode [makes](https://edgemodders.ai/wiki/redcode/viewers.html#making-a-clip) gets a set of its own and a record beside it, `<name>.edgefab.json` under Raw, saying what it was made from. That is the layout [EDGEfab](https://edgemodders.ai/wiki/edgefab/) uses for made animations, so [EDGEdir](https://edgemodders.ai/wiki/edgedir/) and EDGEfab read REDcode's clips as their own: see [Animations made in EDGEfab](https://edgemodders.ai/wiki/edgedir/actors.html#animations-made-in-edgefab). If EDGEfab has edited a clip, REDcode says so before you make it again. The steps you add in REDcode's [Edit tab](https://edgemodders.ai/wiki/redcode/viewers.html#editing-a-made-clip) are kept in the same record.
+Each animation REDcode [makes](https://edgemodders.ai/wiki/redcode/animations.html#making-a-clip) gets a set of its own and a record beside it, `<name>.edgefab.json` under Raw, saying what it was made from. That is the layout [EDGEfab](https://edgemodders.ai/wiki/edgefab/) uses for made animations, so [EDGEdir](https://edgemodders.ai/wiki/edgedir/) and EDGEfab read REDcode's clips as their own: see [Animations made in EDGEfab](https://edgemodders.ai/wiki/edgedir/actors.html#animations-made-in-edgefab). If EDGEfab has edited a clip, REDcode says so before you make it again. The steps you add in REDcode's [Edit tab](https://edgemodders.ai/wiki/redcode/animations.html#editing-a-made-clip) are kept in the same record.
 
 EDGEfab now covers props and clothing. Animation editing and the [Lip Sync editor](https://edgemodders.ai/wiki/redcode/lipsync.html), which began in EDGEfab, are REDcode's.
 
@@ -114,13 +114,13 @@ REDcode isn't a replacement for [WolvenKit](https://github.com/WolvenKit/WolvenK
 
 **Edit in Blender** opens a project model in [Blender](https://www.blender.org/) and imports it back each time you save there. See [Edit in Blender](https://edgemodders.ai/wiki/redcode/export-import.html#edit-in-blender).
 
-An animation made in Blender on the game's rig becomes a clip with **From a GLB…** in the animation view's Make panel, or **Add a Clip from GLB** on the `.glb`. See [Making a clip](https://edgemodders.ai/wiki/redcode/viewers.html#making-a-clip).
+An animation made in Blender on the game's rig becomes a clip with **From a GLB…** in the animation view's Make panel, or **Add a Clip from GLB** on the `.glb`. See [Making a clip](https://edgemodders.ai/wiki/redcode/animations.html#making-a-clip).
 
-A clip you made opens in Blender too, on the base body, with **Edit in Blender** in the animation view's Edit tab. Each save there becomes the clip's new start. See [Edit in Blender](https://edgemodders.ai/wiki/redcode/viewers.html#edit-in-blender) for animations.
+A clip you made opens in Blender too, on the base body, with **Edit in Blender** in the animation view's Edit tab. Each save there becomes the clip's new start. See [Edit in Blender](https://edgemodders.ai/wiki/redcode/animations.html#edit-in-blender) for animations.
 
 ## Uthana
 
-[Uthana](https://uthana.com) is an AI service that makes body motion from a sentence. REDcode's **Generate** sends your words there and fits the motion it sends back onto the game's own skeleton. It is paid, at $0.10 a second for its main model, with your own Uthana account and key, which you set in the [Keys view](https://edgemodders.ai/wiki/redcode/settings.html#the-keys-view). You are charged only when a clip finishes. See [Making a clip](https://edgemodders.ai/wiki/redcode/viewers.html#making-a-clip).
+[Uthana](https://uthana.com) is an AI service that makes body motion from a sentence. REDcode's **Generate** sends your words there and fits the motion it sends back onto the game's own skeleton. It is paid, at $0.10 a second for its main model, with your own Uthana account and key, which you set in the [Keys view](https://edgemodders.ai/wiki/redcode/settings.html#the-keys-view). You are charged only when a clip finishes. See [Making a clip](https://edgemodders.ai/wiki/redcode/animations.html#making-a-clip).
 
 ## redscript
 

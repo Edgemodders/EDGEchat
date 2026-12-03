@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/world.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/world.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/rednode/world.html (reviewed 2026-12-01) -->
 
 # The world: objects, scenes and pins
@@ -224,7 +224,7 @@ await world.jumpWorkspot(id, 'crossed');
 
 ## V as an actor
 
-Since 0.81.0 the same calls play a workspot on **V**: pass `"player"` in place of a person's id. It is for directing V in a scene, as EDGEdir does, or for watching an animation on V, as REDcode's Animation Tools do. The workspot can be one of the game's own player workspots, or one you write with `world.writeWorkspot` on V's skeleton.
+Since 0.81.0 the same calls play a workspot on **V**: pass `"player"` in place of a person's id. It is for directing V in a scene, as EDGEdir does, or for watching an animation on V, as REDcode's [EDGEanim](https://edgemodders.ai/wiki/redcode/edgeanim.html) does. The workspot can be one of the game's own player workspots, or one you write with `world.writeWorkspot` on V's skeleton.
 
 ```js
 import { world } from 'rednode';

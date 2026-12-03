@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/admin-tools.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/admin-tools.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/rednode/admin-tools.html (reviewed 2026-11-18) -->
 
 # Admin Tools

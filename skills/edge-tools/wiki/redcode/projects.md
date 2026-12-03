@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/projects.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/projects.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/redcode/projects.html (reviewed 2026-11-29) -->
 
 # Projects
@@ -74,7 +74,7 @@ Click a file and REDcode opens it in the right place:
 
 | File | Opens in |
 |---|---|
-| Game files: `.ent`, `.app`, `.mesh`, `.inkatlas`, materials, animations, scenes and the other CR2W types | The [CR2W editor](https://edgemodders.ai/wiki/redcode/editing.html). A `.mesh` opens on its [3D view](https://edgemodders.ai/wiki/redcode/viewers.html#meshes-in-3d), an `.anims` file on its [Animations view](https://edgemodders.ai/wiki/redcode/viewers.html#animations), a `.streamingsector` on [its 3D view](https://edgemodders.ai/wiki/redcode/sectors.html) |
+| Game files: `.ent`, `.app`, `.mesh`, `.inkatlas`, materials, animations, scenes and the other CR2W types | The [CR2W editor](https://edgemodders.ai/wiki/redcode/editing.html). A `.mesh` opens on its [3D view](https://edgemodders.ai/wiki/redcode/viewers.html#meshes-in-3d), an `.anims` file on its [Animations view](https://edgemodders.ai/wiki/redcode/animations.html#the-animation-view), a `.streamingsector` on [its 3D view](https://edgemodders.ai/wiki/redcode/sectors.html) |
 | Textures: `.xbm`, `.dds`, `.tga`, and in the Project view PNG, JPG, BMP and TIFF too | The [texture viewer](https://edgemodders.ai/wiki/redcode/viewers.html#textures) |
 | Sounds: `.wem`, `.opus` | The [audio player](https://edgemodders.ai/wiki/redcode/viewers.html#sounds) |
 | `.glb` and `.gltf` | The [3D mesh viewer](https://edgemodders.ai/wiki/redcode/viewers.html#meshes-in-3d) |
@@ -107,7 +107,7 @@ Hover over a file or folder and more buttons appear on the right of its row: **E
 | New File... | On a folder, a root or the project: makes a new file there. See [New File](https://edgemodders.ai/wiki/redcode/projects.html#new-file) |
 | Export to Raw, Import from Raw | Convert between game formats and editable ones. Shown only on files and folders that can be converted. See [Export and import](https://edgemodders.ai/wiki/redcode/export-import.html) |
 | Edit in Blender | On a `.glb`, `.gltf` or `.mesh`: opens the model in Blender, and imports it back each time you save there. See [Edit in Blender](https://edgemodders.ai/wiki/redcode/export-import.html#edit-in-blender) |
-| Add a Clip from GLB | On a `.glb` with an animation on the game's rig: makes it a clip in a set of its own. See [Making a clip](https://edgemodders.ai/wiki/redcode/viewers.html#making-a-clip) |
+| Add a Clip from GLB | On a `.glb` with an animation on the game's rig: makes it a clip in a set of its own. See [Making a clip](https://edgemodders.ai/wiki/redcode/animations.html#making-a-clip) |
 | Add to Library... | On a file under Archive: saves it, with the files it needs, as one item in the [EDGE Library](https://edgemodders.ai/wiki/library.html), the store the EDGE tools share. See [The EDGE Library](https://edgemodders.ai/wiki/redcode/other-tools.html#the-edge-library) |
 | Open as JSON | Opens the game file as WolvenKit JSON text. See [Editing as JSON](https://edgemodders.ai/wiki/redcode/editing.html#editing-as-json) |
 | Open in CR2W Editor | On a texture: opens it in the CR2W editor, with its image above the property grid |
@@ -148,7 +148,7 @@ These files were made, opened and packed in REDcode's tests. Whether the game ta
 |---|---|
 | Nothing | **New File...** on a folder. See [New File](https://edgemodders.ai/wiki/redcode/projects.html#new-file) |
 | The game | **Add to Project** in [Game Assets](https://edgemodders.ai/wiki/redcode/game-assets.html#add-to-project), in Search game files, in the editor's header on a game file you are looking at, or **Add Mesh to Project** in a [sector's 3D view](https://edgemodders.ai/wiki/redcode/sectors.html#picking-a-thing-and-its-materials). The file lands under Archive at its game path. If the project has it already, REDcode asks before it replaces it |
-| Words, or a GLB from Blender | A new animation clip, with the **Make** panel in the animation view. See [Making a clip](https://edgemodders.ai/wiki/redcode/viewers.html#making-a-clip) |
+| Words, or a GLB from Blender | A new animation clip, with the **Make** panel in the animation view. See [Making a clip](https://edgemodders.ai/wiki/redcode/animations.html#making-a-clip) |
 | The EDGE Library | **Add to Project** in the [Library view](https://edgemodders.ai/wiki/redcode/other-tools.html#the-edge-library) |
 | The game's texts | **Add to Project Onscreens** in the [LocKeys view](https://edgemodders.ai/wiki/redcode/game-assets.html#the-lockeys-view) |
 | A mod you have installed in EDGEdeck | EDGEdeck's **Add to Project**. See [EDGEdeck and REDcode](https://edgemodders.ai/wiki/edgedeck/redcode.html) |

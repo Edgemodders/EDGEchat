@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedir/preview.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgedir/preview.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgedir/preview.html (reviewed 2026-11-21) -->
 
 # The 3D preview

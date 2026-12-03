@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/editing.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/redcode/editing.html (reviewed 2026-11-29) -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/editing.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/redcode/editing.html (reviewed 2026-12-01) -->
 
 # Editing game files
 
@@ -24,7 +24,7 @@ Most game files are in a binary format called **CR2W**: data only the game and m
 
 Clicking a game file in the Project view or Game Assets opens the CR2W editor. That covers about forty file types, including entities (`.ent`, `.app`), meshes, atlases (`.inkatlas`), materials (`.mi`, `.mt`, `.mlsetup`, `.mlmask`), animations, rigs, interface widgets, scenes, quests, journals and the world's streaming sectors. [The file types you'll meet](https://edgemodders.ai/wiki/redcode/finding.html#the-file-types-youll-meet) says what the common ones are.
 
-- A `.mesh` opens on its [3D view](https://edgemodders.ai/wiki/redcode/viewers.html#meshes-in-3d) first, an `.anims` file on its [Animations view](https://edgemodders.ai/wiki/redcode/viewers.html#animations), and a `.streamingsector` on its [3D view of the sector](https://edgemodders.ai/wiki/redcode/sectors.html). **Tree** switches to the editor, and the 3D view is as you left it when you come back.
+- A `.mesh` opens on its [3D view](https://edgemodders.ai/wiki/redcode/viewers.html#meshes-in-3d) first, an `.anims` file on its [Animations view](https://edgemodders.ai/wiki/redcode/animations.html#the-animation-view), and a `.streamingsector` on its [3D view of the sector](https://edgemodders.ai/wiki/redcode/sectors.html). **Tree** switches to the editor, and the 3D view is as you left it when you come back.
 - A texture (`.xbm`) opens in the texture viewer. **Open in CR2W Editor** in the Project view's right-click menu shows it in the editor instead, with the image above the grid and the texture's settings (format, compression, flags) in the grid.
 - `.json` and `.csv` files that are CR2W inside, such as the game's localization files, offer the editor under **Open With...**.
 
@@ -132,16 +132,19 @@ Select an entry under `nodeData` > `Data`. Below its own fields:
 
 | Section | Shows |
 |---|---|
+| **26 copies → nodes[251] transforms 1541 to 1566** | For an entry that places many copies of one mesh: every copy, first, one line each, with its number as the 3D view names it, where it stands in metres, its turn and its scale. **open** on a line goes to that copy's own transform. A banner above the entry's fields says it places copies, with **Show the copies** |
 | **nodeIdx 179 → nodes[179]** | The node it names, with its fields. In a project's copy of the sector you can edit them here: the edit lands on that node, and `Ctrl+Z` takes it back |
-| **instanceIndex 541 → InnerNodes[541]** | For an instanced mesh: the instance it names, from the node's buffer, with its mesh and where each of its copies stands (position, turn, scale). Read-only |
+| **instanceIndex 541 → InnerNodes[541]** | For an instanced mesh: the instance it names, from the node's buffer, with its mesh |
 
-**Show in tree** on either section goes to that place in the tree.
+**Show in tree** on any section goes to that place in the tree. **Show in Tree** on one copy in the [sector view](https://edgemodders.ai/wiki/redcode/sectors.html#copies-of-an-instanced-mesh) marks that copy's line and scrolls to it.
 
-**Instanced mesh buffers.** Some nodes draw one mesh many times, such as railings or ceiling panels. Their copies live in buffers, `buffer` and `cookedWorldTransformsBuffer`, which used to show only a type name. Now they open as a tree like any list: the inner nodes, the transform ranges and the transforms, 200 at a time with **Load more**. They are read-only for now.
+**Instanced mesh buffers.** Some nodes draw one mesh many times, such as railings or ceiling panels. Their copies live in buffers, `buffer` and `cookedWorldTransformsBuffer`. They open as a tree like any list: the inner nodes, the transform ranges and the transforms, 200 at a time with **Load more**. A transform's row says where the copy stands, such as `1541 at -1299.93, 1212.94, 61.55 m`.
 
-**Try it.** In Game Assets, open `base\worlds\03_night_city\_compiled\default\exterior_-11_11_0_1.streamingsector`, press **Tree**, open `nodeData` > `Data` and select `1441`. Below the entry's fields you see node 179 and its instance 541: `wat_kab_building_f_ceiling_w300_ab.mesh`, with its five copies.
+**Positions in metres.** The game keeps some world positions as whole numbers, not metres. Such a position, a copy's transform or the same type anywhere else, shows in metres in the tree and the grid, with **metres** above the raw **Bits**. In a project's copy of the sector you type it in metres too: the copy moves there. Changing a copy's place needs REDbridge 0.20.0 or later (**REDcode: Update REDbridge**); with an older one the field is read-only.
 
-Tested by REDcode's developer.
+**Try it.** In Game Assets, open `base\worlds\03_night_city\_compiled\default\exterior_-6_4_0_2.streamingsector`, press **Tree**, and type `nodeData.Data.2579` in the search box, then Enter. Above the entry's fields, a banner says it places 26 copies; below them, the copies are listed first, copy 0 at `-1299.93, 1212.94, 61.55 m`. Press **open** on copy 0: the tree goes to its transform, and the grid shows x, y and z in metres.
+
+Tested by REDcode's developer and by script.
 
 ## The Properties view
 

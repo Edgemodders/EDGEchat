@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgequest/assistants.md at cbedb6a 2026-12-01 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgequest/assistants.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgequest/assistants.html (reviewed 2026-11-25) -->
 
 # EDGEquest for assistants
