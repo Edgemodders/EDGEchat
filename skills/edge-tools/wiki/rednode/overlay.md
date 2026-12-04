@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/overlay.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/overlay.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/rednode/overlay.html (reviewed 2026-12-01) -->
 
 # Using the overlay
@@ -168,7 +168,7 @@ Mods, AI assistants and you can put **pins** in the world: glowing posts with a 
 |---|---|
 | The list | Every pin, nearest first, with its colour, where it comes from (one of your sets, a mod, an assistant) and its distance. A filter box narrows it |
 | **Go there** | Moves V beside the pin, about 2.5 m from it, facing it |
-| The name box and **Drop a pin here** | Puts a pin with that name at V's feet, in the set in use, and saves the way V faces. **Enter** in the box drops one too. Every pin keeps an id when you rename it, so a tool that uses your pins, such as EDGEdir, still finds it (since 0.70.0) |
+| The name box and **Drop a pin here** | Puts a pin with that name at V's feet, in the set in use, and saves the way V faces. **Enter** in the box drops one too. Every pin keeps an id when you rename it, so a tool that uses your pins, such as EDGEdirector, still finds it (since 0.70.0) |
 | **✕** on one of your pins | Removes it from its set and its file at once. There is no undo |
 | **Click a pin to go there** | Off by default. On, a click on a pin's label or post in the world, in interactive mode, moves V there |
 | **Hide all** | Takes every pin out of the world for now. The list shows them dimmed |

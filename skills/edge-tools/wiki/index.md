@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/index.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/index.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/ (reviewed 2026-11-27) -->
 
 # The EDGE platform
@@ -29,7 +29,7 @@ More toolkits build on those five for particular jobs:
 | One install | [EDGEkit](https://edgemodders.ai/wiki/edgekit/) | The EDGEmodders editor: an app for Windows with the EDGE editor tools built in. Or an extension pack that installs them in VS Code | App 1.143.2 and pack 0.7.1, both previews |
 | Materials | [EDGEmat](https://edgemodders.ai/wiki/edgemat/) | A material editor. Recolor clothes layer by layer, or make a new material by describing it | 0.3.4, a preview |
 | Props | [EDGEfab](https://edgemodders.ai/wiki/edgefab/) | An asset maker. Turn a 3D model, or your own words, into a prop the game can use, and place it with EDGEbuilder | 0.2.1, a preview |
-| Scenes with people | [EDGEdir](https://edgemodders.ai/wiki/edgedir/) | A director's tool. Lay out what the game's people do on a timeline, watch it in 3D, and play and adjust it in the running game | 0.0.30, not released yet; first steps run in the game |
+| Scenes with people | [EDGEdirector](https://edgemodders.ai/wiki/edgedirector/) | A director's tool. Lay out what the game's people do on a timeline, watch it in 3D, and play and adjust it in the running game | 0.0.38, not released yet; first steps run in the game |
 | Quickhacks | [EDGEhack](https://edgemodders.ai/wiki/edgehack/) | A quickhack editor. Read any quickhack in plain words, change it, or make new ones and try them in the running game | 0.1.2, a preview |
 | Sound | [EDGEwave](https://edgemodders.ai/wiki/edgewave/) | A sound studio. Find a game sound, cut, fade and mix it, and put your version into the game | 0.2.0, a preview |
 | Quests | [EDGEquest](https://edgemodders.ai/wiki/edgequest/) | A quest maker. Read the game's quests in plain words, and write a small quest of your own as a short story | 0.1.1, a preview |
@@ -55,7 +55,7 @@ Together, the toolkits add up to these. Each toolkit's Overview says why you mig
 | **Simple mod management** | One list and four things to learn: add, turn on or off, deploy, remove. Conflicts are shown even inside mod archives. The frameworks most mods need come in one click, and Vortex mods can be imported | [EDGEdeck](https://edgemodders.ai/wiki/edgedeck/) |
 | **Materials and sound in plain controls** | Recolor a garment layer by layer, or make a new material from your words. Cut, fade and mix a game sound and hear your version in the game | [EDGEmat](https://edgemodders.ai/wiki/edgemat/), [EDGEwave](https://edgemodders.ai/wiki/edgewave/) |
 | **Quickhacks in plain words** | Every tier's cost, upload time, damage and effects, read from your own game. Change them, or make new quickhacks, and try them in the running game | [EDGEhack](https://edgemodders.ai/wiki/edgehack/) |
-| **Direct the game's people** | Lay out what the game's own characters do on a timeline, watch it in 3D with no game running, then play it in the running game and adjust it where you stand. Not released yet, and mostly untested in the game | [EDGEdir](https://edgemodders.ai/wiki/edgedir/) |
+| **Direct the game's people** | Lay out what the game's own characters do on a timeline, watch it in 3D with no game running, then play it in the running game and adjust it where you stand. Not released yet, and mostly untested in the game | [EDGEdirector](https://edgemodders.ai/wiki/edgedirector/) |
 | **Quests in plain words** | Read any of the game's quests as steps and lines, and write a small quest of your own as a story with places, choices and music | [EDGEquest](https://edgemodders.ai/wiki/edgequest/) |
 | **Build where you see it** | Place the game's own objects and people in the running game by dragging them, with a free camera, instead of typing coordinates. See a model in 3D before you drop it. Bake a scene into a mod | [EDGEbuilder](https://edgemodders.ai/wiki/edgebuilder/) |
 | **One install** | The EDGEkit app comes with the editor tools built in and keeps them updated. The tools that run in the game install separately | [EDGEkit](https://edgemodders.ai/wiki/edgekit/) |

@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/world.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/world.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/rednode/world.html (reviewed 2026-12-01) -->
 
 # The world: objects, scenes and pins
@@ -194,7 +194,7 @@ console.log(r.started ? 'Playing' : `Not started: ${r.why}`);
 
 ### Your own workspots
 
-For directing a scene, as EDGEdir does: write a workspot that holds the animations you choose, from any of the game's animation sets, quest ones too. REDnode writes the file with [REDbridge](https://edgemodders.ai/wiki/redbridge/) and swaps it into the running game with [REDswap](https://edgemodders.ai/wiki/rednode/redswap.html), so your package needs the `bridge` and `archives` permissions.
+For directing a scene, as EDGEdirector does: write a workspot that holds the animations you choose, from any of the game's animation sets, quest ones too. REDnode writes the file with [REDbridge](https://edgemodders.ai/wiki/redbridge/) and swaps it into the running game with [REDswap](https://edgemodders.ai/wiki/rednode/redswap.html), so your package needs the `bridge` and `archives` permissions.
 
 ```js
 import { world } from 'rednode';
@@ -224,7 +224,7 @@ await world.jumpWorkspot(id, 'crossed');
 
 ## V as an actor
 
-Since 0.81.0 the same calls play a workspot on **V**: pass `"player"` in place of a person's id. It is for directing V in a scene, as EDGEdir does, or for watching an animation on V, as REDcode's [EDGEanim](https://edgemodders.ai/wiki/redcode/edgeanim.html) does. The workspot can be one of the game's own player workspots, or one you write with `world.writeWorkspot` on V's skeleton.
+Since 0.81.0 the same calls play a workspot on **V**: pass `"player"` in place of a person's id. It is for directing V in a scene, as EDGEdirector does, or for watching an animation on V, as REDcode's [EDGEanim](https://edgemodders.ai/wiki/redcode/edgeanim.html) does. The workspot can be one of the game's own player workspots, or one you write with `world.writeWorkspot` on V's skeleton.
 
 ```js
 import { world } from 'rednode';

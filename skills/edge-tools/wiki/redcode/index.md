@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/index.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/index.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/redcode/ (reviewed 2026-12-02) -->
 
 # REDcode
@@ -71,7 +71,7 @@ REDcode is the **Create** stage of the [EDGE platform](https://edgemodders.ai/wi
 | [EDGEwave](https://edgemodders.ai/wiki/edgewave/) | **Open in EDGEwave** hands a sound to the EDGE sound studio. In the Lip Sync editor, EDGEwave speaks a new line in the character's voice |
 | [EDGEmat](https://edgemodders.ai/wiki/edgemat/) | The 3D view shows a mesh's materials as EDGEmat renders them: colours only, approximate. The sector view's **Materials** draws a picked thing with EDGEmat's rendering. **Open in EDGEmat** puts the mesh on EDGEmat's Desk. The two share the list of clothing names |
 | EDGE tools that use an AI service | They ask REDcode for your keys, from the [Keys view](https://edgemodders.ai/wiki/redcode/settings.html#the-keys-view), and REDcode asks you the first time each tool wants one |
-| [EDGEdir](https://edgemodders.ai/wiki/edgedir/) and [EDGEfab](https://edgemodders.ai/wiki/edgefab/) | They read the record REDcode keeps beside each animation it makes. The Lip Sync editor and animation editing began in EDGEfab and are REDcode's now |
+| [EDGEdirector](https://edgemodders.ai/wiki/edgedirector/) and [EDGEfab](https://edgemodders.ai/wiki/edgefab/) | They read the record REDcode keeps beside each animation it makes. The Lip Sync editor and animation editing began in EDGEfab and are REDcode's now |
 | [REDnode](https://edgemodders.ai/wiki/rednode/) | **Pack and Play** swaps your mod into the running game through REDnode. REDnode mods and assistants can ask which project is open, in every VS Code window. Editing and debugging a REDnode mod from REDcode is planned |
 | [EDGEbuilder](https://edgemodders.ai/wiki/edgebuilder/) | Its scenes show in the Project view as **Scenes** |
 | [EDGEfab](https://edgemodders.ai/wiki/edgefab/) and the [EDGE Library](https://edgemodders.ai/wiki/library.html) | The **Library** view shows the Library, EDGEfab's props included, and adds its items to your project |

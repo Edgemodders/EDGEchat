@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/getting-started.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/getting-started.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/getting-started.html (reviewed 2026-11-25) -->
 
 # Getting started
@@ -35,7 +35,7 @@ REDagent and EDGEchat are both AI assistants. The difference is where they are a
 | Change one of the game's quickhacks, or make a new one | [EDGEhack](https://edgemodders.ai/wiki/edgehack/) | [Install and set up EDGEhack](https://edgemodders.ai/wiki/edgehack/install.html), then [Change a game quickhack](https://edgemodders.ai/wiki/edgehack/edit-quickhack.html) |
 | Change how something in the game sounds | [EDGEwave](https://edgemodders.ai/wiki/edgewave/) | [Install and set up EDGEwave](https://edgemodders.ai/wiki/edgewave/install.html), then [Tutorial: your first sound mod](https://edgemodders.ai/wiki/edgewave/tutorial.html) |
 | Read the game's quests, or write a small quest of my own | [EDGEquest](https://edgemodders.ai/wiki/edgequest/) | [Install and set up EDGEquest](https://edgemodders.ai/wiki/edgequest/install.html), then [Your first quest](https://edgemodders.ai/wiki/edgequest/first-quest.html) |
-| Make the game's people act out a scene | [EDGEdir](https://edgemodders.ai/wiki/edgedir/) | Not released yet: read [what it is](https://edgemodders.ai/wiki/edgedir/), then [build it from its source](https://edgemodders.ai/wiki/edgedir/install.html) and make [your first scene](https://edgemodders.ai/wiki/edgedir/first-scene.html) |
+| Make the game's people act out a scene | [EDGEdirector](https://edgemodders.ai/wiki/edgedirector/) | Not released yet: read [what it is](https://edgemodders.ai/wiki/edgedirector/), then [build it from its source](https://edgemodders.ai/wiki/edgedirector/install.html) and make [your first scene](https://edgemodders.ai/wiki/edgedirector/first-scene.html) |
 | Place objects in the game world and build a scene | [EDGEbuilder](https://edgemodders.ai/wiki/edgebuilder/) | [Install and set up EDGEbuilder](https://edgemodders.ai/wiki/edgebuilder/install.html), then [Your first scene](https://edgemodders.ai/wiki/edgebuilder/first-scene.html) |
 | Look inside the game's files and change them by hand: a name, a texture, a stat | [REDcode](https://edgemodders.ai/wiki/redcode/) | [Install and set up REDcode](https://edgemodders.ai/wiki/redcode/install.html), then [Your first mod](https://edgemodders.ai/wiki/redcode/first-mod.html) |
 | Find out why a mod doesn't work | [EDGEdeck](https://edgemodders.ai/wiki/edgedeck/), or [EDGEchat](https://edgemodders.ai/wiki/edgechat/) | [Conflicts and who wins](https://edgemodders.ai/wiki/edgedeck/conflicts.html), or ask Claude: [When a mod doesn't work](https://edgemodders.ai/wiki/edgechat/check-mod.html) |
@@ -69,7 +69,7 @@ A few optional features use an AI service with your own key. The [FAQ](https://e
 | EDGEhack | Open VSX, Nexus Mods and GitHub. Not on the VS Code Marketplace yet | In VS Code, from the downloaded file: [Install EDGEhack](https://edgemodders.ai/wiki/edgehack/install.html#install-edgehack). Not needed in the EDGEkit app |
 | REDnode, REDagent, EDGEbuilder | A zip from Nexus Mods or GitHub | Into the game folder, with EDGEdeck or Vortex, or by hand |
 | REDbridge | GitHub | EDGEdeck, REDcode and REDnode download it for you |
-| EDGEdir | Not released yet: its source on [GitHub](https://github.com/Edgemodders/EDGEdir) | Built from source for now: [Install and set up EDGEdir](https://edgemodders.ai/wiki/edgedir/install.html) |
+| EDGEdirector | Not released yet: its source on [GitHub](https://github.com/Edgemodders/EDGEdirector) | Built from source for now: [Install and set up EDGEdirector](https://edgemodders.ai/wiki/edgedirector/install.html) |
 | EDGEchat | From inside Claude Code | One button in EDGEkit, or Claude Code's plugin dialog |
 
 All of them are young. Each tool's Overview page has a **Status** section that says what is released, what was tested in the game and what is still planned.

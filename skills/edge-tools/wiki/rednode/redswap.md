@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/redswap.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/redswap.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/rednode/redswap.html (reviewed 2026-11-13) -->
 
 # REDswap

@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/making-mods.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/making-mods.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/rednode/making-mods.html (reviewed 2026-12-01) -->
 
 # Making mods and apps

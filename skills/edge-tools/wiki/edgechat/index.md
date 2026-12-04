@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgechat/index.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgechat/index.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgechat/ (reviewed 2026-11-25) -->
 
 # EDGEchat
@@ -66,7 +66,7 @@ EDGEchat 0.2.1 connects seven tools. Quests, quickhacks and props are in it now,
 | Job | With EDGEchat 0.2.1 |
 |---|---|
 | Sounds and voices | [EDGEwave](https://edgemodders.ai/wiki/edgewave/), the sound studio, is not included. Claude can still replace a game sound in a WolvenKit project through the `redcode` connection; that is not among EDGEchat's in-game tests |
-| What the game's people do over time, on a timeline | [EDGEdir](https://edgemodders.ai/wiki/edgedir/), the director's tool, is not included |
+| What the game's people do over time, on a timeline | [EDGEdirector](https://edgemodders.ai/wiki/edgedirector/), the director's tool, is not included |
 | Scripts that change how the game behaves (redscript, RED4ext plugins) | Not covered. Claude says so when you ask for one |
 
 The copy of the wiki in the plugin dates from the plugin's release, 25 November 2026 for 0.2.1. Pages added to this site since then are only here.

@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/contribute.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/contribute.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/contribute.html (reviewed 2026-11-13) -->
 
 # Contribute to the wiki
@@ -34,4 +34,4 @@ reviewed: 2026-11-13
 
 Put `description` in quotes, and any other value that contains a colon followed by a space. Without the quotes the page breaks and drops out of the sidebar.
 
-`section` is the sidebar group, one of: Start here, REDagent, EDGEchat, REDnode, REDcode, EDGEdeck, REDbridge, EDGEbuilder, EDGEwave, EDGEmat, EDGEfab, EDGEquest, EDGEhack, EDGEdir, EDGEkit. `order` sorts pages within it. `reviewed` is the date the page was last checked against the tool's docs.
+`section` is the sidebar group, one of: Start here, REDagent, EDGEchat, REDnode, REDcode, EDGEdeck, REDbridge, EDGEbuilder, EDGEwave, EDGEmat, EDGEfab, EDGEquest, EDGEhack, EDGEdirector, EDGEkit. `order` sorts pages within it. `reviewed` is the date the page was last checked against the tool's docs.

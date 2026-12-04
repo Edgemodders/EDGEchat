@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/animations.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/animations.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/redcode/animations.html (reviewed 2026-12-02) -->
 
 # Animations: play, make and edit
@@ -85,7 +85,7 @@ While a clip is made, the panel's inputs are off and the button shows a spinner,
 
 | You chose | You get |
 |---|---|
-| **New Clip** | The clip in a set of its own, `<mod name>\anims\<name>\<name>.anims` under Archive. Under Raw, in the same folder: the clip as a `.glb`, the motion as Uthana sent it (`.source.glb`), and a record, `<name>.edgefab.json`, that [EDGEdir](https://edgemodders.ai/wiki/edgedir/) and [EDGEfab](https://edgemodders.ai/wiki/edgefab/) read |
+| **New Clip** | The clip in a set of its own, `<mod name>\anims\<name>\<name>.anims` under Archive. Under Raw, in the same folder: the clip as a `.glb`, the motion as Uthana sent it (`.source.glb`), and a record, `<name>.edgefab.json`, that [EDGEdirector](https://edgemodders.ai/wiki/edgedirector/) and [EDGEfab](https://edgemodders.ai/wiki/edgefab/) read |
 | **Replace Clip** | A copy of the game's whole set in your project, with your clip in place of the one you picked. The game plays yours wherever it played that one |
 
 - **Clips for V.** The game won't play an NPC's clip on V, so **For: V (man)** or **V (woman)** puts the clip on V's own skeleton. It's made from the same Uthana motion, with V's hand and foot targets and first-person camera worked out from the body, and shows on V's body. To play it on V in the game, use [EDGEanim](https://edgemodders.ai/wiki/redcode/edgeanim.html#try-it-an-animation-for-v).
@@ -259,8 +259,8 @@ About $0.50 of Uthana credit.
 
 | To | Do |
 |---|---|
-| Use it in another project, or in EDGEdir | Right-click the clip's `.anims` or its record in the Project view, **Add to Library**. It becomes one animation item in the [EDGE Library](https://edgemodders.ai/wiki/library.html). The same clip again offers **Update It**, and **Add to Project** from the Library brings it back as a made clip |
-| Put it in a mod | [Pack the project](https://edgemodders.ai/wiki/redcode/pack-install.html). A **Replace Clip** plays wherever the game played the clip it replaced. A new clip needs something to play it, such as a scene in [EDGEdir](https://edgemodders.ai/wiki/edgedir/) or [EDGEanim](https://edgemodders.ai/wiki/redcode/edgeanim.html) |
+| Use it in another project, or in EDGEdirector | Right-click the clip's `.anims` or its record in the Project view, **Add to Library**. It becomes one animation item in the [EDGE Library](https://edgemodders.ai/wiki/library.html). The same clip again offers **Update It**, and **Add to Project** from the Library brings it back as a made clip |
+| Put it in a mod | [Pack the project](https://edgemodders.ai/wiki/redcode/pack-install.html). A **Replace Clip** plays wherever the game played the clip it replaced. A new clip needs something to play it, such as a scene in [EDGEdirector](https://edgemodders.ai/wiki/edgedirector/) or [EDGEanim](https://edgemodders.ai/wiki/redcode/edgeanim.html) |
 | See it in the game now | With [EDGEanim](https://edgemodders.ai/wiki/redcode/edgeanim.html) running, pick the clip under **Custom animations** and press **Play**. It packs and swaps the project in first |
 
 Assistants can do all of this too, through REDcode's MCP server: make a clip, read its steps and edit them. See [Assistants and MCP](https://edgemodders.ai/wiki/redcode/assistants.html).
