@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/redbridge/troubleshooting.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/redbridge/troubleshooting.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/redbridge/troubleshooting.html (reviewed 2026-11-13) -->
 
 # Troubleshooting REDbridge

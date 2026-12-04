@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgewave/try-it.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgewave/try-it.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgewave/try-it.html (reviewed 2026-11-13) -->
 
 <meta http-equiv="refresh" content="0; url=install.html">

@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/animations.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/animations.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/redcode/animations.html (reviewed 2026-12-02) -->
 
 # Animations: play, make and edit
@@ -22,7 +22,7 @@ To make clips while you play, in the game itself, see [EDGEanim](https://edgemod
 
 An `.anims` file opens on an **Animations** view. It lists the file's animations with their length, and plays the one you pick on its **rig**, the skeleton the animation moves.
 
-The column at the side has four tabs, each with the column's whole height:
+The column at the side has three tabs, and a fourth, **Edit**, on a clip you made. Each has the column's whole height:
 
 | Tab | Holds |
 |---|---|
@@ -46,7 +46,7 @@ What's on the view:
 
 **Try it.** In Game Assets, filter for `synced__q001_00c__male_average` and open the `.anims`. Pick `synced__q001_00c_trauma_arrives_soldiers__land_v1__soldier_01`: the body crouches and drops, in place. Turn on **Root motion**: it travels about 14 metres, and the view follows it.
 
-(Screenshot on the wiki, "The animation view": An .anims file open on the animation view: the base male body on the grid, the toolbar with Frame, Body, Bones, Muscles and Root motion and the rig and body names, and the side column's four tabs with the list of animations.)
+(Screenshot on the wiki, "The animation view": An .anims file open on the animation view: the base male body on the grid, the toolbar with Frame, Body, Bones, Muscles and Root motion and the rig and body names, and the side column's tabs (Clip, Animations and Bones on a game file) with the list of animations.)
 
 ## Synced sets
 
@@ -124,7 +124,7 @@ The steps:
 
 **Saved as you go.** Steps you change and haven't applied yet are kept in the clip's record as you make them. Close the tab before **Apply**, and they come back, still waiting for Apply, when you open the clip again. The status line says how many are waiting.
 
-(Screenshot on the wiki, "The Edit tab": A made clip in the animation view with the Edit tab open: two steps in the list, the Feet with three rows and their slide in cm, Pin All Sliding, the Add a Step form for Key a bone with Head picked, Apply, Revert, Undo, Redo, Clear and Edit in Blender, and the seven media buttons under the view.)
+(Screenshot on the wiki, "The Edit tab": A made clip in the animation view with the Edit tab open: its steps in the list, the Feet with their slide in cm, Pin All Sliding (greyed when nothing slides), the Add a Step form for Key a bone with Head picked, Apply, Revert, Undo, Redo, Clear and Edit in Blender, and the seven media buttons under the view.)
 
 ## The Animation Timeline
 
@@ -199,7 +199,7 @@ Set **On** to a group, such as the right hand, to lay the clip on those bones on
 
 When it looks right, press **Apply**. REDcode rebuilds the clip from the timeline and the steps, and the clip as made is still kept.
 
-(Screenshot on the wiki, "The Animation Timeline": A made clip with the right hand grabbed (Move, Turn, Curl, Fist, Let Go in the view's corner) and the Timeline under it: the clip as made on track 0, a Right Hand move with keys and its hatched blend on track 1, the playhead and the end marker.)
+(Screenshot on the wiki, "The Animation Timeline": A made clip with a hand grabbed (Move, Turn, Fist, Let Go in the view's corner; Curl shows on a finger) and the Timeline under it: the clip as made on track 0, the hand's move with keys and its hatched blend on track 1, the playhead and the end marker.)
 
 ## Try it: walkthroughs
 

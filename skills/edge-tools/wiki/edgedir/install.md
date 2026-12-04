@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedir/install.md at 004ec98 2026-12-02 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgedir/install.md at d3a5f2d 2026-12-03 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgedir/install.html (reviewed 2026-11-18) -->
 
 # Install and set up EDGEdir
