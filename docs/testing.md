@@ -308,7 +308,7 @@ Whether a plugin's HTTP server gets Claude Code's OAuth sign-in, for connecting 
 | `claude mcp list`, the same URL also added by hand | Only the hand-added server listed, "Needs authentication": it hides the plugin's |
 | `claude mcp list`, plugin only | `plugin:otest:srv ... ! Needs authentication`. Requests: `POST /mcp`, then both `.well-known` documents |
 | `claude mcp login plugin:otest:srv`, stdin not a terminal | `POST /register` with `client_name` "Claude Code (plugin:otest:srv)" and a `http://localhost:<port>/callback` redirect; prints the authorize URL (PKCE S256, `state`, `resource`); then stops: "stdin isn't a terminal" |
-| Token exchange | Not run: needs an interactive sign-in. Test it against REDnode's build |
+| Token exchange | Not run against the stand-in: it needs an interactive sign-in. Superseded the same day: the exchange worked against REDnode 0.40.1 (below) and in the [plugin sign-in in VS Code](#plugin-sign-in-in-vs-code), both passed; nothing waits on it (2026-12-05) |
 
 Then against REDnode itself, 2026-10-26, by the user on the dev PC: game 2.5, REDnode 0.40.0, then 0.40.1. REDnode's test "MCP sign-in: test" in its `docs/mcp.md`, with a header-less `rednode-signin` added by hand beside the plugin's (which still sends the token). **Pass** on 0.40.1, every step: authenticate, the same code in the browser and the game's **Connect** window, Allow, `game_state` answered, **Connected assistants** listed it, still connected after a game restart, Revoke, Deny, a request lapsing after 2 minutes. On 0.40.0, signing in again after Revoke failed with "Unknown client"; 0.40.1 fixed it ([REDnode#19](https://github.com/Edgemodders/REDnode/issues/19), closed).
 
