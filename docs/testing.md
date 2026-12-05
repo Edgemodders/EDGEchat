@@ -123,6 +123,17 @@ Run again 2026-11-27 by script from this session, Claude Code 2.1.332, the CLI h
 
 Tried the same night by EDGEweb's nightly run: trial EDGEkit 1.143.2 on a scratch profile, Claude Code extension 2.1.332, started with the scratch `CLAUDE_CONFIG_DIR`. **Stopped at step 1**: the panel asked how to log in (Claude.ai Subscription, Anthropic Console, ...), so the extension does take the scratch config (the owner's own config is signed in), but the plugin dialog was not reached. Signing in there is the owner's. The scratch config and clone are kept, still at 0.2.2, for a run after that sign-in.
 
+**The VS Code half, steps** (written 2026-12-04 for the run after the owner's sign-in, EC4). `<scratch>` is `%LOCALAPPDATA%\Temp\claude\3448a9f6dc817875\24aa8a86-9b5d-48db-b7c2-a9cb37b8fc3d\scratchpad`. Its config has `edge` 0.2.2 installed from the marketplace `edgemodders`, a folder: `<scratch>\upd\market`. A reboot or a cleanup of the temp folder can clear it; then this session makes it again.
+
+| Step | Do | Expect |
+|---|---|---|
+| 1 | Start the scratch editor with `CLAUDE_CONFIG_DIR` set to `<scratch>\upd\config`, as EDGEweb's run of 2026-11-27 did (trial EDGEkit on a scratch profile: a separate program, so it does not share the owner's open VS Code). Open the Claude Code panel | It asks how to log in. The owner signs in (EC4) |
+| 2 | `/plugins`, the **Plugins** tab | `edge` 0.2.2 installed |
+| 3 | In a terminal: `node <scratch>\upd-tools\bump.cjs <scratch>\upd\market` | The clone's `plugin.json` is version `0.2.3-test`, with a new optional option `update_test` |
+| 4 | `/plugins`: update the marketplace `edgemodders`, then update `edge` (the dialog's exact buttons are not checked yet) | `edge` 0.2.3-test |
+| 5 | Watch the panel after the update | The finding either way: does a settings form open by itself for `update_test`? If not, the gear on the `edge` row lists `update_test`, not set |
+| 6 | Close the scratch editor. In a normal terminal: `claude plugin list` | The owner's own `edge` is unchanged (0.2.1) |
+
 First run 2026-10-21, 0.0.1 to 0.0.2 (`5dbcc7c`), Claude Code 2.1.302: **pass**, with one gap.
 
 | Check | Seen |
