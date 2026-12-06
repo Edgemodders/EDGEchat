@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/redbridge/install.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/redbridge/install.html (reviewed 2026-11-30) -->
+<!-- Copied from EDGEweb's docs/wiki/redbridge/install.md at c716dab 2026-12-05 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/redbridge/install.html (reviewed 2026-12-05) -->
 
 # Install and update REDbridge
 
@@ -77,7 +77,7 @@ One REDbridge then serves every mod in the game. It starts when a mod first asks
 
 ## Which version do I need?
 
-**The newest release, 0.22.0 (2026-11-30), covers everything on game 2.5.** If a tool fetched REDbridge for you recently, you have it, or the tool offers **Update REDbridge**.
+**The newest release, 0.23.0 (2026-12-05), covers everything on game 2.5.** If a tool fetched REDbridge for you recently, you have it, or the tool offers **Update REDbridge**.
 
 A copy that a tool fetched some time ago can be too old for another tool that shares it. These are the minimums:
 

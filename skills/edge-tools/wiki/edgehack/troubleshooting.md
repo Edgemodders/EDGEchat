@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgehack/troubleshooting.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgehack/troubleshooting.md at c716dab 2026-12-05 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgehack/troubleshooting.html (reviewed 2026-11-25) -->
 
 # Troubleshooting EDGEhack

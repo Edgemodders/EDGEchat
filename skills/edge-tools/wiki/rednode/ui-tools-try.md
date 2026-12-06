@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/ui-tools-try.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/ui-tools-try.md at c716dab 2026-12-05 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/rednode/ui-tools-try.html (reviewed 2026-11-29) -->
 
 # UI Workbench: Try

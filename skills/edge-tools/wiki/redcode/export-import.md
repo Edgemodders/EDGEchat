@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/export-import.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/export-import.md at c716dab 2026-12-05 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/redcode/export-import.html (reviewed 2026-11-22) -->
 
 # Export and import

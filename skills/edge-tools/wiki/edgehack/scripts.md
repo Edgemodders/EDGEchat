@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgehack/scripts.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgehack/scripts.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/edgehack/scripts.md at c716dab 2026-12-05 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgehack/scripts.html (reviewed 2026-12-04) -->
 
 # Scripts
 
@@ -77,8 +77,10 @@ The **Scripts** section is near the bottom of a quickhack's page.
 | `tier` | The tier as a number: 1 is Common, 2 Uncommon, 3 Rare, and so on |
 | `item` | The record id of the tier's item |
 | `action` | The record id of what the tier does. You rarely need it |
-| `spread` | In `onLand` only: `true` when the quickhack spread to this person from another target |
+| `spread` | In `onLand` only: `true` when the quickhack spread to this person from another target. `onLand` runs for each person a quickhack spreads to; whether `spread` is set on them is not yet checked in the game |
 | `byV` | In `onLand` only: `true` when V uploaded it |
+
+**A poison on a burning target.** With Contagion at Epic or better in V's cyberdeck, the game removes every Contagion poison from a target that is burning. So `addEffect` of a Contagion poison on someone Overheat has set alight lasts under a second. That is the game's own rule, not EDGEhack's. Test such a script with Contagion out of the cyberdeck, or use another effect.
 
 **Finding an effect's record id.** Add the effect on the page with **Add Effect...**, then click **record** on its card: REDcode opens the record and shows its id. Or ask Claude, whose `hack_effects` tool lists them. Remove the card afterwards if you only wanted the id.
 

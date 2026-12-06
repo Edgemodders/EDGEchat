@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/index.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/redcode/ (reviewed 2026-12-02) -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/index.md at c716dab 2026-12-05 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/redcode/ (reviewed 2026-12-04) -->
 
 # REDcode
 
@@ -102,7 +102,7 @@ New in 0.10.17: the [Lip Sync editor](https://edgemodders.ai/wiki/redcode/lipsyn
 | | The Lip Sync editor: a character's lines, played on their head with the curves, and its links from the audio player and the animation view |
 | | Streaming sectors in 3D, with Coarser levels and Show in Tree, Materials on a picked thing, the camera row and controls, and selecting many things (Ctrl+click, a box, a Volume, Isolate, Only, Back and Forward, Add Meshes to Project, Copy) |
 | | The sector view's Overlaps (the sectors that reach in, as layers) and Properties (changing what the selection shares), its search box selecting what it finds, and sector scripts, Debug included |
-| | In 0.10.18's sector view: Open Sector Here and Show in Game with EDGEbuilder, overlaps matched thing to thing with Why, layers drawn by their matches in a tint you choose, Links, scripts over layers, the tree in its own tab, and EDGEmat's Desk edits drawn on the picked thing |
+| | In 0.10.18's sector view: Open Sector Here and Show in Game with EDGEbuilder, overlaps matched thing to thing with Why, layers drawn by their matches in a tint you choose, Links, scripts over layers, the tree in its own tab, EDGEmat's Desk edits drawn on the picked thing, an instanced mesh's copies in the tree with their places in metres, and the paler copies round a picked one |
 | | The Keys view, with each tool's permission, and the key API other EDGE tools use |
 | | Find Items, Open in EDGEmat and EDGEmat's materials in the 3D view |
 | | The TweakDB view, the record page, New Tweak from This Record and the hover |
@@ -120,7 +120,6 @@ New in 0.10.17: the [Lip Sync editor](https://edgemodders.ai/wiki/redcode/lipsyn
 | | TweakDB on a game without Phantom Liberty |
 | | A made clip that travels across the floor (**In place** off) |
 | | Adding a line in the Lip Sync editor, spoken through EDGEwave: shipped untested |
-| | An instanced mesh's copies in the tree, positions in metres, and the paler copies round a picked one: partly tested |
 | **Planned** | Importing voice lines |
 | | Lip sync: editing a line's curves, another head, and writing a new line, its voice and its subtitle into a mod |
 | | Animations: hand poses from the game's own clips and a hand copied from one clip onto another, V's first person camera in the animation view, joining clips, the timeline in the game through EDGEanim, and watching V's clips in third person |

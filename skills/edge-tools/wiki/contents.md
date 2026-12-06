@@ -1,4 +1,4 @@
-<!-- Made from EDGEweb's docs/wiki at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. -->
+<!-- Made from EDGEweb's docs/wiki at c716dab 2026-12-05 by tools/sync-docs.mjs. -->
 
 # The EDGEmodders wiki: every page
 
@@ -115,7 +115,7 @@ Live at https://edgemodders.ai/wiki/. A page's file here is its live URL's path 
 | EDGEquest | [Reading the game's quests](edgequest/reading.md) | Read any of Cyberpunk 2077's quests in plain words: the Game Quests view, Find Quest, the quest and scene pages, the step trail, Raw, and how to copy a place or a music cue from a game quest into your own. |
 | EDGEquest | [EDGEquest settings and commands](edgequest/settings.md) | Every EDGEquest setting, command, view and Storyboard button, what each does, and where to find it, plus where EDGEquest keeps its files. |
 | EDGEquest | [The story file](edgequest/story-file.md) | Everything an EDGEquest story file can hold: the quest, places, beats and steps, scenes and lines, choices (yellow or white, lifepath, attribute checks, payments), facts and what they are for, voice prompts, and the files saving makes. |
-| EDGEquest | [Troubleshooting EDGEquest](edgequest/troubleshooting.md) | What to do when EDGEquest's views stay empty, a story file shows problems, a quest doesn't show or start in the game, two test quests play at one place, a check shows 15 / 20, music plays on, or a sound is silent. |
+| EDGEquest | [Troubleshooting EDGEquest](edgequest/troubleshooting.md) | What to do when EDGEquest's views stay empty, a story file shows problems, a quest doesn't show or start in the game, two test quests play at one place, a check shows 15 / 20, a lifepath option is missing, music plays on, or a sound is silent. |
 | EDGEquest | [Writing a quest with EDGEquest](edgequest/writing.md) | How writing a quest works in EDGEquest: the story file, the Storyboard and its beat pages, what happens when you save, the Project Quests view, playing the quest, sharing it and removing it. |
 | EDGEwave | [EDGEwave and AI assistants](edgewave/assistants.md) | Let an AI assistant such as Claude use EDGEwave for you: search the game's sound events, make a sound into a new event for a quest, voice a quest's lines, and speak a character's line. How to connect Claude Code, how it reads your ElevenLabs key, and every tool. |
 | EDGEwave | [Edit and mix sounds in EDGEwave](edgewave/editing.md) | EDGEwave's sound editor, top to bottom: listening and selecting, each edit in plain words, tracks and the mix, effects and the Radio, Holocall, PA speaker and Muffled presets, the keys, and Render WAV. |

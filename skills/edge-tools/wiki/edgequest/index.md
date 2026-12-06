@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgequest/index.md at c9e2dd2 2026-12-04 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgequest/ (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/edgequest/index.md at c716dab 2026-12-05 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgequest/ (reviewed 2026-12-04) -->
 
 # EDGEquest
 
@@ -97,7 +97,7 @@ EDGEquest **0.1.1**, a **preview**, came out on 6 November 2026. It's on the [VS
 | The template quest: marker, arriving, the scene, the choice, the end | Works: played in the game from start to end |
 | A choice that branches the quest to two endings | Works: both endings were reached in the game |
 | The Storyboard, New Quest, making the quest on save | Works: tested by hand in VS Code |
-| Kinds of options: yellow, white, lifepath, attribute check, payment | Works: seen in the game. One gap: a lifepath option was not yet checked to be hidden from a V with another lifepath |
+| Kinds of options: yellow, white, lifepath, attribute check, payment | Works: seen in the game, including a check V passes and a lifepath option hidden from a V with another lifepath |
 | Music cues and sounds, including a sound of your own | Works: heard in the game, with [EDGEwave](https://edgemodders.ai/wiki/edgewave/) 0.2.0 for the search, the play button and your own sounds |
 | Voice takes for lines, through EDGEwave | The takes are made and kept in your project. The game does not play them yet: lines show as subtitles |
 | Check Quest Mod | Works: on a published quest mod it found every fault already known, and two more |
