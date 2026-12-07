@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgewave/into-the-game.md at c716dab 2026-12-05 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgewave/into-the-game.html (reviewed 2026-11-22) -->
+<!-- Copied from EDGEweb's docs/wiki/edgewave/into-the-game.md at 9e4a444 2026-12-06 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgewave/into-the-game.html (reviewed 2026-12-05) -->
 
 # Into the game
 
@@ -200,7 +200,7 @@ What you can do today with a line you made:
 - make it **a new sound for this project**, and let a quest or a script play it;
 - give it to a **REDnode package**.
 
-Using your own Wwise install for real dialogue is being worked on.
+Real dialogue through your own Wwise install is built, and a line made that way was heard in the game with its subtitle on 2026-12-05. It comes with EDGEwave's and EDGEquest's next releases.
 
 ## Other sound mods
 

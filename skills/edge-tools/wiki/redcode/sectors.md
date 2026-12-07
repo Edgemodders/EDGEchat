@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/sectors.md at c716dab 2026-12-05 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/redcode/sectors.html (reviewed 2026-12-02) -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/sectors.md at 9e4a444 2026-12-06 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/redcode/sectors.html (reviewed 2026-12-05) -->
 
 # The sector view
 
@@ -31,7 +31,7 @@ The view draws the sector; it does not move things. To change values, use the [P
 | To | Do |
 |---|---|
 | Orbit | Drag |
-| Look round and fly | Hold the right button: move the mouse to look round where the camera stands, W, A, S and D to fly, Q and E to go down and up. The wheel changes the fly speed while you hold it. As in [EDGEbuilder](https://edgemodders.ai/wiki/edgebuilder/) |
+| Look round and fly | Hold the right button: move the mouse to look round where the camera stands, W, A, S and D to fly, Q and E to go down and up. The wheel changes the fly speed while you hold it. The cursor stays in place while you look round. As in [EDGEbuilder](https://edgemodders.ai/wiki/edgebuilder/) |
 | Pan | Drag with the middle button, or with the left and Ctrl held |
 | Zoom | The wheel. It goes towards the thing under the cursor, not the middle of the view |
 | Fly close to a thing | Double-click it |
@@ -53,7 +53,7 @@ Click a thing to pick it. It is outlined, and the Properties view shows its entr
 | **Open in EDGEmat** | Puts the mesh on [EDGEmat](https://edgemodders.ai/wiki/edgemat/)'s Desk, at the appearance this thing uses |
 | **Add Mesh to Project** | Copies the mesh into your project. It asks first, because a change to the mesh then shows everywhere the game uses it |
 
-**Materials**, in the toolbar, draws the picked thing with its own materials, textures included. With EDGEmat installed, EDGEmat renders them; without it, REDcode does, with EDGEmat's renderer. A note says which. Like the mesh view's colours, it is approximate. The world's **multilayered** materials, on most buildings and the pavement, still come out a flat grey.
+**Materials**, in the toolbar, draws the picked thing with its own materials, textures included. With EDGEmat installed, EDGEmat renders them; without it, REDcode does, with EDGEmat's renderer. A note says which. Like the mesh view's colours, it is approximate. The world's **multilayered** materials, on most buildings and the pavement, still come out a flat grey. Once EDGEmat sends them, see-through materials are drawn as glass and glowing parts glow.
 
 On a project's copy of a sector, a thing whose mesh is in the project too is drawn with the project's own materials.
 
@@ -98,7 +98,7 @@ It works the other way too: in the tree, right-click a node or one of its inner 
 - **Markers** shows the things that aren't meshes, such as entities, decals and lights, as markers.
 - **By material** colours each thing by the materials its appearance names, instead of by mesh. Things that share a material share a colour: the tall buildings of a plaza are often one. The first time, a line counts the meshes as their material names are read.
 - **Streamed** shows only what the game would draw from where the camera is. Fly closer and more appears. With REDbridge 0.21.0 or later it also goes by each mesh's hide distances: a stand-in for far away goes when you come close, as in the game, and a mesh goes when you fly farther away than the game shows it.
-- **Coarser levels** adds the sectors that hold what is seen from far away over this one. There can be hundreds, so a bar over the view counts them as they are read, then as their meshes export. On a big street that can take half an hour: click **Coarser levels** again to stop it and take them away.
+- **Coarser levels** adds the sectors that hold what is seen from far away over this one. There can be hundreds, so a bar over the view counts them as they are read, then as their meshes export. On a big street that can take half an hour: click **Coarser levels** again to stop it and take them away. Hover the counts under the view to see each sector's own things, so you can tell whether one sector is drawn whole.
 - **Light** and **Fixed light** work as in the [mesh view](https://edgemodders.ai/wiki/redcode/viewers.html#the-light).
 - The first time, each mesh is exported, which takes a few seconds for a busy sector (Coarser levels can take minutes). After that a sector opens at once.
 

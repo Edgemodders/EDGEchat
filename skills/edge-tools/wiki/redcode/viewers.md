@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/viewers.md at c716dab 2026-12-05 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/redcode/viewers.html (reviewed 2026-12-01) -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/viewers.md at 9e4a444 2026-12-06 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/redcode/viewers.html (reviewed 2026-12-05) -->
 
 # Textures, meshes and sounds
 
@@ -57,7 +57,8 @@ Two words first. A mesh is made of parts, called **submeshes**, and each part ha
 Good to know:
 
 - Game meshes are **coloured by material**, not textured.
-- With [EDGEmat](https://edgemodders.ai/wiki/edgemat/) installed, the view shows the materials as EDGEmat renders them: colours only, and approximate. See [EDGEmat in 3D](https://edgemodders.ai/wiki/edgemat/view-in-3d.html).
+- With [EDGEmat](https://edgemodders.ai/wiki/edgemat/) installed, the view shows the materials as EDGEmat renders them, approximately. Once EDGEmat sends them, see-through materials are drawn as glass and glowing parts glow, lit or not. See [EDGEmat in 3D](https://edgemodders.ai/wiki/edgemat/view-in-3d.html).
+- Another tool can open the view on a given look, or switch an open tab to it, such as EDGEmat's **View in 3D** on a look's row.
 - The view shows the **saved** file. Save to see your edits.
 - `.glb` and `.gltf` files, such as a mesh you exported to Raw, open in the same viewer. A model that carries its own materials and textures, such as one from Blender, shows them; **Shading** switches to flat colours.
 

@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/transitions.md at c716dab 2026-12-05 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/transitions.md at 9e4a444 2026-12-06 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgedirector/transitions.html (reviewed 2026-11-21) -->
 
 # Transitions and sequences

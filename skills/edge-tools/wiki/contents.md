@@ -1,4 +1,4 @@
-<!-- Made from EDGEweb's docs/wiki at c716dab 2026-12-05 by tools/sync-docs.mjs. -->
+<!-- Made from EDGEweb's docs/wiki at 9e4a444 2026-12-06 by tools/sync-docs.mjs. -->
 
 # The EDGEmodders wiki: every page
 

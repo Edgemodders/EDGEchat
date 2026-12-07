@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/redcode/assistants.md at c716dab 2026-12-05 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/redcode/assistants.html (reviewed 2026-12-02) -->
+<!-- Copied from EDGEweb's docs/wiki/redcode/assistants.md at 9e4a444 2026-12-06 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/redcode/assistants.html (reviewed 2026-12-05) -->
 
 # Assistants and MCP
 
@@ -74,7 +74,7 @@ Then you take over: open the file in the [CR2W editor](https://edgemodders.ai/wi
 | TweakDB | List record types and records, read a record or one value, search by words |
 | Texts | Find the game's on-screen texts (LocKeys) by key or words, in any of its languages, including the texts your project changes |
 | Sounds | Find sound effect events by name or tag, save their sounds as `.opus` files, and replace sound effects in your project from WAV files |
-| Animations | Make a clip from words with [Uthana](https://edgemodders.ai/wiki/glossary.html#uthana) (it costs you money, so the assistant asks you first), from a `.glb`, or in place of a game clip, for an NPC or for V on V's own skeleton; list your made clips. Then edit a made clip as REDcode's [Edit tab](https://edgemodders.ai/wiki/redcode/animations.html#editing-a-made-clip) does: read its steps and where its feet slide, and add, change or remove steps (trim, loop, key a bone, pin a foot or hand, layer another clip) |
+| Animations | Make a clip from words with [Uthana](https://edgemodders.ai/wiki/glossary.html#uthana) (it costs you money, so the assistant asks you first), from a `.glb`, or in place of a game clip, for an NPC or for V on V's own skeleton; list your made clips. Then edit a made clip as REDcode's [Edit tab](https://edgemodders.ai/wiki/redcode/animations.html#editing-a-made-clip) does: read its steps and where its feet slide, and add, change or remove steps (trim, loop, key a bone, pin a foot or hand, layer another clip). Steps you changed in REDcode and haven't applied are kept: the assistant sees them and asks you before it would drop them |
 | Lip sync | List the characters with lip sync and a character's lines, scene by scene; read one line's clip as curves; and turn a spoken line, with its timing from [EDGEwave](https://edgemodders.ai/wiki/edgewave/assistants.html), into mouth shapes and the game's lip sync tracks. See [the Lip Sync editor](https://edgemodders.ai/wiki/redcode/lipsync.html) |
 | Sectors | List a sector's nodes, filtered by class, mesh, a value (such as a streaming distance under 45) or a box in the world; read one in full; change values in a project's copy. The game's copy is refused |
 | Sector scripts | List and run your [sector scripts](https://edgemodders.ai/wiki/redcode/sectors.html#sector-scripts), read one, and write a new one, which REDcode's **Scripts** menu lists at once. A new script runs in REDcode only after you say yes. It also picks up the requests your scripts hand to an assistant, and marks them done |

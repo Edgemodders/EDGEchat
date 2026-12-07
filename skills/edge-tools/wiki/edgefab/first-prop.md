@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgefab/first-prop.md at c716dab 2026-12-05 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgefab/first-prop.md at 9e4a444 2026-12-06 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgefab/first-prop.html (reviewed 2026-11-17) -->
 
 # Tutorial: your first prop
