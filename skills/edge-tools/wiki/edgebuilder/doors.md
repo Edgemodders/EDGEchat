@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgebuilder/doors.md at 9e4a444 2026-12-06 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgebuilder/doors.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgebuilder/doors.html (reviewed 2026-11-29) -->
 
 # Removing the game's doors

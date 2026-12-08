@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/index.md at 9e4a444 2026-12-06 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedirector/ (reviewed 2026-12-04) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/index.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedirector/ (reviewed 2026-12-07) -->
 
 # EDGEdirector
 
@@ -66,7 +66,7 @@ Not built yet: camera tracks, packing a scene into a mod other players install, 
 | **Mark** | Where an actor stands in the scene and which way they face: metres right and forward of the scene's middle, and a turn in degrees |
 | **Transition** | A short block over the join between two clips that blends one into the other |
 | **Sequence** | A run of clips with their transitions, stored by itself and reused |
-| **Set** | The stage a scene plays on: an EDGEbuilder scene, with its props and people |
+| **Set** | What a scene plays on, as on a film: an EDGEbuilder scene, with its props and people, once a scene of yours plays on it |
 | **Pin** | A named place in the world, dropped where V stands. [REDnode](https://edgemodders.ai/wiki/rednode/)'s world pins |
 | **The Desk** | Where EDGEdirector keeps the scenes you are working on, on this PC |
 | **The game app** | EDGEdirector's app in the game: a REDnode app, which REDnode's Mod Manager lists as EDGEdirector. It plays and adjusts scenes there |
@@ -82,16 +82,17 @@ Not built yet: camera tracks, packing a scene into a mod other players install, 
 
 ## Status
 
-**Version 0.0.38 with the game app 0.7.3, not released (2026-12-04).** The tool was named EDGEdir until 2026-12-02, and its app in the game "EDGE Director" until 2026-11-30: scenes, settings and the Desk made under the old name are described under [Troubleshooting](https://edgemodders.ai/wiki/edgedirector/troubleshooting.html#the-old-name).
+**Version 0.0.42 with the game app 0.8.0, not released (2026-12-07).** The tool was named EDGEdir until 2026-12-02, and its app in the game "EDGE Director" until 2026-11-30: scenes, settings and the Desk made under the old name are described under [Troubleshooting](https://edgemodders.ai/wiki/edgedirector/troubleshooting.html#the-old-name).
 
 | Part | Built | Tested |
 |---|---|---|
-| The scene editor, the Desk | Yes | In VS Code, by script: every step passed |
-| Actors, the animation search, animations as clips | Yes | In VS Code, by script: every step passed |
+| The scene editor, the Desk | Yes | In VS Code, by script: every step passed. By hand, the owner, 2026-12-07: passed. A clip's tooltip (new in 0.0.39): seen in a browser, not yet run in VS Code |
+| Actors, the animation search, animations as clips | Yes | In VS Code, by script: every step passed. By hand, the owner, 2026-12-07: the game's animations, the actor picker, animations on a track, the rig rule and a made animation from the Library work: passed |
+| The Library and Project views (new in 0.0.41) | Yes | Its unit tests pass. **Not yet run in VS Code** |
 | The 3D preview, marks | Yes | In VS Code, by script: every step passed |
 | Transitions and sequences | Yes | In VS Code, by script: every step passed |
 | Sets | Yes | In VS Code, by script: every step passed, with a hand-written set file. Not yet with a scene EDGEbuilder itself saved |
-| Play in Game from VS Code | Yes | In VS Code against a stand-in for the game: passed. **Not in the game** |
+| Play in Game from VS Code | Yes | Since 0.0.40 it reaches the game through REDnode, with your Allow in the game: its unit tests pass; **not yet run in VS Code or in the game**. The way before it (a folder of files) passed in VS Code against a stand-in for the game |
 | The game app's window: opening and playing a scene | Yes | By script against a stand-in for the game: 12 of 13 steps passed, and the one miss (a scene played from VS Code was not marked In the game) was fixed in 0.6.1 and passed when run again. **In the game, 2026-11-20:** it started, listed the Desk, and played two people through, on time and on the right sides. Pause, the playhead, Loop and the rest are not run there yet |
 | The game app: adjust, pins | Yes | By script against a stand-in for the game, with VS Code open beside it: every step passed. Pins in the scene editor: every step passed. **Not in the game** |
 | Weather | Yes | In VS Code and against a stand-in, by script: 8 of 11 steps passed, and the three misses (a weather clip's inspector had no In the game lines) were fixed in 0.0.30 and passed when run again. **Not in the game** |

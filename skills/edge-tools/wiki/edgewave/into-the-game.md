@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgewave/into-the-game.md at 9e4a444 2026-12-06 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgewave/into-the-game.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgewave/into-the-game.html (reviewed 2026-12-05) -->
 
 # Into the game

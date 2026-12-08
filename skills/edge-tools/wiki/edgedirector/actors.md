@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/actors.md at 9e4a444 2026-12-06 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedirector/actors.html (reviewed 2026-12-03) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/actors.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedirector/actors.html (reviewed 2026-12-07) -->
 
 # Actors and animations
 
@@ -38,19 +38,23 @@ V in a scene:
 
 ## Animations
 
-The **Animations** view lists what EDGEdirector read from your game.
+The **Animations** view lists what EDGEdirector read from your game: under **Game**, the game's animation files, about 14,000, by folder. Open a file to see the animations in it, each with its length.
 
-| Group | Holds |
+Animations you made yourself are kept elsewhere and listed in their own views, each under a row named **Animations**:
+
+| View | Holds |
 |---|---|
-| **Game** | The game's animation files, about 14,000, by folder. Open a file to see the animations in it, each with its length |
 | **Project** | Animations made in REDcode in the open REDcode project |
 | **Library** | Made animations kept in your EDGE Library |
+
+A search, and **Only What Fits the Selected Actor**, in the Animations view still list made animations too, each marked Library or Project, so one search finds every animation that can go on the track. (These two views are new in 0.0.41, 2026-12-07, and have not run in VS Code yet; before it the made animations were rows inside the Animations view.)
 
 (Screenshot on the wiki, "The Animations view": The Animations view with a search typed: a list of the game's animations that match, each with its length and its file. A + shows at the right of a row when the mouse is over it.)
 
 | In the view's title bar | Does |
 |---|---|
-| **Search Animations...** | Lists animations whose name or file has every word you type, in any order. **Clear the Search** goes back to the folders |
+| **Search Animations...** (the magnifier) | Lists animations whose name or file has every word you type, in any order, as one flat list. **Clear the Search** goes back to the folders |
+| **Filter Animations** (the funnel) | Narrows the tree while you type, as REDcode's Game Assets filter does: part of a path or a name, with `*` and `?` as wildcards. `walk*` keeps files and animations whose name starts with walk, `*_loop` animations that end so, `ep1\*.anims` the files of one folder tree. The folders stay, with only what matches in them. **Clear the Animations Filter** shows everything again. New in 0.0.42 (2026-12-07), not run in VS Code yet |
 | **Only What Fits the Selected Actor** | Hides animations made for another rig than the selected track's actor |
 | **Only the Selected Actor's Own Files** | Shows only the animation files that actor's character carries in the game: the movements the game itself gives them |
 | **Refresh**, **Read the Game Again** | Looks again; reads everything again after a game update |
@@ -77,6 +81,6 @@ Turning on **Only What Fits the Selected Actor** keeps unfit animations out of s
 
 ## Made animations {#animations-made-in-edgefab}
 
-[REDcode](https://edgemodders.ai/wiki/redcode/) is the EDGE tool that makes and edits single animations, from a file or from words. A clip it stores in the open project shows here under **Project**, and goes onto a lane with **+** like the game's; one kept in your EDGE Library (REDcode's **Add to Library** on the clip) shows under **Library**, with no project open.
+[REDcode](https://edgemodders.ai/wiki/redcode/) is the EDGE tool that makes and edits single animations, from a file or from words. A clip it stores in the open project shows in the **Project** view, and goes onto a lane with **+** like the game's; one kept in your EDGE Library (REDcode's **Add to Library** on the clip) shows in the **Library** view, with no project open.
 
 Two limits for now. **A Library clip needs REDcode 0.10.18 or later**: an older REDcode stores it in another shape than EDGEdirector reads, and the clip does not show here; keep the project open to use it, or add it to the Library again with the newer REDcode. A clip in a project was read and put on a track in a test by script on 2026-11-27, and a Library clip was listed with no project open, went onto a track and played in the preview in a test by script on 2026-12-03 with REDcode 0.10.18. And **a made animation does not play in the game from EDGEdirector yet**: EDGEdirector leaves such a clip out of the game and says so, and the clip before it goes on.

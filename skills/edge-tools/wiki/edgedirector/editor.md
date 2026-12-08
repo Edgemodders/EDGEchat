@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/editor.md at 9e4a444 2026-12-06 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedirector/editor.html (reviewed 2026-11-26) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/editor.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedirector/editor.html (reviewed 2026-12-07) -->
 
 # The scene editor
 
@@ -77,6 +77,10 @@ The playhead is the vertical line across the lanes. Click or drag on the ruler t
 | **Home**, **End** | The scene's start and end |
 | Loop | Play starts again at the scene's end |
 | **Play in Game** | Plays the scene in the running game: see [Playing in the game](https://edgemodders.ai/wiki/edgedirector/director.html#play-in-game-from-vs-code) |
+
+## A clip's tooltip
+
+Rest the pointer on a clip for half a second and a small box shows a quick look at it: what it is, when it plays (start to end, and its length), and where it is from. It adds whatever is not as usual: the part of the animation that plays when it is trimmed, a speed, loops, a sound's volume and fades, a rig that does not fit, and how many notes on the game the inspector has. The clip's name is left out when the clip already shows it whole, and shown when the clip is too narrow. The box goes when the pointer leaves the clip, at a press, a scroll or a key. New in 0.0.39 (2026-12-07); seen in a browser, not yet run in VS Code.
 
 ## The inspector
 

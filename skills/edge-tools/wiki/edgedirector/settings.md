@@ -1,11 +1,11 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/settings.md at 9e4a444 2026-12-06 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedirector/settings.html (reviewed 2026-11-27) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/settings.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedirector/settings.html (reviewed 2026-12-07) -->
 
 # Settings, commands and keys
 
 **EDGEdirector is not released yet.** This page describes what is built on its `main`, for review before the first release; see the [Overview](https://edgemodders.ai/wiki/edgedirector/) for what has been tested.
 
-A reference for EDGEdirector 0.0.38 and the game app 0.7.3.
+A reference for EDGEdirector 0.0.42 and the game app 0.8.0.
 
 | On this page | |
 |---|---|
@@ -31,9 +31,10 @@ In VS Code's settings, search for `edgedir`. All three can stay empty when REDco
 | View | Shows |
 |---|---|
 | **Desk** | Your scenes and sequences; scenes opened from elsewhere under Recent |
-| **Sets** | EDGEbuilder scenes in the EDGE Library and the open REDcode project |
-| **Library** | Empty in this version |
-| **Animations** | The game's animations, and ones made in REDcode |
+| **Project** | The open REDcode project's made animations and EDGEbuilder scenes |
+| **Library** | The EDGE Library's made animations and EDGEbuilder scenes; with its eye button, everything else in the Library too |
+| **Sets** | The sets in use: each EDGEbuilder scene a scene plays on, with those scenes |
+| **Animations** | The game's animations; a search also finds ones made in REDcode |
 
 ## Commands
 
@@ -48,12 +49,15 @@ From the command palette (`Ctrl+Shift+P`, type `EDGEdirector`), or from the view
 | **Refresh the Desk** | Looks at the Desk again |
 | **Add to Track** | On an animation or a sequence: puts it on the selected actor track at the playhead |
 | **Read the Game**, **Read the Game Again** | Reads characters and animations from your game; again after a game update |
-| **Search Animations...**, **Clear the Search** | In the Animations view |
+| **Search Animations...**, **Clear the Search** | In the Animations view: keywords, a flat list |
+| **Filter Animations**, **Clear the Animations Filter** | In the Animations view: part of a path or a name, with `*` and `?`; the tree keeps what matches |
 | **Only What Fits the Selected Actor** | Hides animations for other rigs |
 | **Only the Selected Actor's Own Files** | Shows only the animation files that character carries |
 | **Copy Animation Name**, **Copy Path** | On an animation or a file |
 | **Refresh** | Looks again for made animations |
-| **New Scene on This Set**, **Refresh Sets**, **Reveal in File Explorer** | In the Sets view |
+| **New Scene on This Set**, **Reveal in File Explorer** | On an EDGEbuilder scene in the Library, Project and Sets views. **Refresh Sets** is in the Sets view |
+| **Refresh the Library View**, **Refresh the Project View** | Looks again |
+| **Show Everything in the Library**, **Show Only What EDGEdirector Uses** | The Library view's filter button |
 | **Show Log** | EDGEdirector's log, for when something fails |
 | **Copy the Development Game App into the Game** | For people working on EDGEdirector itself: copies a built game app into the game folder. Players install its zip instead |
 
@@ -102,7 +106,7 @@ It asks for two of REDnode's permissions, **bridge** and **archives**, to write 
 | A scene's own pins | `<scene>.pins.json`, beside the scene's file on the Desk |
 | A scene's sound files | A folder named `audio`, beside the scene's file. On the Desk it is inside the scene's own folder |
 | What was read from the game, and bodies and animations for the preview | `%LOCALAPPDATA%\EDGEdirector\cache`. Safe to delete: EDGEdirector reads it again |
-| The folder EDGEdirector and the game app talk through | `%LOCALAPPDATA%\EDGEdirector\play` |
+| The folder EDGEdirector and the game app share (where sets are, unsaved scenes, the last play's record; Play in Game itself goes through REDnode) | `%LOCALAPPDATA%\EDGEdirector\play` |
 | The game app, in the game | `red4ext\plugins\REDnode\apps\edgedirector` |
 | Your own pin sets from REDnode's Pins window | `%APPDATA%\@rednode\overlay\pins`. EDGEdirector reads them and never changes them |
 
