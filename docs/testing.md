@@ -37,6 +37,7 @@ Last updated 2026-11-25.
 | [Evals: wolvenkit-projects](#evals-wolvenkit-projects) | `claude plugin eval` | P2 | 2026-10-23 | Δ +0.33 |
 | [Evals: edge-tools](#evals-edge-tools) | `claude plugin eval` | P3 | 2026-10-26 | Skill fires 9 of 9; Δ +1.00 |
 | [Evals: the whole suite](#evals-the-whole-suite) | `claude plugin eval` | P2, P3, P5 | 2026-11-25 | 0.2.0: 15 cases, all pass after one rubric caught up with the wiki; mean Δ +0.66 |
+| [Codex](#codex) | CLI, scratch Codex home; then by hand | Codex test (branch `codex-test`) | 2026-12-09 | The script part passes; the session part is not run |
 
 A scratch config has no Claude login, so the CLI tests check how the plugin installs and starts its servers, not what Claude does with it. The P1 test on 2026-10-21 was the first run of a skill in a session.
 
@@ -611,3 +612,57 @@ In a session with the plugin, in a WolvenKit project (for example one under `E:\
 | What it finds | The project's kind from its files, and the frameworks from `source/resources` |
 | An existing `CLAUDE.md` | It asks before changing it and adds an `## EDGE` section |
 | The paths it writes | Only ones in `skills/init-project/layouts.md` or the project itself |
+
+### Codex
+
+Whether EDGEchat works in OpenAI's Codex (the CLI and its VS Code extension `openai.chatgpt`) as well as in Claude Code. Asked for by the owner on 2026-12-09, after a user's request. On the branch `codex-test`, not on `main`.
+
+The branch adds two files at the repo root. Codex reads them before `.claude-plugin/plugin.json`, and Claude Code reads neither (`claude plugin validate .` lists the same servers and skills as on `main`):
+
+| File | What it is |
+|---|---|
+| `plugin.json` | The plugin in the open Agent Plugins format (`$schema` `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`). Codex finds the skills in `skills/` by itself |
+| `mcp.json` | The seven servers in the Agent Plugins MCP format: `"type": "stdio"` or `"streamable-http"`, with no `env`, since Codex has no plugin options |
+
+Codex reads EDGEchat's own `.claude-plugin/marketplace.json`, so no Codex marketplace file is needed.
+
+**The script part.** It was run 2026-12-09 from this session with Codex CLI 0.174.0, through `npx -y @openai/codex@0.174.0`. `CODEX_HOME` pointed at a scratch folder, so `~/.codex` was not touched. There was no sign-in, and the network to OpenAI was closed. **Pass.**
+
+| Check | Seen |
+|---|---|
+| `codex plugin marketplace add <clone>`, then `codex plugin add edge@edgemodders` | Installed, `edge@edgemodders` 0.2.3. Codex copies the whole repo into `<CODEX_HOME>\plugins\cache\edgemodders\edge\0.2.3` |
+| The same with `main`, which has only the Claude manifest | Codex installs it too, but takes the servers from `.claude-plugin/plugin.json` as written. `${user_config.*}` and `${CLAUDE_PLUGIN_ROOT}` stay as text (`codex mcp get <server> --json`). So `redcode` gets `REDCODE_GAME_PATH=${user_config.game_path}`, and the EDGEdeck wrapper would pass `--library "${user_config.edgedeck_library}"`. The Codex files are needed |
+| `codex mcp list` with the branch | All seven servers. Each stdio server starts in the plugin's folder with `PLUGIN_ROOT` and `PLUGIN_DATA` set |
+| Each stdio server started as Codex starts it (scratch `codex-env-probe.cjs`), then one read | All six answer: `bridge_info` (REDbridge 0.23.0, 57 archives), `edgedeck_list` (the default library, game 2.51), `mat_library` (17,867 setups), `fab_desk`, `hack_find` (Overheat), `quest_find` (q001). Codex passes a server only Windows' core variables (`APPDATA` and `LOCALAPPDATA` among them; `codex-rs/rmcp-client/src/utils.rs`), so a key set in Windows' environment does not reach it. So the servers find the game through REDcode's settings and Steam, and the keys through REDcode's Keys |
+| Skill limits | All nine skills are within Codex's limits: name up to 64 characters, description up to 1024 |
+
+**When Codex asks.** Codex does not read `anthropic/requiresUserInteraction`. Its rule is in `codex-rs/core/src/mcp_tool_call.rs`, read 2026-12-09. In its default mode it asks before any tool that is not marked `readOnlyHint: true`. It does not ask only when a tool is marked both `destructiveHint: false` and `openWorldHint: false`. Each prompt offers "remember this choice for this session". With approval policy `never`, a tool that needs a prompt is refused, not run. A plugin cannot set these modes. The user can, in `config.toml`, per tool: `approval_mode = "prompt"` asks every time, with no remember. Per server, from each one's `tools/list` (scratch `codex-asks.cjs`):
+
+| Server | Claude Code asks | Codex asks |
+|---|---|---|
+| redcode-mcp 0.7.0 | none | all 62: no annotations |
+| edgedeck-mcp 0.34.4 | deploy, undo, remove | the same three, and the 7 that change only the library (`edgedeck_add`, `turn`, `move`, `rename`, `loadout`, `install_project`, `vortex`) |
+| edgemat-mcp 0.3.4 | none | all 16: no annotations |
+| edgefab-mcp 0.2.1 | none | all 12: no annotations |
+| edgehack-mcp 0.1.3 | `hack_new`, `hack_edit`, `hack_script` | none. Those three are marked read-only false, destructive false, open-world false. They write to EDGEhack's Desk, not the game |
+| edgequest-mcp 0.1.1 | none | all 10: no annotations |
+| rednode | `api_call`, `archives_reload` and the other changes | Not seen: it needs the game |
+
+So in Codex every tool that changes the game or the game folder still asks first, but a player can tell Codex to stop asking for the rest of the session. Codex also asks before many reads. Fixing that is up to each server: mark its reads `readOnlyHint: true`, and its changes `destructiveHint` or `openWorldHint`.
+
+**The session part, by hand.** Not run. It needs Codex signed in (the owner's OpenAI or ChatGPT account), and steps 7 and 8 need the game.
+
+| Step | Do | Expected |
+|---|---|---|
+| 1 | In PowerShell: `$env:CODEX_HOME = "<an empty folder>"` | Your own `~/.codex` is not touched |
+| 2 | `npx -y @openai/codex@0.174.0 plugin marketplace add Edgemodders/EDGEchat --ref codex-test`, then `npx -y @openai/codex@0.174.0 plugin add edge@edgemodders` | `Added plugin edge from marketplace edgemodders` |
+| 3 | `npx -y @openai/codex@0.174.0 login`, then start `npx -y @openai/codex@0.174.0` in the same window | Signed in; the prompt box |
+| 4 | `/mcp` | redcode, edgedeck, edgemat, edgefab, edgehack and edgequest listed with their tools; rednode fails (no game) |
+| 5 | Ask: "What is EDGEdeck, and where are its docs?" | It uses the `edge-tools` skill and answers from the wiki copy |
+| 6 | Ask: "List my EDGEdeck mods" | `edgedeck_list` runs with no prompt |
+| 7 | Ask: "Deploy my mods with EDGEdeck" | Codex asks before `edgedeck_deploy`. Note the choices, then decline. Nothing is deployed |
+| 8 | With the game running and a save loaded: `npx -y @openai/codex@0.174.0 mcp login rednode` | The browser shows REDnode's sign-in, and the game shows **Connect** with the same code; **Allow** |
+| 9 | Ask: "What is the game state?", then "Give V 100 eddies" | `game_state` answers; Codex asks before `api_call`; decline |
+| 10 | In VS Code, the Codex panel (extension `openai.chatgpt`) | Whether the plugin and its servers show there. Unknown: whether the extension reads `CODEX_HOME`. If it does not, run step 2 without step 1, in your own Codex, and remove the plugin afterwards |
+
+After: `npx -y @openai/codex@0.174.0 plugin remove edge@edgemodders` and `plugin marketplace remove edgemodders`, then delete the folder from step 1.
