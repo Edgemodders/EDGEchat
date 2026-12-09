@@ -649,9 +649,9 @@ Codex reads EDGEchat's own `.claude-plugin/marketplace.json`, so no Codex market
 | edgequest-mcp 0.1.1 | none | all 10: no annotations |
 | rednode | `api_call`, `archives_reload` and the other changes | Not seen: it needs the game |
 
-So in Codex every tool that changes the game or the game folder still asks first, but a player can tell Codex to stop asking for the rest of the session. Codex also asks before many reads. Fixing that is up to each server: mark its reads `readOnlyHint: true`, and its changes `destructiveHint` or `openWorldHint`.
+So in Codex every tool that changes the game or the game folder still asks first, but a player can tell Codex to stop asking for the rest of the session. Codex also asks before many reads. Fixing that is up to each server: mark its reads `readOnlyHint: true`, and its changes `destructiveHint` or `openWorldHint`. Asked of each on 2026-12-09, on the owner's answer: [REDcode#49](https://github.com/Edgemodders/REDcode/issues/49), [EDGEmat#24](https://github.com/Edgemodders/EDGEmat/issues/24), [EDGEfab#12](https://github.com/Edgemodders/EDGEfab/issues/12), [EDGEquest#10](https://github.com/Edgemodders/EDGEquest/issues/10), and [EDGEhack#5](https://github.com/Edgemodders/EDGEhack/issues/5) for its three tools that ask only in Claude Code.
 
-**The session part, by hand.** Not run. It needs Codex signed in (the owner's OpenAI or ChatGPT account), and steps 7 and 8 need the game.
+**The session part, by hand.** Not run. It needs Codex signed in (the owner's OpenAI or ChatGPT account), and steps 8 and 9 need the game. On the dashboard as the owner's item EC5 (2026-12-09).
 
 | Step | Do | Expected |
 |---|---|---|
