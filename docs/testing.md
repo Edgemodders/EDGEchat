@@ -37,7 +37,7 @@ Last updated 2026-11-25.
 | [Evals: wolvenkit-projects](#evals-wolvenkit-projects) | `claude plugin eval` | P2 | 2026-10-23 | Δ +0.33 |
 | [Evals: edge-tools](#evals-edge-tools) | `claude plugin eval` | P3 | 2026-10-26 | Skill fires 9 of 9; Δ +1.00 |
 | [Evals: the whole suite](#evals-the-whole-suite) | `claude plugin eval` | P2, P3, P5 | 2026-11-25 | 0.2.0: 15 cases, all pass after one rubric caught up with the wiki; mean Δ +0.66 |
-| [Codex](#codex) | CLI, scratch Codex home; then by hand | Codex test (branch `codex-test`) | 2026-12-09 | The script part passes; the session part is not run |
+| [Codex](#codex) | CLI, scratch Codex home; then by hand | Codex test (branch `codex-test`) | 2026-12-08 | The script part passes; the session part is not run |
 
 A scratch config has no Claude login, so the CLI tests check how the plugin installs and starts its servers, not what Claude does with it. The P1 test on 2026-10-21 was the first run of a skill in a session.
 
@@ -615,7 +615,7 @@ In a session with the plugin, in a WolvenKit project (for example one under `E:\
 
 ### Codex
 
-Whether EDGEchat works in OpenAI's Codex (the CLI and its VS Code extension `openai.chatgpt`) as well as in Claude Code. Asked for by the owner on 2026-12-09, after a user's request. On the branch `codex-test`, not on `main`.
+Whether EDGEchat works in OpenAI's Codex (the CLI and its VS Code extension `openai.chatgpt`) as well as in Claude Code. Asked for by the owner on 2026-12-08, after a user's request. On the branch `codex-test`, not on `main`.
 
 The branch adds two files at the repo root. Codex reads them before `.claude-plugin/plugin.json`, and Claude Code reads neither (`claude plugin validate .` lists the same servers and skills as on `main`):
 
@@ -626,7 +626,7 @@ The branch adds two files at the repo root. Codex reads them before `.claude-plu
 
 Codex reads EDGEchat's own `.claude-plugin/marketplace.json`, so no Codex marketplace file is needed.
 
-**The script part.** It was run 2026-12-09 from this session with Codex CLI 0.174.0, through `npx -y @openai/codex@0.174.0`. `CODEX_HOME` pointed at a scratch folder, so `~/.codex` was not touched. There was no sign-in, and the network to OpenAI was closed. **Pass.**
+**The script part.** It was run 2026-12-08 from this session with Codex CLI 0.174.0, through `npx -y @openai/codex@0.174.0`. `CODEX_HOME` pointed at a scratch folder, so `~/.codex` was not touched. There was no sign-in, and the network to OpenAI was closed. **Pass.**
 
 | Check | Seen |
 |---|---|
@@ -635,8 +635,9 @@ Codex reads EDGEchat's own `.claude-plugin/marketplace.json`, so no Codex market
 | `codex mcp list` with the branch | All seven servers. Each stdio server starts in the plugin's folder with `PLUGIN_ROOT` and `PLUGIN_DATA` set |
 | Each stdio server started as Codex starts it (scratch `codex-env-probe.cjs`), then one read | All six answer: `bridge_info` (REDbridge 0.23.0, 57 archives), `edgedeck_list` (the default library, game 2.51), `mat_library` (17,867 setups), `fab_desk`, `hack_find` (Overheat), `quest_find` (q001). Codex passes a server only Windows' core variables (`APPDATA` and `LOCALAPPDATA` among them; `codex-rs/rmcp-client/src/utils.rs`), so a key set in Windows' environment does not reach it. So the servers find the game through REDcode's settings and Steam, and the keys through REDcode's Keys |
 | Skill limits | All nine skills are within Codex's limits: name up to 64 characters, description up to 1024 |
+| From GitHub, as step 2 below: `codex plugin marketplace add Edgemodders/EDGEchat --ref codex-test`, then `codex plugin add edge@edgemodders`, in a fresh scratch home | "Added marketplace `edgemodders` from https://github.com/Edgemodders/EDGEchat.git#codex-test", then "Added plugin `edge`"; `codex mcp list` shows the six stdio servers (`cmd /c npx -y @edgemodders/...`) and `rednode` at `http://127.0.0.1:41820/mcp` |
 
-**When Codex asks.** Codex does not read `anthropic/requiresUserInteraction`. Its rule is in `codex-rs/core/src/mcp_tool_call.rs`, read 2026-12-09. In its default mode it asks before any tool that is not marked `readOnlyHint: true`. It does not ask only when a tool is marked both `destructiveHint: false` and `openWorldHint: false`. Each prompt offers "remember this choice for this session". With approval policy `never`, a tool that needs a prompt is refused, not run. A plugin cannot set these modes. The user can, in `config.toml`, per tool: `approval_mode = "prompt"` asks every time, with no remember. Per server, from each one's `tools/list` (scratch `codex-asks.cjs`):
+**When Codex asks.** Codex does not read `anthropic/requiresUserInteraction`. Its rule is in `codex-rs/core/src/mcp_tool_call.rs`, read 2026-12-08. In its default mode it asks before any tool that is not marked `readOnlyHint: true`. It does not ask only when a tool is marked both `destructiveHint: false` and `openWorldHint: false`. Each prompt offers "remember this choice for this session". With approval policy `never`, a tool that needs a prompt is refused, not run. A plugin cannot set these modes. The user can, in `config.toml`, per tool: `approval_mode = "prompt"` asks every time, with no remember. Per server, from each one's `tools/list` (scratch `codex-asks.cjs`):
 
 | Server | Claude Code asks | Codex asks |
 |---|---|---|
