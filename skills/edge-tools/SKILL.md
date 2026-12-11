@@ -46,7 +46,7 @@ Every repo has its releases at `https://github.com/Edgemodders/<repo>/releases`.
 
 | Rule | Why |
 |---|---|
-| The user already has this plugin. For connecting Claude Code, send them to `/edge:setup`, not to the wiki's "one server at a time" steps or a tool's own **Connect an Assistant (MCP)** command | Those add each server by hand, beside the plugin's: every tool twice, or the plugin's `rednode` hidden. The plugin has `rednode`, `redcode`, `edgedeck`, `edgemat`, `edgefab`, `edgehack` and `edgequest` |
+| The user already has this plugin. For connecting Claude Code or Codex, send them to the `setup` skill (`/edge:setup` in Claude Code), not to the wiki's "one server at a time" steps or a tool's own **Connect an Assistant (MCP)** command | Those add each server by hand, beside the plugin's: every tool twice, or the plugin's `rednode` hidden. The plugin has `rednode`, `redcode`, `edgedeck`, `edgemat`, `edgefab`, `edgehack` and `edgequest` |
 | Say what the user does in the tool's own words: the button, the menu, the setting | The wiki is written for users; its names match what they see |
 | Building a REDnode package is the `rednode-mods` skill; a new mod, `new-mod`; a broken one, `check-mod` | This skill explains the tools, not how to make a mod with them |
 | A game fact (paths, file types, versions of the game) comes from the game through the servers, or `archives-and-cr2w` | The wiki describes the tools; the game is checked, not taken from a page |

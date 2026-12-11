@@ -12,6 +12,10 @@ With the rename, write the section's **Nexus summary** under its heading: an HTM
 
 ## Unreleased
 
+**New**
+
+- EDGEchat in OpenAI's Codex (the CLI and its VS Code extension), installed from the same marketplace: a root `plugin.json` and `mcp.json` that Codex reads and Claude Code does not. The `setup` skill's `codex.md` gives Codex's commands, where the servers find the game and keys without plugin options, and when Codex asks. The other skills no longer say only "Claude Code asks"; `init-project` writes `AGENTS.md` in Codex.
+
 **Changed**
 
 - The EDGEmodders wiki in `edge-tools` is copied again after the 0.2.1 release, last on 2026-12-07: its EDGEchat section and the EDGEfab, EDGEhack and EDGEquest pages say they are part of EDGEchat now; EDGEdir is renamed EDGEdirector, its pages, repo and docs at the new addresses; new pages for EDGEdirector's sound, REDnode's Mod Editor, Proton tools and Save Manager, and REDcode's Animations and EDGEanim.

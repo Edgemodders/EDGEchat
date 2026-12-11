@@ -6,7 +6,7 @@ argument-hint: "[chat title or id]"
 
 # Continue a REDagent chat
 
-REDagent (0.4.6 or newer) has a **VS Code** button in its chat. It writes the chat as a Markdown file, the **handoff**, and puts `/edge:continue` on the clipboard. This command reads that file and carries the work on here. REDagent's design, "C6a: build", describes the file (format 1).
+REDagent (0.4.6 or newer) has a **VS Code** button in its chat. It writes the chat as a Markdown file, the **handoff**, and puts `/edge:continue` on the clipboard. This command reads that file and carries the work on here. In Codex, the user asks in words to continue the REDagent chat instead, and this skill does the same. REDagent's design, "C6a: build", describes the file (format 1).
 
 ## 1. Find the handoff
 
@@ -21,7 +21,7 @@ The handoffs are in REDagent's data folder, one file per chat, written again eac
 | Nothing | The newest `.md` there, by the time it was written (Glob lists newest first; or `Get-ChildItem ... \| Sort-Object LastWriteTime -Descending`) |
 | A word or an id (`$ARGUMENTS`) | The file whose chat id, or whose title in its first line, matches it. Several match: list them (title, time) and ask which |
 
-No folder, or no file in it: say there is nothing to pick up yet. In the game, in REDagent's chat, press **VS Code** (REDagent 0.4.6 or newer), then run `/edge:continue` again.
+No folder, or no file in it: say there is nothing to pick up yet. In the game, in REDagent's chat, press **VS Code** (REDagent 0.4.6 or newer), then run `/edge:continue` again (in Codex, ask again).
 
 ## 2. Read it
 
@@ -50,4 +50,4 @@ One or two lines: the chat's title and when it was handed over, the mods involve
 3. **Go on with the player's last request**, unless the user asks for something else now. If that request was finished, say so and ask what to do next.
 4. The mods are REDnode packages: the `rednode-mods` skill covers writing and testing them. A Node mod restarts by itself when its files change (hot reload); an overlay app reloads its page. After a change, check `logs` again.
 
-The tools that change the game ask the user first, on their own (`/edge:setup`, Safety). Files in the apps folder are the mod's own files, the one place this plugin writes into the game folder by hand (`rednode-mods`).
+The tools that change the game ask the user first, on their own (the `setup` skill, Safety). Files in the apps folder are the mod's own files, the one place this plugin writes into the game folder by hand (`rednode-mods`).

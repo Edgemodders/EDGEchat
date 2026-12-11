@@ -1,13 +1,15 @@
 ---
 name: init-project
-description: Write a CLAUDE.md into a Cyberpunk 2077 mod project, so every later session knows the project's layout, where its files deploy, how to build and test it, and the house rules.
+description: Write a CLAUDE.md (AGENTS.md in Codex) into a Cyberpunk 2077 mod project, so every later session knows the project's layout, where its files deploy, how to build and test it, and the house rules.
 argument-hint: "[project folder]"
 disable-model-invocation: true
 ---
 
 # Write the mod project's CLAUDE.md
 
-The project folder is `$ARGUMENTS`, or the current folder if that is empty.
+The project folder is `$ARGUMENTS`, or the current folder if that is empty. In Codex, `$ARGUMENTS` may stay as text: then take the folder the user named, or the current folder.
+
+The file is `CLAUDE.md` in Claude Code. In OpenAI's Codex, which reads `AGENTS.md` instead, write `AGENTS.md` with the same content. Everything below about `CLAUDE.md` holds for it.
 
 ## 1. Find out what the project is
 
@@ -36,4 +38,4 @@ Every path in it comes from [layouts.md](layouts.md) or from the project itself.
 
 ## 4. Finish
 
-Show the user the file and say in one line what it tells future sessions. If the plugin's servers are not connected, suggest `/edge:setup`.
+Show the user the file and say in one line what it tells future sessions. If the plugin's servers are not connected, suggest the `setup` skill (`/edge:setup` in Claude Code).

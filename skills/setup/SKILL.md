@@ -8,6 +8,8 @@ when_to_use: The user asks to set up or check the EDGE tools, or a modding task 
 
 Find out, for each server, whether it works, why not, and the single next step. End with the report table at the bottom. Change nothing in the user's setup without asking.
 
+This page is written for Claude Code. In OpenAI's Codex, read [codex.md](codex.md) as well: its commands, settings and prompts differ.
+
 The plugin's servers:
 
 | Server | Gives | Its tools are named |

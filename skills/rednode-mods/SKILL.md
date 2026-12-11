@@ -32,7 +32,7 @@ REDnode runs packages from its apps folder and from **development folders**, and
 
 Work as a mod author at the game does: one small change, then look.
 
-1. **Before you start.** The game runs with a save loaded, and the `rednode` server answers (`game_state`; if not, `/edge:setup`). Ask the user to switch on **Hot reload** in the REDnode launcher's Settings panel (**F10**, the **REDNODE** tab at the bottom left, then the gear at the right of the Theme row): for players it is off by default.
+1. **Before you start.** The game runs with a save loaded, and the `rednode` server answers (`game_state`; if not, the `setup` skill, `/edge:setup` in Claude Code). Ask the user to switch on **Hot reload** in the REDnode launcher's Settings panel (**F10**, the **REDNODE** tab at the bottom left, then the gear at the right of the Theme row): for players it is off by default.
 2. **Look up every game function** with `gameapi_lookup` before calling it or writing code with it. Types and argument order come from the game's own data; do not guess them.
 3. **Start small**: the manifest and one file. Give it `"open": true` so it starts at once; otherwise the user switches it on in the **Mod Manager**. A new folder is picked up by itself, and a changed manifest restarts the package. Use `.mjs` for a Node mod with `import`.
 4. **Wait about two seconds**, then check:
@@ -41,7 +41,7 @@ Work as a mod author at the game does: one small change, then look.
    - `window_text`, `window_image`, `window_console`: what an app's window shows and its page logged. `game_image` with `overlay: true` shows where a window sits on the game.
 5. **Fix and go on.** Tell the user what you checked: "the log shows...", "the window reads...".
 
-Reading the live game: `api_read` runs functions named like reads (`Get`, `Is`, `Has`, `Can`, `Find`) and TweakDB records' methods, without asking. `api_call` changes the game and Claude Code asks the user before every call: use it only for a change they asked for.
+Reading the live game: `api_read` runs functions named like reads (`Get`, `Is`, `Has`, `Can`, `Find`) and TweakDB records' methods, without asking. `api_call` changes the game and the app asks the user before the call: use it only for a change they asked for.
 
 ## Calling other packages
 

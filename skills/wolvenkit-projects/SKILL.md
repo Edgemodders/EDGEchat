@@ -72,13 +72,13 @@ Or ask the user to run REDcode's **Pack** command, which does all of it (and RED
 
 1. `edgedeck_install_project` with the `.cpmodproj` path. The first time it adds the mod (version `dev`) and turns it on; later calls replace its files. Nothing reaches the game yet.
 2. `edgedeck_pending` says what the deploy will change. The game must be closed: deploy and undo refuse while it runs.
-3. `edgedeck_deploy`. Claude Code asks the user first. `edgedeck_undo` takes it back.
+3. `edgedeck_deploy`. The app asks the user first. `edgedeck_undo` takes it back.
 
 A project packed as a REDmod (`packed/mods/<name>/`) deploys to the game's `mods/<name>/`, and EDGEdeck runs REDmod's own deploy after it (`r6/cache/modded/mods.json` lists the mod). The game loads it only when started with `-modded`: EDGEdeck's launch adds it; from Steam, add it to the launch options.
 
 ## 5. Change it while the game runs
 
-With the game at a loaded save: pack again, then `archives_reload` with the packed archive's full path. It swaps the archive in without a restart (Claude Code asks first). REDswap, installed with REDnode 0.41.0 or later, does the swap on game 2.5; an older REDnode needs RED Hot Tools, which has no 2.5 build. The answer's `via` says which did it. Things already in the world keep the old version until they load it again; the clothing V wears is applied again by itself.
+With the game at a loaded save: pack again, then `archives_reload` with the packed archive's full path. It swaps the archive in without a restart (the app asks first). REDswap, installed with REDnode 0.41.0 or later, does the swap on game 2.5; an older REDnode needs RED Hot Tools, which has no 2.5 build. The answer's `via` says which did it. Things already in the world keep the old version until they load it again; the clothing V wears is applied again by itself.
 
 The swap replaces the mounted archive of the same name, wherever it is (`archive/pc/mod`, or a REDmod's `mods/<name>/archives`). An archive the game has not mounted is added to `archive/pc/mod`, where EDGEdeck does not manage it: install the project and deploy instead of leaving it there, and never delete it by hand.
 
