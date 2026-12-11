@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "edge",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "EDGEchat for Codex: Cyberpunk 2077 modding with the EDGE tools: modding knowledge as skills, and the REDnode, REDcode, EDGEdeck, EDGEmat, EDGEfab, EDGEhack and EDGEquest MCP servers.",
   "author": { "name": "EDGEmodders", "url": "https://github.com/Edgemodders" },
   "homepage": "https://edgemodders.github.io/EDGEchat/",
