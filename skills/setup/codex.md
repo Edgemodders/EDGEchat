@@ -37,7 +37,8 @@ Codex does not read the flag that makes Claude Code ask before every call (SKILL
 | `edgedeck` | `edgedeck_deploy`, `edgedeck_undo`, `edgedeck_remove`, and the tools that change only the library (`edgedeck_add`, `turn`, `move`, `rename`, `loadout`, `install_project`, `vortex`) |
 | `edgehack` | `hack_pack` and `hack_try`. With edgehack-mcp 0.1.3, not `hack_new`, `hack_edit` or `hack_script`, which Claude Code asks before. EDGEhack's next release marks them so Codex asks too (EDGEhack#5, on its main) |
 | `redcode` | Every tool, reads included, with redcode-mcp 0.7.0. Its next release asks only before `game_start`, `game_stop`, `anim_generate` and `script_run` (REDcode#49, on REDcode's main) |
-| `edgemat`, `edgefab`, `edgequest` | Every tool, reads included: their tools carry no annotations yet (EDGEmat#24, EDGEfab#12, EDGEquest#10) |
+| `edgefab` | Every tool, reads included, with edgefab-mcp 0.2.1. Its next release (0.2.2) asks only before the paid ones: `fab_picture` (OpenAI), `fab_make` and `fab_tripo` (Tripo) (EDGEfab#12, on EDGEfab's main) |
+| `edgemat`, `edgequest` | Every tool, reads included: their tools carry no annotations yet (EDGEmat#24, EDGEquest#10) |
 | `rednode` | Not checked |
 
 - Before a tool that changes the game or the game folder (rednode's changing tools, EDGEdeck's deploy, undo and remove), tell the user not to choose the "remember for this session" answer: then Codex asks again next time.
