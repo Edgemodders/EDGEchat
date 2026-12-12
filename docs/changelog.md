@@ -20,7 +20,7 @@ With the rename, write the section's **Nexus summary** under its heading: an HTM
 
 - The EDGEmodders wiki in `edge-tools` is copied again after the 0.2.1 release, last on 2026-12-07: its EDGEchat section and the EDGEfab, EDGEhack and EDGEquest pages say they are part of EDGEchat now; EDGEdir is renamed EDGEdirector, its pages, repo and docs at the new addresses; new pages for EDGEdirector's sound, REDnode's Mod Editor, Proton tools and Save Manager, and REDcode's Animations and EDGEanim.
 - `/edge:continue` names REDagent 0.4.6, its first release with the **VS Code** button.
-- edgedeck-mcp 0.35.0, from EDGEdeck's releases 0.34.2 to 0.35.0 (their changes are in [EDGEdeck's changelog](https://github.com/Edgemodders/EDGEdeck/blob/main/CHANGELOG.md)). New tool `edgedeck_requirements`: what a mod needs, down every level, and what the library has of each; it asks Nexus, with no sign-in, and changes nothing. Among the fixes, files a mod ships under `r6\storages` are placed again, and EDGEquest's story files no longer go into `r6\tweaks`.
+- edgedeck-mcp 0.36.0, from EDGEdeck's releases 0.34.2 to 0.36.0 (their changes are in [EDGEdeck's changelog](https://github.com/Edgemodders/EDGEdeck/blob/main/CHANGELOG.md)). New tool `edgedeck_requirements`: what a mod needs, down every level, and what the library has of each; it asks Nexus, with no sign-in, and changes nothing. Among the fixes, files a mod ships under `r6\storages` are placed again, and EDGEquest's story files no longer go into `r6\tweaks`. From 0.36.0, a framework the user built, turned on beside its Nexus download, meets a mod's requirements.
 
 ## 0.2.1 (2026-11-25)
 
