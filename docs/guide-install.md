@@ -112,6 +112,7 @@ Type `/edge:setup` in the prompt box and press Enter. Claude checks each connect
 | edgefab | Connected: whether your Tripo and OpenAI keys are set | |
 | edgehack | Connected: it reads the game's quickhacks | |
 | edgequest | Connected: the quest index, or that it isn't built yet | |
+| edgemap | Connected: your map files, or that there are none in the folder it looked in | |
 
 Anything not connected comes with one next step. The usual ones:
 

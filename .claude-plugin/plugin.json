@@ -1,12 +1,12 @@
 {
   "name": "edge",
-  "version": "0.2.5",
-  "description": "EDGEchat: Cyberpunk 2077 modding with the EDGE tools: modding knowledge as skills, the REDnode, REDcode, EDGEdeck, EDGEmat, EDGEfab, EDGEhack and EDGEquest MCP servers, and modding commands.",
+  "version": "0.2.6",
+  "description": "EDGEchat: Cyberpunk 2077 modding with the EDGE tools: modding knowledge as skills, the REDnode, REDcode, EDGEdeck, EDGEmat, EDGEfab, EDGEhack, EDGEquest and EDGEmap MCP servers, and modding commands.",
   "author": { "name": "EDGEmodders", "url": "https://github.com/Edgemodders" },
   "homepage": "https://edgemodders.github.io/EDGEchat/",
   "repository": "https://github.com/Edgemodders/EDGEchat",
   "license": "MIT",
-  "keywords": ["cyberpunk-2077", "modding", "rednode", "redcode", "edgedeck", "edgemat", "edgefab", "edgehack", "edgequest", "wolvenkit", "quests", "quickhacks", "props"],
+  "keywords": ["cyberpunk-2077", "modding", "rednode", "redcode", "edgedeck", "edgemat", "edgefab", "edgehack", "edgequest", "edgemap", "wolvenkit", "quests", "maps", "quickhacks", "props"],
   "userConfig": {
     "game_path": {
       "type": "directory",
@@ -102,6 +102,14 @@
       "args": ["/c", "npx", "-y", "@edgemodders/edgequest-mcp@0.1.1"],
       "env": {
         "EDGEQUEST_GAME_PATH": "${user_config.game_path}",
+        "REDBRIDGE_EXE": "${user_config.redbridge_exe}"
+      }
+    },
+    "edgemap": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@edgemodders/edgemap-mcp@0.2.0"],
+      "env": {
+        "EDGEMAP_GAME_PATH": "${user_config.game_path}",
         "REDBRIDGE_EXE": "${user_config.redbridge_exe}"
       }
     }

@@ -34,6 +34,11 @@
       "type": "stdio",
       "command": "cmd",
       "args": ["/c", "npx", "-y", "@edgemodders/edgequest-mcp@0.1.1"]
+    },
+    "edgemap": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@edgemodders/edgemap-mcp@0.2.0"]
     }
   }
 }

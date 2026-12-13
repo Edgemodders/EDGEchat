@@ -15,6 +15,7 @@ With the rename, write the section's **Nexus summary** under its heading: an HTM
 **New**
 
 - EDGEchat in OpenAI's Codex (the CLI and its VS Code extension), installed from the same marketplace: a root `plugin.json` and `mcp.json` that Codex reads and Claude Code does not. The `setup` skill's `codex.md` gives Codex's commands, where the servers find the game and keys without plugin options, and when Codex asks. The other skills no longer say only "Claude Code asks"; `init-project` writes `AGENTS.md` in Codex.
+- EDGEmap's server, `edgemap` (edgemap-mcp 0.2.0, EDGEmap's first release): Claude can find and read your EDGEmap maps, make a new one, add and change its models, markers, districts and gangs, draw their icons (it shows you each icon as a picture), and bake the map into your mod project. Only baking needs the game and REDbridge, from the same settings as the other servers. `/edge:setup` checks it.
 
 **Changed**
 
