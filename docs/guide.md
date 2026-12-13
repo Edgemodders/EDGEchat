@@ -35,7 +35,7 @@ EDGEchat is a plugin for [Claude Code](https://code.claude.com/docs/en/overview)
 
 | Part | What it does | You use it by |
 |---|---|---|
-| **Seven connections to the EDGE tools** (MCP servers) | `rednode` reaches the running game through REDnode. `redcode` reads the game's own files through REDbridge. `edgedeck` manages your mods and puts them in the game. `edgemat` finds and recolors garments' materials. `edgefab` makes props, `edgehack` quickhacks and `edgequest` quests | Asking in plain words. Claude picks the tools |
+| **Eight connections to the EDGE tools** (MCP servers) | `rednode` reaches the running game through REDnode. `redcode` reads the game's own files through REDbridge. `edgedeck` manages your mods and puts them in the game. `edgemat` finds and recolors garments' materials. `edgefab` makes props, `edgehack` quickhacks, `edgequest` quests and `edgemap` maps | Asking in plain words. Claude picks the tools |
 | **Modding knowledge** (skills) | How REDnode packages, WolvenKit projects, the game's archives and the EDGE tools work. Claude loads it by itself when a task needs it | Nothing: it's automatic |
 | **Five commands** | `/edge:setup`, `/edge:new-mod`, `/edge:check-mod`, `/edge:init-project`, `/edge:continue` (a chat from REDagent in the game) | Typing them in Claude Code |
 

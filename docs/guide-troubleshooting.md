@@ -20,7 +20,7 @@ First, run `/edge:setup`: it checks every connection and gives the one next step
 | `rednode` connected, but every call fails as unauthorized | Claude Code was revoked in REDnode's **Connected assistants** | **Authenticate** again |
 | `redcode`: game not loaded | No game folder | Fill in the **Cyberpunk 2077 folder** setting ([settings](guide-settings.html)), restart Claude Code |
 | `redcode` fails starting the bridge | REDbridge missing or too old, or no .NET 10 runtime | REDbridge 0.10.0 or newer from [its releases](https://github.com/Edgemodders/REDbridge/releases), its path in the **REDbridge.exe** setting; the [.NET 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0) |
-| `redcode`, `edgedeck`, `edgemat`, `edgefab`, `edgehack` or `edgequest` missing | The connection didn't start | Install Node.js 20 or newer (`node --version`). The first start downloads it and can be slow: `/mcp`, **Reconnect** |
+| `redcode`, `edgedeck`, `edgemat`, `edgefab`, `edgehack`, `edgequest` or `edgemap` missing | The connection didn't start | Install Node.js 20 or newer (`node --version`). The first start downloads it and can be slow: `/mcp`, **Reconnect** |
 | `edgedeck` shows no mods, but you have some | It opened another library | Fill in the **EDGEdeck library** setting with EDGEdeck's **Library Path** |
 | `edgemat`: library not built | It's built once from your game | Ask "Build the EDGEmat library" |
 | Every EDGE tool shows twice | You added an EDGE server by hand before EDGEchat | `/edge:setup` names it and explains how to remove the copy |

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Check the EDGE plugin's connections to Cyberpunk 2077 (the rednode server for the running game, redcode for the game's files, edgedeck for the mod library and deploys, edgemat for materials, edgefab for props, edgehack for quickhacks, edgequest for quests), find EDGE servers added by hand that duplicate them, explain what is missing and give the one next step for each. Use when the user runs setup, or when the EDGE servers' tools are missing, fail, appear twice, or answer 401.
+description: Check the EDGE plugin's connections to Cyberpunk 2077 (the rednode server for the running game, redcode for the game's files, edgedeck for the mod library and deploys, edgemat for materials, edgefab for props, edgehack for quickhacks, edgequest for quests, edgemap for maps), find EDGE servers added by hand that duplicate them, explain what is missing and give the one next step for each. Use when the user runs setup, or when the EDGE servers' tools are missing, fail, appear twice, or answer 401.
 when_to_use: The user asks to set up or check the EDGE tools, or a modding task needs a server that is not there.
 ---
 
@@ -19,6 +19,7 @@ The plugin's servers:
 | `edgefab` | EDGEfab's props: from a 3D model, or from words through a picture and Tripo, made ready for the game, into a project or the EDGE Library | `mcp__plugin_edge_edgefab__*` |
 | `edgehack` | EDGEhack's quickhacks: the game's in plain words, changed or new ones, their scripts, packed and tried live in the game | `mcp__plugin_edge_edgehack__*` |
 | `edgequest` | EDGEquest's quests: the game's in plain words, new ones from a story file, their game files, checks | `mcp__plugin_edge_edgequest__*` |
+| `edgemap` | EDGEmap's maps: find and read map files (`*.edgemap.json`), make a new map, add and change its models, markers, districts and gangs, draw their icons, and bake the map into a mod project | `mcp__plugin_edge_edgemap__*` |
 
 To change one of the plugin's options (`game_path`, `redbridge_exe`, `edgedeck_library`, the Gemini, OpenAI and Tripo keys): in VS Code, `/plugins`, then the gear on the `edge` row; in the terminal, `/plugin configure edge@edgemodders`. In VS Code the form's **Save configuration** button is below the options: tell the user to scroll down to it (missed on 2026-10-26). The servers read the options only when they start, so restart Claude Code (in VS Code, **Developer: Reload Window**) after saving.
 
@@ -34,7 +35,7 @@ Tools named `mcp__<server>__*`, with no `plugin_edge_` in the name, come from a 
 | `redcode` | REDcode's `claude mcp add redcode ...` line | Runs beside the plugin's copy: every tool twice |
 | `edgedeck` | EDGEdeck's **Connect an assistant (MCP)** command, or its README's `claude mcp add edgedeck ...` | Runs beside the plugin's copy: every tool twice (seen 2026-10-21) |
 | `edgemat` | EDGEmat's **Connect an Assistant (MCP)** command, or `claude mcp add edgemat ...` | Runs beside the plugin's copy: every tool twice. If it was given `-e GEMINI_API_KEY=...` or `OPENAI_API_KEY`, put that key in the plugin's option first |
-| `edgefab`, `edgehack`, `edgequest` | Each tool's **Connect an Assistant (MCP)** command, or its README's `claude mcp add ...` line | Runs beside the plugin's copy: every tool twice. A key given with `-e TRIPO_API_KEY=...` or `OPENAI_API_KEY` goes in the plugin's option first, or in REDcode's Keys |
+| `edgefab`, `edgehack`, `edgequest`, `edgemap` | The tool's **Connect an Assistant (MCP)** command where it has one, or its README's `claude mcp add ...` line | Runs beside the plugin's copy: every tool twice. A key given with `-e TRIPO_API_KEY=...` or `OPENAI_API_KEY` goes in the plugin's option first, or in REDcode's Keys |
 | `reddeck` | REDdeck, before it was renamed EDGEdeck (2026-10-17) | An old server with the old library; EDGEdeck does not read it |
 
 - Suggest removing each one so there is one copy. `claude mcp get <server>` shows its scope; then `claude mcp remove <server> -s <scope>`.
@@ -135,7 +136,18 @@ Call `quest_index` with action `status` on the edgequest server (it only reads; 
 | It cannot find the game or REDbridge | No game folder or REDbridge | As for redcode: the plugin's `game_path` and `redbridge_exe` options, or REDcode's or EDGEquest's VS Code settings |
 | No edgequest tools | The server did not start | As for redcode: Node.js 20 or newer; the first start downloads the package |
 
-## 9. Safety
+## 9. edgemap
+
+Call `map_find` with no arguments on the edgemap server (it only reads). It looks under the server's folder: the first root Claude Code gives it, else the folder the server runs in (which one Claude Code gives is not checked yet).
+
+| What happens | Why | Next step |
+|---|---|---|
+| It lists map files, or says there is none under a folder | Connected | Report the number of maps and the folder. If the folder is not where the user keeps maps, give `map_find` that folder; every tool takes a full path |
+| No edgemap tools | The server did not start | As for redcode: Node.js 20 or newer; the first start downloads the package |
+
+Reading and changing maps and drawing icons need neither the game nor REDbridge. Only `map_bake` (Add to Project) needs both: it reads the game's own map screen. When it cannot find them, the plugin's `game_path` and `redbridge_exe` options, or EDGEmap's, REDcode's or EDGEdeck's VS Code settings.
+
+## 10. Safety
 
 A server can mark a tool so that Claude Code asks the user before every call of it, in every permission mode (auto included), with no "don't ask again". The tools that change things:
 
@@ -155,7 +167,7 @@ A server can mark a tool so that Claude Code asks the user before every call of 
 | edgefab `fab_make` from `picture` or `tripo` | Makes the 3D model with Tripo: about 50 to 80 Tripo credits a model (EDGEfab 0.2.1) | No. Say the cost and get the user's yes first; `fab_tripo` gives the balance |
 | redcode `anim_generate` | An animation from words through Uthana, billed to the user's Uthana account by the second | No. Say the cost and get the user's yes first, as its description says |
 | redcode `script_write`, `script_run` | Write a sector script, and run one as the user (any Node code); `apply: true` writes the changes into a project's sector | No. Run only scripts the user knows or asked for; try without `apply` first |
-| The servers' project writes (redcode's edits and pack, edgemat's apply, edgefab's `fab_add`, edgequest's `quest_new`, `quest_edit`, `quest_make`) | Write into a WolvenKit project, never the game folder | No. They are the user's project files, as Claude Code's own edits are |
+| The servers' project writes (redcode's edits and pack, edgemat's apply, edgefab's `fab_add`, edgequest's `quest_new`, `quest_edit`, `quest_make`, edgemap's `map_bake`) | Write into a WolvenKit project, never the game folder | No. They are the user's project files, as Claude Code's own edits are |
 
 - Read the game with `api_read`, and a mod's tools with `mod_read`. Use `api_call` and the other asking tools only for a change the user asked for.
 - The player can switch any of REDnode's or a mod's tools off for every assistant in the **Tools Manager** (REDnode's optional Admin Tools pack). A tool switched off is not listed.
@@ -174,3 +186,4 @@ End with this table, one row per server, then the next step the user should take
 | edgefab | Connected (keys set or not) / no REDbridge for the keys / not started / added by hand | ... |
 | edgehack | Connected / no game or REDbridge / not started / added by hand | ... |
 | edgequest | Connected / index not built / no game or REDbridge / not started / added by hand | ... |
+| edgemap | Connected (maps found or not, and where) / not started / added by hand | ... |

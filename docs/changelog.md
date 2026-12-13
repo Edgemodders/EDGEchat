@@ -12,6 +12,10 @@ With the rename, write the section's **Nexus summary** under its heading: an HTM
 
 ## Unreleased
 
+**New**
+
+- EDGEmap's server, `edgemap` (edgemap-mcp 0.2.0, EDGEmap's first release): Claude can find and read your EDGEmap maps, make a new one, add and change its models, markers, districts and gangs, draw their icons (it shows you each icon as a picture), and bake the map into your mod project. Only baking needs the game and REDbridge, from the same settings as the other servers. `/edge:setup` checks it.
+
 **Changed**
 
 - The EDGEmodders wiki in `edge-tools` is copied again after the 0.2.1 release, last on 2026-12-07: its EDGEchat section and the EDGEfab, EDGEhack and EDGEquest pages say they are part of EDGEchat now; EDGEdir is renamed EDGEdirector, its pages, repo and docs at the new addresses; new pages for EDGEdirector's sound, REDnode's Mod Editor, Proton tools and Save Manager, and REDcode's Animations and EDGEanim.

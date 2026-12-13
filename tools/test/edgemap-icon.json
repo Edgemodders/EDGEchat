@@ -1,0 +1,58 @@
+[
+  {
+    "call": "map_new",
+    "args": {
+      "file": "probe.edgemap.json",
+      "name": "Probe"
+    }
+  },
+  {
+    "call": "map_edit",
+    "args": {
+      "file": "probe.edgemap.json",
+      "changes": [
+        {
+          "do": "addDistrict",
+          "name": "Probe Yard",
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              100,
+              0
+            ],
+            [
+              100,
+              100
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call": "map_icon",
+    "args": {
+      "file": "probe.edgemap.json",
+      "kind": "district",
+      "id": "probe_yard",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"28\" fill=\"#f5e000\" stroke=\"#000\" stroke-width=\"4\"/><text x=\"32\" y=\"41\" font-size=\"24\" font-family=\"Arial\" font-weight=\"bold\" text-anchor=\"middle\">PY</text></svg>"
+    },
+    "save": "icon-result.png"
+  },
+  {
+    "call": "map_icon_sheet",
+    "args": {
+      "file": "probe.edgemap.json"
+    },
+    "save": "sheet-result.png"
+  },
+  {
+    "call": "map_describe",
+    "args": {
+      "file": "probe.edgemap.json"
+    }
+  }
+]

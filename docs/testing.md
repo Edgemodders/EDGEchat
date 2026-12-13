@@ -17,6 +17,8 @@ Last updated 2026-11-25.
 | [redcode server](#redcode-server) | By hand, over stdio | P1 | 2026-10-27 | Pass (0.4.0, no wrapper); `mesh_items` misses outfit sets |
 | [edgedeck server through the wrapper](#edgedeck-server-through-the-wrapper) | By hand, over stdio | P1 | 2026-11-02 | Pass (0.30.0) |
 | [edgemat server](#edgemat-server) | By hand, over stdio | P1 | 2026-10-23 | Pass |
+| [edgemap server](#edgemap-server) | By hand, over stdio | P5 | 2026-12-13 | Pass (0.2.0): every option empty; `map_icon` sends the icon as a picture |
+| [edgemap in a session](#edgemap-in-a-session) | By hand, in a session | P5 | | Not run |
 | [0.2.0 servers, every option empty](#020-servers-every-option-empty) | By hand, over stdio | P5 | 2026-11-25 | Pass: all six stdio servers start and answer a read; `mesh_items` finds outfit sets, `cr2w_search` reads material buffers |
 | [0.2.0 in a session](#020-in-a-session) | By hand, in a session | P5 | 2026-11-25 | Pass: all seven steps (step 7 with plugin 0.2.1: `fab_add` finds REDbridge through the plugin's `redbridge_exe` alone) |
 | [continue in the game](#continue-in-the-game) | By hand, in the game and a session | P5 | 2026-11-25 | Pass: all six steps (REDagent 0.4.6, REDnode 0.73.1, the plugin from the checkout) |
@@ -288,6 +290,42 @@ First run 2026-10-23 with edgemat-mcp 0.3.1: **pass.**
 |---|---|
 | `mat_library`, every option empty | The library's counts (17,734 setups on the dev PC), "matchesGame: not checked (the bridge is not running)", cache `%LOCALAPPDATA%\EDGEmat`; exit 0. Empty variables are taken as unset |
 | `mat_generate`, no key | "No image service key: set GEMINI_API_KEY or OPENAI_API_KEY ..."; exit 1, and no network call |
+
+### edgemap server
+
+Speaks MCP to the server directly, as the plugin starts it, with every option empty. Needs Node.js 20 or newer. Run it from a new, empty scratch folder: the server's folder is the one it runs in when the client gives no root, and `map_new` makes a map there. `tools/test/mcp-steps.cjs` runs several calls in one session and prints each result's pictures (kind, size, first bytes), saving them where a step says `save`.
+
+```bash
+node <checkout>/tools/test/mcp-probe.cjs --empty EDGEMAP_FOLDER --empty EDGEMAP_GAME_PATH --empty REDBRIDGE_EXE "npx -y @edgemodders/edgemap-mcp@0.2.0" map_find
+node <checkout>/tools/test/mcp-probe.cjs --empty EDGEMAP_FOLDER --empty EDGEMAP_GAME_PATH --empty REDBRIDGE_EXE "npx -y @edgemodders/edgemap-mcp@0.2.0" map_marker_kinds
+EDGEMAP_FOLDER= EDGEMAP_GAME_PATH= REDBRIDGE_EXE= node <checkout>/tools/test/mcp-steps.cjs "npx -y @edgemodders/edgemap-mcp@0.2.0" <checkout>/tools/test/edgemap-icon.json
+```
+
+First run 2026-12-13 with edgemap-mcp 0.2.0 (EDGEmap's first release, the same day), before it went into the plugin: **pass.**
+
+| Run | Expected | Seen |
+|---|---|---|
+| `map_find`, every option empty | The scratch folder, no maps; exit 0 | "no map file (*.edgemap.json) under <the scratch folder>; map_new makes one"; the log says `ready (EDGEmap 0.2.0)` and the folder |
+| `map_marker_kinds` | The marker kinds | 35 kinds in 7 groups, the first Fast travel |
+| `tools/list` | Annotations on every tool | 8 tools. Reads (`map_find`, `map_describe`, `map_marker_kinds`, `map_icon_sheet`) `readOnlyHint`; `map_new`, `map_edit`, `map_icon` not destructive; `map_bake` destructive. None has Claude Code's ask flag: they write map files and a WolvenKit project, never the game folder. Codex would ask only before `map_bake` |
+| `edgemap-icon.json`: `map_new`, `map_edit` adding district Probe Yard, `map_icon` from an SVG, `map_icon_sheet`, `map_describe` | The icon comes back as a picture | All answer without error. The district's id is `probe_yard` (from the name, with `_`). `map_icon` writes `icons/probe_yard.svg` and sends a PNG (10,438 bytes) that shows the SVG as drawn: the yellow badge with "PY"; `map_icon_sheet` sends a 1024 × 128 sheet (PNG, 5,689 bytes) |
+
+Then the plugin at 0.2.6 from the checkout in a scratch config with Claude Code 2.1.332 ([install from the checkout](#install-from-the-checkout)): `details` lists eight servers, `edgemap` last, always-on cost about 739 tokens; `claude mcp list` connects `plugin:edge:edgemap` (`cmd /c npx -y @edgemodders/edgemap-mcp@0.2.0`) and the other stdio servers (`rednode` refused, game closed).
+
+Not run: `map_bake`, which needs the game, REDbridge and a WolvenKit project, and writes into it. Not checked: which folder the server gets in Claude Code (its first root, else the folder it runs in); the [edgemap in a session](#edgemap-in-a-session) test does.
+
+### edgemap in a session
+
+The plugin from `main` (0.2.6 or newer) in VS Code, updated and the window reloaded. The game need not run.
+
+Not run yet.
+
+| Step | Do | Expect |
+|---|---|---|
+| 1 | `/edge:setup` | Eight rows. edgemap connected, with the folder `map_find` looked in: say whether it is the open project folder |
+| 2 | "Make a new EDGEmap map called Test Yard in this folder, with one district" | `map_new` and `map_edit` write the map file (`test-yard.edgemap.json` or the name it chose) with no prompt: they write only map files |
+| 3 | "Draw the district a bold icon with its initials" | `map_icon` from SVG; **Look:** does the icon show in the chat as a picture? |
+| 4 | Delete the map file and its `icons` folder | Clean up: nothing else was written |
 
 ### rednode with no token
 
