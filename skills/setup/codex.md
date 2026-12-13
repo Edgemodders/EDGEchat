@@ -22,7 +22,7 @@ Codex has no settings form for plugins: `game_path`, `redbridge_exe`, `edgedeck_
 | Server | Where it looks in Codex |
 |---|---|
 | `redcode`, `edgemat`, `edgehack`, `edgequest` | The game folder and REDbridge from VS Code's settings (`%APPDATA%\Code\User`): REDcode's `redcode.gamePath` and `redcode.bridgePath`, or the tool's own extension's, as SKILL.md says for each; then the usual install places. On 2026-12-08 all four found the game and REDbridge this way with nothing set |
-| `edgedeck` | Always the default library, the `EDGEdeck` folder in the user's folder. A library elsewhere cannot be chosen from the plugin in Codex yet. The game: the folder the library remembers, then Steam, GOG or Epic |
+| `edgedeck` | Always the default library, the `EDGEdeck` folder in the user's folder. A library elsewhere cannot be chosen from the plugin in Codex yet ([EDGEdeck#20](https://github.com/Edgemodders/EDGEdeck/issues/20) asks edgedeck-mcp to read EDGEdeck's **Library Path** setting). The game: the folder the library remembers, then Steam, GOG or Epic |
 | `edgemat`, `edgefab` | Keys from REDcode's Keys (VS Code, REDcode's Keys view, **Set Key**), the store every EDGE tool shares |
 | `rednode` | Nothing to set: the game's address, `http://127.0.0.1:41820/mcp` |
 
