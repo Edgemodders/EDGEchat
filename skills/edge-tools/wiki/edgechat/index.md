@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgechat/index.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgechat/index.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgechat/ (reviewed 2026-11-25) -->
 
 # EDGEchat
@@ -9,7 +9,7 @@ EDGEchat makes mods with you by chat. It is the EDGE plugin (an add-on) for [Cla
 
 **What it costs.** EDGEchat is free. Claude Code needs a paid Claude plan that includes it, which you buy from Anthropic.
 
-(Screenshot on the wiki, "EDGEchat in Claude Code": Claude Code's panel in VS Code after /edge:setup, with its table of the seven connections, rednode, redcode, edgedeck, edgemat, edgefab, edgehack and edgequest, all connected.)
+(Screenshot on the wiki, "EDGEchat in Claude Code: its seven connections, under Plugin in the MCP servers list. The four under User were added by hand on this PC.": VS Code with Claude Code's panel open on its MCP servers list: the plugin's seven connections, rednode, redcode, edgedeck, edgemat, edgefab, edgehack and edgequest, all connected (the game running, so rednode is too).)
 
 | On this page | |
 |---|---|

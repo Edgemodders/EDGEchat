@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/library.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/library.html (reviewed 2026-11-22) -->
+<!-- Copied from EDGEweb's docs/wiki/library.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/library.html (reviewed 2026-12-15) -->
 
 # The EDGE Library
 
@@ -49,6 +49,8 @@ The first tool that needs the Library asks where to put it and offers **`Documen
 | **Scene** | [EDGEbuilder](https://edgemodders.ai/wiki/edgebuilder/scenes.html) | `market_square.scene.json`: the objects you placed, where they are and their groups | Yes |
 | **Bake** | [EDGEbuilder](https://edgemodders.ai/wiki/edgebuilder/baking.html#bakes-in-the-library) | `market_square.bake`: a folder with the game files that put one or more scenes in the world, and a note of what they were baked from | Yes |
 | **Quickhack** | [EDGEhack](https://edgemodders.ai/wiki/edgehack/desk-library.html) | `overclock_plus.quickhack.asset`: a quickhack you made or changed, with its icons. It has no game files of its own: they are written into a project when you add it to one | Yes |
+| **Weathering recipe** | [EDGEfab](https://edgemodders.ai/wiki/edgefab/library.html) | `rusty_harbour_metal.weathering.asset`: a weathered look you liked (rusty edges, grime in the corners, dust on top), to put on any part of any prop later. It has no game files of its own: EDGEfab makes them for each part when you use the recipe | Not yet: planned in EDGEfab |
+| **Effect** | EDGEfx, the effects editor | `blue_sparks.effect.asset`: an effect you made from one of the game's, such as a blue version of its sparks, with its game file, to take into any project later. In a project it goes under your mod's own `fx` folder, so two mods never ship the same file | Not yet: planned in EDGEfx |
 | **Asset** | [REDcode](https://edgemodders.ai/wiki/redcode/other-tools.html#the-edge-library) and [EDGEwave](https://edgemodders.ai/wiki/edgewave/finding.html#the-library-view) today. EDGEfab and EDGEmat are planned | `comfy_rocker.mesh.asset`, `door_knock.sound.asset` (a sound: its mix and its WAV), and later `rusty_oil_drum.prop.asset`: a folder laid out like a small project, with its game files and what they were made from. It keeps a stable id, so a project finds it even after you rename or move it | Game files from REDcode, sounds from EDGEwave |
 | **Plain file** | You | `model.glb`, `knock.wav`: kept as they are, to use later | Yes |
 
@@ -68,7 +70,7 @@ For a first try, EDGEbuilder's [Named scenes and the Library](https://edgemodder
 | Rule | What it means for you |
 |---|---|
 | **The folders are yours** | Make any folders you like, such as `Production\Meshes` and `Development\Meshes`, or `Alleys\Kabuki`. No tool makes `scenes` or `meshes` folders on its own. A tool offers the folder you used last |
-| **Use the game path, if you want it** | A game path is where a file sits inside the game's own files, such as `base\environment\decoration`. When you add something from the game's files, the tool offers to put it in Library folders that match that path, so the Library looks like the game's files in Explorer. It's your choice, and the tool remembers it. It isn't offered for things with no game path: scenes, bakes, quickhacks, and models and sounds of your own |
+| **Use the game path, if you want it** | A game path is where a file sits inside the game's own files, such as `base\environment\decoration`. When you add something from the game's files, the tool offers to put it in Library folders that match that path, so the Library looks like the game's files in Explorer. It's your choice, and the tool remembers it. It isn't offered for things with no game path: scenes, bakes, quickhacks, weathering recipes, and models and sounds of your own |
 | **The file name says what a thing is** | A scene ends in `.scene.json`, a bake in `.bake`, an asset in `.<kind>.asset`, so it doesn't matter which folder they're in. A search for `mesh` finds every mesh asset |
 | **Plain files are welcome** | A GLB, FBX, `.blend`, images or a WAV you keep to use later can sit in any folder as they are |
 | **A project remembers what it took** | When a tool copies something from the Library into a project, it notes it in the project (`source\library.json`), so the project can later show what changed in the Library and take the new version |

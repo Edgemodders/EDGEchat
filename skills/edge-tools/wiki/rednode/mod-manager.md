@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/mod-manager.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/mod-manager.html (reviewed 2026-11-30) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/mod-manager.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/mod-manager.html (reviewed 2026-12-14) -->
 
 # The Mod Manager
 
@@ -179,6 +179,17 @@ A package can also require a newer REDnode, or another REDnode package.
 | REDbridge needs Microsoft's .NET 10 | If your PC doesn't have it, REDnode downloads that too, for your Windows account only, so no administrator prompt appears |
 | On Linux, under Proton | Since 0.81.0, REDnode fetches REDbridge's build with .NET inside (REDbridge 0.22.0 or later), since .NET can't be installed in the game's prefix. See [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html) |
 | Updates | Each time you play, REDnode checks once for a newer REDbridge and shows **Update REDbridge** if there is one. It never updates without you. A REDbridge that is running when you update stops as soon as no call waits for it, and the next call starts the new one |
+
+### Get REDagent
+
+Since 0.97.0, the Mod Manager lists [REDagent](https://edgemodders.ai/wiki/redagent/), the in-game assistant, even when it isn't installed: greyed, as **NOT INSTALLED**. Its details have **Get REDagent**.
+
+| What happens | |
+|---|---|
+| REDnode downloads the newest REDagent from GitHub | Checked against GitHub's SHA-256, into REDnode's own folder outside the game (`%LOCALAPPDATA%\REDnode\apps`), where no mod manager clashes with it, and started |
+| A mod that asks REDagent | Offers the same button in its details while REDagent is missing |
+| Updates | For the copy REDnode installed: **Update REDagent** when a newer one is out, and **Remove** |
+| A REDagent from Nexus or a mod manager | Wins over REDnode's copy, and these buttons never change it |
 
 ## Node mods: restart and shared process
 

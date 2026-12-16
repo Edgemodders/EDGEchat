@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/adjust.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedirector/adjust.html (reviewed 2026-11-27) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/adjust.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedirector/adjust.html (reviewed 2026-12-14) -->
 
 # Adjusting and pins
 
@@ -7,7 +7,7 @@
 
 The 3D preview is good for timing. Where people should stand is easier to judge in the place itself. The game app lets you put that right while you stand there: each change is saved into the scene's file at once, and the scene open in VS Code follows.
 
-**Untested in the game**, like most of the game app; its steps passed by script against a stand-in for the game. **Known not to work yet:** REDnode found in the game on 2026-11-27 that a person cannot be moved while they play an animation. So **Move to V**, the nudges and the turns do not move an actor who is playing; the change is still saved to the scene, and the actor stands there at the next **Play**. Moving them at once is to be rebuilt as stop, move, play again.
+**Untested in the game**, like most of the game app; its steps passed by script against a stand-in for the game. **Moving an actor who is playing needs REDnode 0.88.0 or later** (0.97.0 is the first release with it). With it REDnode takes the actor out of their animation, moves them and plays the animation again, which took 1.5 to 6 seconds in REDnode's own test in the game; this is unverified with the game app itself. With an older REDnode, **Move to V**, the nudges and the turns do not move an actor who is playing; the change is still saved to the scene, and the actor stands there at the next **Play**.
 
 (Screenshot on the wiki, "Adjust and Pins in the game app": The game app's window with an actor chosen: the header says the scene is at the pin Stairs; Adjust shows the actor's mark with Move to V, Left, Right, Forward, Back and the two Turn buttons; Pins lists two pins with what follows each, their distance, and Go There, the actor Here, Scene Here, Drop Again and Remove.)
 

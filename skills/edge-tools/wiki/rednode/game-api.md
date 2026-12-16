@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/game-api.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/game-api.html (reviewed 2026-11-25) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/game-api.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/game-api.html (reviewed 2026-12-15) -->
 
 # The game API
 
@@ -29,7 +29,7 @@ The `rednode` package has more than fits on one page. This table is the map. "Pa
 | <a id="placing-things-in-the-world"></a><a id="objects-far-from-v"></a><a id="scenes-and-whats-near-v"></a>`world` | Spawn, move and remove objects; load scenes; see what's near V | [Codeware](https://github.com/psiberx/cp2077-codeware) 1.14 or later | Passed in game | [The world](https://edgemodders.ai/wiki/rednode/world.html) |
 | `world.pin` | Labelled pins over places and objects; moving V to one; pin sets in files | REDnode 0.59.1 or later; `goTo` and `pinSet` 0.65.3 | Passed in game | [The world](https://edgemodders.ai/wiki/rednode/world.html#pins) |
 | `world.useWorkspot`, `world.writeWorkspot` | Animations on people you spawned: the game's workspots, and your own | Codeware; REDnode 0.67.3 or later. Writing your own also needs REDbridge and the `bridge` and `archives` permissions | Passed in game | [The world](https://edgemodders.ai/wiki/rednode/world.html#animations-on-people-you-spawn) |
-| `world.weather`, `world.setWeather` | Read the weather, set and hold it, give it back | REDnode 0.67.3 or later | Passed in game | [The world](https://edgemodders.ai/wiki/rednode/world.html#weather) |
+| `world.weather`, `world.setWeather` | Read the weather, set and hold it, give it back | REDnode 0.67.3 or later; 0.98.1 or later on game 2.51 | Passed in game | [The world](https://edgemodders.ai/wiki/rednode/world.html#weather) |
 | `world.pick` | The world's own objects: find, outline and hide what the game placed | REDnode 0.67.3 or later | Experimental. Passed in game on static objects; not yet on objects placed as entities, such as street lamps | [The world](https://edgemodders.ai/wiki/rednode/world.html#the-worlds-own-objects) |
 | `quests`, `journal` | Quest facts and journal entries | Nothing | Passed in game | [More of the game](https://edgemodders.ai/wiki/rednode/more-apis.html#quests-and-the-journal) |
 | `t`, `loc` | Text in the player's language | Nothing | Passed in game | [More of the game](https://edgemodders.ai/wiki/rednode/more-apis.html#text-in-the-players-language) |

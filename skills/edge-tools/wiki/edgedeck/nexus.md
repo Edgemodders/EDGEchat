@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedeck/nexus.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedeck/nexus.html (reviewed 2026-11-29) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedeck/nexus.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedeck/nexus.html (reviewed 2026-12-11) -->
 
 # Nexus Mods
 
@@ -10,6 +10,7 @@
 | [Signing in](https://edgemodders.ai/wiki/edgedeck/nexus.html#signing-in) | With a personal API key |
 | [Download links](https://edgemodders.ai/wiki/edgedeck/nexus.html#download-links) | Making **Mod manager download** send files to EDGEdeck |
 | [Downloads](https://edgemodders.ai/wiki/edgedeck/nexus.html#downloads) | Progress, Cancel, and [Premium and free accounts](https://edgemodders.ai/wiki/edgedeck/nexus.html#premium-and-free-accounts) |
+| [Requirements](https://edgemodders.ai/wiki/edgedeck/nexus.html#requirements) | What a mod needs, got for you (since 0.35.0) |
 | [Updates](https://edgemodders.ai/wiki/edgedeck/nexus.html#updates), [Update all](https://edgemodders.ai/wiki/edgedeck/nexus.html#update-all) | |
 | [Several files from one page](https://edgemodders.ai/wiki/edgedeck/nexus.html#several-files-from-one-page) | A main file and a patch, or 1K and 4K |
 | [Switching versions](https://edgemodders.ai/wiki/edgedeck/nexus.html#switching-versions), [Open on Nexus](https://edgemodders.ai/wiki/edgedeck/nexus.html#open-on-nexus) | |
@@ -74,6 +75,30 @@ Nexus lets a program fetch a file directly only for Premium members. Free member
 | Download speed | Not limited by Nexus | Limited by Nexus |
 
 For the free route to work, EDGEdeck has to [handle the download links](https://edgemodders.ai/wiki/edgedeck/nexus.html#download-links).
+
+## Requirements
+
+Most mods need other mods: a [framework](https://edgemodders.ai/wiki/edgedeck/frameworks.html), or another mod the author built on. The author lists them on the mod's Nexus page under **Requirements**. Since 0.35.0, EDGEdeck reads that list for you.
+
+After a mod comes in from Nexus (a **Mod manager download**, or an update), EDGEdeck asks Nexus what the mod needs, and what those need in turn, and says what your library lacks, for example "AMM needs 3 mods you don't have: ArchiveXL, Cyber Engine Tweaks and Appearance Runtime Plugin."
+
+- **Get them** brings them all in, switched on. **Choose...** lets you pick. **Not now** leaves it.
+- **Frameworks** (RED4ext, Cyber Engine Tweaks, redscript, ArchiveXL, TweakXL, Codeware) come from their authors' GitHub releases, as [Get the frameworks](https://edgemodders.ai/wiki/edgedeck/frameworks.html) does. **Other mods** come from Nexus as their newest main file; you pick one when a mod has several.
+- **A Premium account** downloads them all at once. **A free account** goes through the site's **Mod manager download** button: EDGEdeck opens each page in turn and moves on when its download arrives. **Cancel** stops the rest; what already came in stays.
+- **A requirement that's in the library but switched off** is switched on.
+- **Nothing reaches the game** until you [deploy](https://edgemodders.ai/wiki/edgedeck/deploying.html).
+- **Asking needs no sign-in.**
+
+A mod that's on and lacks a requirement says `needs 2 mods` in red, first in its status, and its icon in the Mods view turns red. On the EDGEdeck page the words are a link to the same question, and the **Needs mods** chip lists every such mod. The mod's detail panel has a **Needs** list with a tick for each one you have. Since 0.36.0 that list also shows the **Version** in your library that meets each requirement (Nexus doesn't say which version a mod needs), a requirement's name opens that mod's own page in EDGEdeck, and **From** links to its Nexus page. Requirements outside Nexus are listed for you to get by hand, and Phantom Liberty is checked against your game folder.
+
+(Screenshot on the wiki, "A mod that needs others": A mod row saying needs 2 mods in red, and the question with Get them, Choose... and Not now.)
+
+Good to know:
+
+- **For mods added before 0.35.0**, or added from a file, right-click the mod and choose **Check requirements** (it needs the mod's Nexus id). It's also in the detail panel.
+- **A framework you built yourself counts.** If your library holds two of one framework, say the Nexus download switched off and your own build switched on, the one that's on meets the requirement (since 0.36.0; before, such a mod still said it needed the framework).
+- **Once a day** EDGEdeck asks again about the mods that are on. The setting `edgedeck.checkRequirements` turns that, and the question after a download, off; **Check requirements** still asks.
+- **Tested so far** by script against Nexus; the developer's own tests with a Premium and a free account are still to come.
 
 ## Updates
 

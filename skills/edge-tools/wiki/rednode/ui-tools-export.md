@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/ui-tools-export.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/ui-tools-export.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/ui-tools-export.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/ui-tools-export.html (reviewed 2026-12-15) -->
 
 # UI Workbench: Export
 
@@ -54,7 +54,7 @@ Upload the zip to Nexus Mods or anywhere else. Before you do:
 | Do | Why |
 |---|---|
 | Test the zip as a player first: see [the next section](https://edgemodders.ai/wiki/rednode/ui-tools-export.html#install-it-on-your-own-pc) | You see what players will see |
-| On the mod's page, list **REDnode** (name the version you tested with) and **Codeware** as requirements, and say it is for game version 2.5 | Players need both first |
+| On the mod's page, list **REDnode** (name the version you tested with) and **Codeware** as requirements, and say which game version you tested on (REDnode 0.97.0 and later are for 2.51) | Players need both first |
 | Say what the panel shows, and that its controls are in a window that opens with **F10** | A player who sees only a HUD panel won't guess there is a controls window |
 
 See also [Sharing your package](https://edgemodders.ai/wiki/rednode/making-mods.html#sharing-your-package).

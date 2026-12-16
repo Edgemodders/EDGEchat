@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedeck/troubleshooting.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedeck/troubleshooting.html (reviewed 2026-12-04) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedeck/troubleshooting.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedeck/troubleshooting.html (reviewed 2026-12-10) -->
 
 # Troubleshooting EDGEdeck
 
@@ -31,7 +31,7 @@ EDGEdeck updates itself, and many problems are fixed in a newer version. If some
 | You see | Do this |
 |---|---|
 | Adding or updating a mod fails with `spawn ...7za.exe ENOENT`, or EDGEdeck says it was updated while the window was open | VS Code updated EDGEdeck in the background and removed the old version's files while this window still ran it. Press **Reload window**, or `Ctrl+Shift+P` and `Developer: Reload Window`, then try again. Nothing was added, and finished downloads are not downloaded again. EDGEdeck 0.34.2 and later use an installed 7-Zip instead, when you have one |
-| Installing a FOMOD mod again with other options fails with `EPERM: operation not permitted, rename ...` | Windows refused to move the mod's library folder because a program was reading a file in it, often a virus scanner checking the files just written. Nothing changed: the mod is as it was. Wait a moment and add the same file again. If it keeps failing, close other VS Code windows that have EDGEdeck or REDcode open |
+| Installing a FOMOD mod again with other options fails with `EPERM: operation not permitted, rename ...` | Windows refused to move the mod's library folder because a program was reading a file in it, often a virus scanner checking the files just written. Nothing changed: the mod is as it was. Since 0.35.0 EDGEdeck waits up to about 10 seconds for it, so this is rare; update EDGEdeck if you see it on an older version. If it still happens, wait a moment and add the same file again, and close other VS Code windows that have EDGEdeck or REDcode open |
 | A `.rar` file won't add | EDGEdeck opens zip and 7z on its own, but a rar needs [7-Zip](https://7-zip.org) or WinRAR installed. Install one, or pack the files again as a zip |
 | "Nothing in ... looks like a Cyberpunk mod file" | The download holds no file EDGEdeck knows a place for. Check that it is a Cyberpunk 2077 mod, and that you picked the download itself, not a readme |
 | "... files EDGEdeck did not know where to put were left out" | The mod was added without those files. The [log](https://edgemodders.ai/wiki/edgedeck/troubleshooting.html#anything-else) names them. Often they are readmes or pictures and don't matter. Before 0.34.4, files in folders under `r6` such as `r6\storages\...\DEFAULT.json` were left out too, and the mod could miss its settings: update EDGEdeck, then remove the mod and add it again. Its download is kept, so Nexus doesn't download it twice |
@@ -67,9 +67,9 @@ EDGEdeck updates itself, and many problems are fixed in a newer version. If some
 
 | You see | Do this |
 |---|---|
-| A mod says `deployed`, but nothing changes in the game | Most often something it needs is missing. Open the mod's Nexus page (right-click, **Open on Nexus Mods**) and check its **Requirements** against your list, frameworks included. Then check [Show conflicts](https://edgemodders.ai/wiki/edgedeck/conflicts.html#the-conflicts-page): another mod may be winning its files |
+| A mod says `deployed`, but nothing changes in the game | Most often something it needs is missing. Right-click it and choose **Check requirements**, which asks Nexus and offers to get what's missing ([Requirements](https://edgemodders.ai/wiki/edgedeck/nexus.html#requirements)). For a mod without a Nexus id, open its page and check its **Requirements** against your list, frameworks included. Then check [Show conflicts](https://edgemodders.ai/wiki/edgedeck/conflicts.html#the-conflicts-page): another mod may be winning its files |
 | An archive mod is on but doesn't show | Check that it says `deployed`. If its status says `loses ... archive files`, another mod is replacing its contents: see [Changing who wins](https://edgemodders.ai/wiki/edgedeck/conflicts.html#changing-who-wins) |
-| REDmod mods are deployed but don't load | REDmod mods load only when the game starts with `-modded`. Start the game with **Run game** in EDGEdeck, which adds it, or add `-modded` to the game's launch options in Steam, GOG or Epic |
+| REDmod mods are deployed but don't load | REDmod mods load only when the game starts with `-modded`. Start the game with **Run game** in EDGEdeck, which adds it, or add `-modded` to the game's launch options in Steam, GOG or Epic. Before 0.35.0, EDGEdeck's deploy never prepared REDmod mods when the game's path has a space, as every Steam install has, so a mod's archives and its ArchiveXL `.xl` file didn't load unless the game prepared them at start: update EDGEdeck and deploy again |
 | REDnode's window doesn't open after **Run game** | Update EDGEdeck and REDnode. See [REDnode's troubleshooting](https://edgemodders.ai/wiki/rednode/troubleshooting.html) |
 | The game won't start after a game update | A framework probably needs updating for the new game version. Press **Update the frameworks** on the EDGEdeck page, then deploy. See [After a game update](https://edgemodders.ai/wiki/edgedeck/frameworks.html#after-a-game-update) |
 | The game won't start, or crashes, after adding mods | Follow [Finding the mod that breaks the game](https://edgemodders.ai/wiki/edgedeck/troubleshooting.html#finding-the-mod-that-breaks-the-game) below |

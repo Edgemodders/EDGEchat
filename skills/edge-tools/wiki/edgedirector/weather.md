@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/weather.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedirector/weather.html (reviewed 2026-11-25) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/weather.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedirector/weather.html (reviewed 2026-12-09) -->
 
 # Weather
 
@@ -33,7 +33,9 @@ Put a second clip right after the first to go from one weather straight to anoth
 
 ## In the preview
 
-The preview does not draw rain or fog. While the playhead is in a weather clip, the line at the bottom of the view starts with the weather's name, and the view takes a tint: grey for rain, fog and cloud, warm for sun, sand for dust and toxic rain.
+The preview does not draw rain or fog. While the playhead is in a weather clip, the line at the bottom of the view starts with the weather's name, and the view takes a tint by the weather's kind: blue-grey for rain, darker for a storm, pale and even for fog, plain grey for cloud, a light warm yellow for sun, a heavy grey-brown for dust and toxic rain. A sunny weather also shows a sun in the view's sky and lights the bodies bright and warm; every other weather hides the sun and dims the light in its own colour (0.0.53, seen in a browser, not yet tried in VS Code).
+
+The tint comes in over the clip's **Blend** (the line reads "coming in" until it is full), and after the clip it goes out over about 10 seconds ("going back"), the time the game takes to give the weather back. Where a second clip starts at the first one's end, one weather turns into the other over the second clip's blend. This shows what you asked for: in REDnode's test the game took a couple of seconds whatever blend was asked. The game's own list has no weather named Storm, so the darker storm tint shows only for a name you type. (The fade and the tints by kind are new in 0.0.51, 2026-12-08; the fade ran by script as expected that night.)
 
 ## In the game
 

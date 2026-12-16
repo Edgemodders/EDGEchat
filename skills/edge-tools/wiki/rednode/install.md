@@ -1,11 +1,13 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/install.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/install.html (reviewed 2026-12-01) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/install.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/install.html (reviewed 2026-12-15) -->
 
 # Install and set up REDnode
 
-REDnode comes as one zip, laid out like the game folder, so you can install it with Vortex, [EDGEdeck](https://edgemodders.ai/wiki/edgedeck/) or by hand. The current release is **0.84.0** (2026-12-01), for **game version 2.5**. Allow about fifteen minutes.
+REDnode comes as one zip, laid out like the game folder, so you can install it with Vortex, [EDGEdeck](https://edgemodders.ai/wiki/edgedeck/) or by hand. The current release is **0.98.1** (2026-12-15), for **game version 2.51**. Allow about fifteen minutes.
 
-If you kept your game on version 2.31, install REDnode **0.37.0** instead, the last release for 2.31. The two don't mix: a REDnode made for 2.5 won't load on 2.31, and 0.37.0 won't load on 2.5.
+If you kept your game on version 2.5, install REDnode **0.84.0** instead, the last release for 2.5; on 2.31, REDnode **0.37.0**. They don't mix: a REDnode made for one game version won't load on another.
+
+**Game 2.51:** REDnode 0.97.0 and later need RED4ext **1.32.0** or later, the first RED4ext for 2.51. Codeware 1.22, ArchiveXL 1.29 and TweakXL 1.13 are the first full releases for 2.51; install them if a package asks for them. On 2.51, swapping archives that change the game's sound is off for now and says why when a mod uses it.
 
 **On Linux,** the same zip runs under Steam's Proton, with two extra steps (a Visual C++ runtime in the game's prefix, and a launch option). They are on [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html#set-up-rednode-under-proton).
 
@@ -28,8 +30,8 @@ If the steps below look like too much, ask on [Discord](https://discord.gg/63qP3
 
 | You need | Notes |
 |---|---|
-| Cyberpunk 2077 on Windows, **version 2.5** | Tested on Steam. GOG and Epic copies are untested. For 2.31, REDnode 0.37.0. On Linux, under Proton: see [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html) |
-| [RED4ext](https://github.com/WopsS/RED4ext/releases) 1.31 or later | Required. RED4ext is the framework that loads plugins such as REDnode into the game |
+| Cyberpunk 2077 on Windows, **version 2.51** | Tested on Steam. GOG and Epic copies are untested. For 2.5, REDnode 0.84.0; for 2.31, REDnode 0.37.0. On Linux, under Proton: see [Proton Tools](https://edgemodders.ai/wiki/rednode/proton-tools.html) |
+| [RED4ext](https://github.com/WopsS/RED4ext/releases) 1.32.0 or later | Required. RED4ext is the framework that loads plugins such as REDnode into the game |
 | [redscript](https://github.com/jac3km4/redscript/releases) | Required. redscript compiles scripts into the game, and REDnode adds a few small scripts of its own |
 | [Codeware](https://github.com/psiberx/cp2077-codeware) | Optional. Only packages that place objects in the world (1.14 or later) or work with the game's own UI (the Ink samples and the [UI Tools](https://edgemodders.ai/wiki/rednode/ui-tools.html) pack ask for 1.16 or later) need it |
 | [TweakXL](https://github.com/psiberx/cp2077-tweak-xl) 1.10 or later | Optional. Only packages that change TweakDB, the game's database of items and stats, need it |
@@ -37,7 +39,7 @@ If the steps below look like too much, ask on [Discord](https://discord.gg/63qP3
 
 Most modded games already have RED4ext and redscript. If yours doesn't, install them with [EDGEdeck](https://edgemodders.ai/wiki/edgedeck/frameworks.html) or another mod manager, in the versions made for your game version. The same goes for Codeware and TweakXL. A package that needs one of them tells you in the Mod Manager.
 
-Nothing more is needed to swap archives into the running game: REDnode brings its own plugin for that, [REDswap](https://edgemodders.ai/wiki/rednode/redswap.html). RED Hot Tools, which older guides name, has no build for game 2.5.
+Nothing more is needed to swap archives into the running game: REDnode brings its own plugin for that, [REDswap](https://edgemodders.ai/wiki/rednode/redswap.html). RED Hot Tools, which older guides name, has no build for game 2.5 or 2.51.
 
 ### On your PC
 
@@ -167,6 +169,8 @@ Updating replaces REDnode's own files and the samples. Your other packages, REDa
 **If you extract by hand and come from 0.59.1 or earlier:** you can delete the old file `red4ext\plugins\REDnode\host\resources\app.asar`. Newer versions don't use it.
 
 Before you update the game itself, check that REDnode supports the new game version. Today that is 2.5.
+
+> **Important after any game update:** if the game then closes at start with RED4ext's "Script validation has failed", the update probably left the old version's script and TweakDB copies in `r6\cache\modded`. [After a game update: "Script validation has failed"](https://edgemodders.ai/wiki/rednode/troubleshooting.html#after-a-game-update-script-validation-has-failed) has the three-file fix.
 
 ## Removing REDnode
 

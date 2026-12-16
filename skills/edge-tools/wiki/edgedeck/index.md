@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedeck/index.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedeck/ (reviewed 2026-12-04) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedeck/index.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedeck/ (reviewed 2026-12-13) -->
 
 # EDGEdeck
 
@@ -49,18 +49,24 @@ EDGEdeck is the part of EDGE that puts mods into the game. It works on its own, 
 
 ## Status
 
-**Released, as a preview.** The latest is EDGEdeck 0.34.4 (2026-11-27), for Windows only, on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=edgemodders.edgedeck), [Open VSX](https://open-vsx.org/extension/edgemodders/edgedeck) and [Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/35420). It updates itself. It is young: its developer uses it daily on two PCs, so expect rough edges and [report them](https://github.com/Edgemodders/EDGEdeck/issues).
+**Released.** The latest is EDGEdeck 0.37.0 (2026-12-13), for Windows only, on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=edgemodders.edgedeck), [Open VSX](https://open-vsx.org/extension/edgemodders/edgedeck) and [Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/35420). It updates itself. It is young: its developer uses it daily on two PCs, so expect rough edges and [report them](https://github.com/Edgemodders/EDGEdeck/issues).
 
 | | |
 |---|---|
 | **In daily use** | The library, deploy, undo, conflicts, loadouts |
 | **Passed the developer's tests, little use beyond them** | Nexus downloads and updates, Get the frameworks, REDmod deploys |
+| **New in 0.37.0** | A book button in the [Mods view's title bar](https://edgemodders.ai/wiki/edgedeck/mods-view.html#the-title-bar) and on EDGEdeck's own tabs opens that part of this wiki in an editor tab, and **EDGEdeck: Open the Wiki** opens this page (passed the developer's test) |
+| **Fixed in 0.37.0** | On the EDGEdeck page, a mod's own Deploy button no longer draws as a solid yellow square. An open REDcode project whose `packed` folder is empty is told to pack in REDcode first (both passed the developer's test) |
+| **New in 0.36.0** | A mod's [Needs list](https://edgemodders.ai/wiki/edgedeck/nexus.html#requirements) shows the version in your library that meets each requirement, a requirement's name opens that mod's page, and a From column links to Nexus (passed the developer's test). For mod makers, the [EDGEdeck page](https://edgemodders.ai/wiki/edgedeck/mods-view.html#the-edgedeck-page-part-by-part) marks the open REDcode project's row, or offers to add the project (passed the developer's test) |
+| **Fixed in 0.36.0** | A framework you built yourself, switched on beside its Nexus download switched off, now meets requirements; mods no longer say they need it (passed the developer's test) |
+| **New in 0.35.0** | [Requirements](https://edgemodders.ai/wiki/edgedeck/nexus.html#requirements): after a Nexus download, EDGEdeck says what the mod needs that your library lacks and can get it for you, and a mod that lacks one says `needs N mods` in red. Run by script against Nexus; the developer's own tests are still to come. On the [EDGEdeck page](https://edgemodders.ai/wiki/edgedeck/mods-view.html#the-edgedeck-page), a click on a column heading sorts by it (passed the developer's test). No longer marked as a preview in the stores |
+| **Fixed in 0.35.0** | REDmod mods were never prepared when the game's path has a space, as every Steam install has (checked with REDmod's own tool, not yet on a real game). Adding a folder that holds a WolvenKit project adds the project. Mods imported from Vortex arrive on. Installing a FOMOD mod again with other options no longer stops with `EPERM` (passed the developer's test) |
 | **Fixed in 0.34.4** | Files in folders under `r6`, such as the settings a mod keeps in `r6\storages`, were left out when adding the mod; now they are placed. A mod added before needs removing and adding again ([Troubleshooting](https://edgemodders.ai/wiki/edgedeck/troubleshooting.html#adding-mods)) |
 | **Fixed in 0.34.2** | After EDGEdeck updated in the background, adding or updating a mod failed with `7za.exe ENOENT`; now it offers **Reload window** ([Troubleshooting](https://edgemodders.ai/wiki/edgedeck/troubleshooting.html#adding-mods)) |
 | **Fixed in 0.34.1** | Packing a [REDcode project](https://edgemodders.ai/wiki/edgedeck/redcode.html) again no longer changes the game folder before you deploy |
 | **New in 0.34.0** | In the [Mods view](https://edgemodders.ai/wiki/edgedeck/mods-view.html), **Deploy**, **Check for updates** and **Update** buttons on each mod's row, and icon colors: cyan while changes wait for a deploy, green with an update on Nexus |
 | **New in 0.33.0** | A [security fix for Nexus download links](https://edgemodders.ai/wiki/edgedeck/nexus.html#download-links), and **Keep all** and **Put all back** when [several files changed in the game folder](https://edgemodders.ai/wiki/edgedeck/deploying.html#changes-made-outside-edgedeck) |
-| **New in 0.32.0** | [FOMOD installers](https://edgemodders.ai/wiki/edgedeck/adding-mods.html#mods-with-an-installer-fomod): pick a mod's options, keep them across updates, bring them over from Vortex. Tested by its contributor. The developer used it on 2026-12-04 with a real mod: a first install went through the installer window, and bringing options over from Vortex passed its test. Installing again with other options can stop with `EPERM` ([Troubleshooting](https://edgemodders.ai/wiki/edgedeck/troubleshooting.html#adding-mods)). A mod update that changes its installer has not been met yet |
+| **New in 0.32.0** | [FOMOD installers](https://edgemodders.ai/wiki/edgedeck/adding-mods.html#mods-with-an-installer-fomod): pick a mod's options, keep them across updates, bring them over from Vortex. Tested by its contributor. The developer used it on 2026-12-04 with a real mod: a first install went through the installer window, bringing options over from Vortex passed its test, and installing again with other options passed with 0.35.0. A mod update that changes its installer has not been met yet |
 | **Game version** | EDGEdeck places files and isn't tied to one game version. Its recorded tests ran on game 2.31; a test on game 2.5 is not recorded in its repo |
 | **Signing in to Nexus** | With a personal key you copy from your Nexus account page and paste in once: see [Signing in](https://edgemodders.ai/wiki/edgedeck/nexus.html#signing-in). Signing in through the browser isn't available, and none is planned for now |
 

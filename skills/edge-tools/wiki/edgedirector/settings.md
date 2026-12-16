@@ -1,11 +1,11 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/settings.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedirector/settings.html (reviewed 2026-12-07) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/settings.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedirector/settings.html (reviewed 2026-12-08) -->
 
 # Settings, commands and keys
 
 **EDGEdirector is not released yet.** This page describes what is built on its `main`, for review before the first release; see the [Overview](https://edgemodders.ai/wiki/edgedirector/) for what has been tested.
 
-A reference for EDGEdirector 0.0.42 and the game app 0.8.0.
+A reference for EDGEdirector 0.0.51 and the game app 0.9.0.
 
 | On this page | |
 |---|---|

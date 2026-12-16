@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/director.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedirector/director.html (reviewed 2026-12-07) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/director.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedirector/director.html (reviewed 2026-12-08) -->
 
 # Playing in the game
 
@@ -94,7 +94,7 @@ The scene editor's toolbar has **Play in Game**. It plays the scene through the 
 
 VS Code reaches the game app through REDnode's own call for tools, the same way EDGEhack's Try Live does. REDnode listens on this PC only (127.0.0.1), takes calls only with a token it makes new each time the game starts and keeps in a file in your own Windows profile, refuses web pages, and asks you in the game before a tool may call a mod. Two quiet things still go through a folder in your own Windows profile (`%LOCALAPPDATA%\EDGEdirector\play`), which only your own programs can write: where your sets are, and which scenes have unsaved changes in VS Code.
 
-This way of reaching the game is new in EDGEdirector 0.0.40 with the game app 0.8.0 (2026-12-07) and has not run in the game or in VS Code yet. Earlier versions wrote the play itself into that folder; a scene played in the game that way on 2026-11-20.
+This way of reaching the game is new in EDGEdirector 0.0.40 with the game app 0.8.0 (2026-12-07). It passed in VS Code by script against a stand-in for the game and for REDnode (2026-12-08), and has not run in the game yet. Earlier versions wrote the play itself into that folder; a scene played in the game that way on 2026-11-20.
 
 ## What the game will not match
 

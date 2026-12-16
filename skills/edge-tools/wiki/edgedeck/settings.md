@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedeck/settings.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedeck/settings.html (reviewed 2026-11-29) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedeck/settings.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedeck/settings.html (reviewed 2026-12-13) -->
 
 # Settings and commands
 
@@ -25,6 +25,7 @@ Open the editor's settings (`Ctrl+,`) and type `edgedeck` in the search box.
 | `edgedeck.bridgePath` | empty | Path to `REDbridge.exe` or its folder. Empty means the copy **Get REDbridge** fetched, else a REDbridge checkout next to EDGEdeck's, else REDbridge on your PATH | You build REDbridge yourself |
 | `edgedeck.dotnetRoot` | empty | Where REDbridge, and only REDbridge, looks for .NET. Empty means the .NET 10 that Get REDbridge installed for your Windows user, else whatever the PC has | Rarely. See the warning below |
 | `edgedeck.nexusCheckUpdatesOnStart` | on | Asks Nexus once a day whether your mods have newer files. Needs a Nexus sign-in | You don't want daily update checks |
+| `edgedeck.checkRequirements` | on | Asks Nexus what a mod needs after it comes in from Nexus, and about the mods that are on once a day. No sign-in needed. See [Requirements](https://edgemodders.ai/wiki/edgedeck/nexus.html#requirements) | You don't want to be asked. **Check requirements** still works |
 | `edgedeck.nexusClientId` | empty | An id from Nexus for signing in through the browser. EDGEdeck has none, so this sign-in isn't available | Only when told to in EDGEdeck's release notes |
 | `edgedeck.nexusApplication` | empty | The application name for Nexus's older browser sign-in, used when there's no client id | Only when told to in EDGEdeck's release notes |
 | `edgedeck.vortexStagingPath` | empty | Where Vortex keeps its Cyberpunk mods, for **Import from Vortex**. Empty means EDGEdeck looks in the usual places and asks when it finds none | Vortex keeps its mods somewhere unusual. Import sets it for you when it asks |
@@ -51,6 +52,7 @@ Commands that act on one mod aren't in the command palette. They are on the mod'
 | Show conflicts | Opens the Conflicts page |
 | Refresh | Reads the library and the game folder again |
 | Hide mods that are off, Show all mods | The eye in the Mods view's title bar. Shows only the mods that are on, or all of them again |
+| Open the Wiki | Opens EDGEdeck's front page of this wiki in an editor tab. The book button in the Mods view's title bar, and on EDGEdeck's own tabs, opens the page about that view or tab instead; those two have no entry in the command palette |
 
 ### A single mod
 
@@ -63,9 +65,10 @@ Commands that act on one mod aren't in the command palette. They are on the mod'
 | Switch version... | Makes another version of the mod the one in use. This one is in the command palette too |
 | Check for updates | For a mod from Nexus: asks Nexus whether it has a newer file of this mod |
 | Update | For a mod from Nexus: checks, and when there is a newer file, downloads it in the mod's place |
+| Check requirements | For a mod from Nexus: asks Nexus what it needs and offers to get what's missing. See [Requirements](https://edgemodders.ai/wiki/edgedeck/nexus.html#requirements) |
 | Open on Nexus Mods | Opens its Nexus page |
 | Reveal in File Explorer | Opens its library folder |
-| Reveal in Game Folder | Shows where the mod, folder or file sits in the game folder, in File Explorer |
+| Reveal in File Explorer (Game Folder) | Shows where the mod, folder or file sits in the game folder, in File Explorer |
 | Rename... | A name of your own for the mod in EDGEdeck (also **F2** on its row). Files and the game don't change |
 | Add to REDcode project | Copies its files into the open REDcode project. For an archive, REDcode extracts the files you pick |
 | Remove | Deletes it from the library |
@@ -102,7 +105,7 @@ Commands that act on one mod aren't in the command palette. They are on the mod'
 | Save as new loadout... | Saves the mods as they are now as a new loadout. The active one stays active |
 | Export the active loadout... | Writes the active loadout to a file, to share or keep |
 | Import a loadout... | Adds a loadout file as a new loadout |
-| Open library folder | Opens the library in File Explorer |
+| Reveal Library in File Explorer | Opens the library in File Explorer |
 | Move library... | Moves the library to a folder you pick and sets `edgedeck.libraryPath`. Won't start while the game runs |
 | Show log | Opens EDGEdeck's log |
 | Connect an assistant (MCP)... | Copies the command or settings entry that connects Claude Code or another assistant. See [Assistants](https://edgemodders.ai/wiki/edgedeck/assistants.html#connect-an-assistant) |
@@ -117,7 +120,7 @@ These have no command. Find them on the [EDGEdeck page](https://edgemodders.ai/w
 | **+ Section**, and the buttons on a section's header | The EDGEdeck page | Make, rename, move, fold, delete and empty [sections](https://edgemodders.ai/wiki/edgedeck/mods-view.html#sections) |
 | **Section** | A mod's Actions | Puts the mod in a section |
 | **Check for an update**, **Update** | A mod's Actions | Asks Nexus about that mod alone, and gets the update |
-| **Largest first**, **Newest update first**, **Columns** | Above the table | Sort the list, and pick the columns |
+| The column headings, **Largest first**, **Newest update first**, **Columns** | The table's top, and above it | Sort the list by a column (click again to reverse, a third time for your order), and pick the columns |
 | **Make active**, and the loadout buttons | Beside the Loadout dropdown | See [Loadouts](https://edgemodders.ai/wiki/edgedeck/loadouts.html#everything-you-can-do) |
 | **Remove from Library**, and the other buttons on a Nexus page's row | The row named after a Nexus page | Act on every file from that page. See [Several files from one page](https://edgemodders.ai/wiki/edgedeck/nexus.html#several-files-from-one-page) |
 | **Choose...**, **Deploy now** | The Conflicts page | Settle a conflict and apply it. See [The Conflicts page](https://edgemodders.ai/wiki/edgedeck/conflicts.html#the-conflicts-page) |

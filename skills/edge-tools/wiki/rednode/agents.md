@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/agents.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/agents.html (reviewed 2026-12-01) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/agents.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/agents.html (reviewed 2026-12-14) -->
 
 # Agents and MCP
 
@@ -97,6 +97,7 @@ The question comes from Claude Code, in its own window, not from the game. For t
 | `api_call` | Calls any game function. It can change your game, such as V's money or health |
 | `archives_reload` | Swaps changed archives into the running game, through [REDswap](https://edgemodders.ai/wiki/rednode/redswap.html). It replaces files in your game's mod folder, and a broken archive can crash the game |
 | `game_facts_set`, `game_journal_set` | Change quest facts or journal entries in your save |
+| `world_set_visible`, `world_highlight` | Hide or show one of the game's own objects, or outline it (since 0.97.0). See [The world's own objects](https://edgemodders.ai/wiki/rednode/world.html#the-worlds-own-objects) |
 | `game_teleport` | Moves V, to a place or (since 0.84.0) to a journal entry's place, such as `points_of_interest/safehouses/judys_apartment` |
 | `game_load` | Loads a save by name, or the last one (since 0.84.0). The game you are in is left, and what you have not saved is lost |
 | `world_spawn`, `world_remove`, `world_load` | Put a prop, an object or a person in the world, remove it, or load an EDGEbuilder scene (since 0.70.0 only some kinds of object, or without some, with `kinds` and `skip`) |
@@ -126,6 +127,7 @@ The question comes from Claude Code, in its own window, not from the game. For t
 | `world_bones` | The live pose of a person's skeleton: each bone's name, parent and place (since 0.81.0). See [Bones](https://edgemodders.ai/wiki/rednode/world.html#bones) |
 | `game_saves` | Your saves, newest first, with location, quest and level (since 0.84.0) |
 | `world_place` | Where a place is, by a journal entry's path or a node's name, even far from V (since 0.84.0). See [Places by name](https://edgemodders.ai/wiki/rednode/world.html#places-by-name) |
+| `world_pick`, `world_nodes`, `world_node` | The game's own objects: what the camera looks at, what is around a point, one by its id or name (since 0.97.0) |
 | `world_pin`, `world_unpin`, `world_pins` | Drop a labelled pin in the world, at a place or on an object. Pins are only drawn over the game and change nothing in it |
 | `mod_services`, `mod_read` | List the tools your mods offer, and run the ones that only read |
 
@@ -155,6 +157,16 @@ Both share REDnode's own REDbridge, so only one runs while you play. These tools
 - **No websites.** The server refuses requests sent by a web page, so a site can't reach it through your browser.
 - **Only while you play.** It answers only while the game is running.
 - **You can cut it off.** **Revoke** beside an assistant ends its access. Switching **MCP server** off closes the server to Claude Code and every other outside program.
+
+## Test sessions
+
+Since 0.97.0, an assistant can run a test of many steps in your game without asking you at each one. It asks once, with the tool `test_session_start`: REDnode's **Test session** window shows which assistant, for how long (up to 60 minutes) and why, with **Allow** and **Deny**.
+
+| While a session runs | |
+|---|---|
+| What it may do | That assistant's `test_call` runs REDnode's tools that change the game (loading a save, moving V, spawning, game calls and the rest) without asking you each time |
+| How you see it | A red **TEST** line in the launcher, with the time left and **End** |
+| When it ends | At its time, when you press **End**, when the assistant's sign-in is revoked, and when the game closes. Outside a session, those tools ask as before |
 
 ## For packages
 

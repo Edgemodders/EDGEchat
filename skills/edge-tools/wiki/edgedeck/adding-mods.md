@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedeck/adding-mods.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedeck/adding-mods.html (reviewed 2026-11-27) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedeck/adding-mods.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedeck/adding-mods.html (reviewed 2026-12-10) -->
 
 # Adding and removing mods
 
@@ -59,7 +59,7 @@ A mod added from Nexus remembers its Nexus page, so EDGEdeck can check it for up
 
 ## From a REDcode project
 
-For mod makers: **Add from REDcode project** adds your own project as a mod that follows the project. See [EDGEdeck and REDcode](https://edgemodders.ai/wiki/edgedeck/redcode.html).
+For mod makers: **Add from REDcode project** adds your own project as a mod that follows the project. See [EDGEdeck and REDcode](https://edgemodders.ai/wiki/edgedeck/redcode.html). Since 0.35.0, **Add mod** with a folder that holds a project (a `.cpmodproj` file) does the same: it takes only the project's packed files, never its test builds or sources.
 
 ## Mods with an installer (FOMOD)
 

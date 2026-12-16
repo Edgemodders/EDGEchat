@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgechat/troubleshooting.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgechat/troubleshooting.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgechat/troubleshooting.html (reviewed 2026-11-25) -->
 
 # Troubleshooting EDGEchat
@@ -35,6 +35,8 @@ First, type `/edge:setup` in Claude Code. It checks every connection and gives t
 | You can't click **Allow** in the game's Connect window | The game has the mouse | Press **F10** first, then click **Allow** |
 | No sign-in page, or an error about the server's sign-in | Your REDnode is too old to sign in: that came with 0.40.1 | [Update REDnode](https://edgemodders.ai/wiki/rednode/install.html#updating-rednode) |
 | `rednode` is connected, but every request fails as unauthorized | Claude Code was revoked under REDnode's **Connected assistants** | Choose **Authenticate** again |
+
+(Screenshot on the wiki, "The MCP servers list with the game closed: rednode shows Failed, and the rest stay connected. The rows under User are tools connected by hand; one that is also under Plugin shows twice.": Claude Code's MCP servers dialog with plugin:edge:rednode marked Failed and the other six plugin connections connected, and a User group above them with tools added by hand.)
 
 ## The other connections
 

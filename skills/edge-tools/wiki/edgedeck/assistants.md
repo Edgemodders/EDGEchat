@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedeck/assistants.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedeck/assistants.html (reviewed 2026-11-21) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedeck/assistants.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedeck/assistants.html (reviewed 2026-12-10) -->
 
 # Assistants and the command line
 
@@ -33,7 +33,7 @@ Once an assistant is connected, ask in plain words:
 
 | It can | It can't, yet |
 |---|---|
-| List your mods and look at one in full: files, sizes, where it came from, conflicts | Download from Nexus, sign in to Nexus, check for updates or update mods |
+| List your mods and look at one in full: files, sizes, where it came from, conflicts, and what a Nexus mod needs (since 0.35.0) | Download from Nexus, sign in to Nexus, check for updates or update mods |
 | Add a mod from a file or folder on your PC | Get the frameworks |
 | Add or refresh your own REDcode or WolvenKit project | See conflicts inside archives. It sees conflicts by file path only |
 | Turn mods on or off, move them in the order, rename, remove | Make or change sections |
@@ -96,6 +96,7 @@ Add `--json` to any command for output a script can read.
 | `changes` | Files changed in the game folder since the last deploy |
 | `pending` | What the next deploy would do, and why |
 | `conflicts` | Conflicts by file path |
+| `requirements <id>` | What a mod needs, down every level, as Nexus lists it, and whether the library has each on, off or not at all. A mod id or a Nexus id; no sign-in |
 | `loadout save <name>`, `loadout load <name or file>`, `loadout list` | Loadouts. `load` makes one active (a file is imported first); `list` marks the active one |
 | `vortex list`, `vortex import` | See and import Vortex's mods |
 | `mcp` | Start the server that assistants connect to |

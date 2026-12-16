@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/sound-tools.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/sound-tools.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/sound-tools.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/sound-tools.html (reviewed 2026-12-15) -->
 
 # Sound Tools
 
@@ -13,7 +13,7 @@
 
 A **sound event** is the game's name for something to play, such as a footstep on concrete. One event can have several recordings.
 
-**Status:** released, for game 2.5. All three apps passed a check in the game. Swapping an archive that changes the game's *sound* is untested on game 2.5; other archives swap as on [REDswap](https://edgemodders.ai/wiki/rednode/redswap.html)'s page.
+**Status:** released, for game 2.5. All three apps passed a check in the game. Swapping an archive that changes the game's *sound* is untested on game 2.5, and refused on 2.51 by REDnode 0.97.0 and later for now, so **Hot swap** says why; other archives swap as on [REDswap](https://edgemodders.ai/wiki/rednode/redswap.html)'s page.
 
 ## Install
 

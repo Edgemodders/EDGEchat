@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/troubleshooting.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedirector/troubleshooting.html (reviewed 2026-12-07) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/troubleshooting.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedirector/troubleshooting.html (reviewed 2026-12-08) -->
 
 # Troubleshooting
 
@@ -35,7 +35,7 @@ EDGEdirector is not released, and most of its in-game half is untested. Some of 
 |---|---|
 | **Play in Game** says it needs the game app | The game app is not in the game's folder: [install it](https://edgemodders.ai/wiki/edgedirector/install.html#edgedirector-in-the-game) |
 | It says the game app is in the game's folder and is not running | Start the game and load a save. In REDnode's Mod Manager (F10) switch **EDGEdirector** on and allow **bridge** and **archives** |
-| It says the game app in the game is older than EDGEdirector needs | Build its zip again and install it over the old one. EDGEdirector 0.0.40 or later needs the game app 0.8.0 or later, and the game app 0.8.0 does not hear an older EDGEdirector: update both together |
+| It says the game app in the game is older than EDGEdirector needs | Build its zip again and install it over the old one. EDGEdirector asks for the game app that was built with it (0.0.51 asks for 0.9.0), and the game app from 0.8.0 on does not hear an EDGEdirector older than 0.0.40: update both together |
 | It says the game is not running, or REDnode in it is not | Start the game with REDnode and load a save. If the game runs: REDnode's editor channel may be switched off (`"editorChannel": "off"` in `%APPDATA%\@rednode\overlay\settings.json`) |
 | It says REDnode runs and the game is not linked to it yet | Load a save, then press **Play in Game** again |
 | The line says "Waiting for the game" | REDnode's **Editor request** window is open in the game: click **Allow** there |

@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedeck/switch-from-vortex.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedeck/switch-from-vortex.html (reviewed 2026-11-21) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedeck/switch-from-vortex.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedeck/switch-from-vortex.html (reviewed 2026-12-10) -->
 
 # Switch from Vortex to EDGEdeck
 
@@ -39,7 +39,7 @@ It works the same the other way round: before you deploy in Vortex again, press 
 
 | What you should see | |
 |---|---|
-| After the import | Your Vortex mods in the list, the deployed ones ticked and saying `not deployed yet` |
+| After the import | Your Vortex mods in the list, all switched on (since 0.35.0; before, only the ones Vortex had deployed) and saying `not deployed yet`. When two versions of one mod come in, the newest is on |
 | Before the purge | The status bar ends in `Vortex manages the game`, and Deploy refuses |
 | After the purge and the deploy | Each ticked mod says `deployed` |
 

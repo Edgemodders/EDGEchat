@@ -1,6 +1,6 @@
 ---
 name: edge-tools
-description: How the EDGE tools work - REDnode, REDcode, REDbridge, EDGEdeck, EDGEmat, EDGEwave, EDGEbuilder, EDGEfab, EDGEhack, EDGEquest, EDGEdirector, EDGEkit, REDagent and this plugin - installing, settings, features and fixes, from the EDGEmodders wiki. Use when the user asks how an EDGE tool works, how to do something in one, what a button or setting does, or where its docs are.
+description: How the EDGE tools work - REDnode, REDcode, REDbridge, EDGEdeck, EDGEmat, EDGEwave, EDGEbuilder, EDGEfab, EDGEhack, EDGEquest, EDGEmap, EDGEdirector, EDGEkit, REDagent and this plugin - installing, settings, features and fixes, from the EDGEmodders wiki. Use when the user asks how an EDGE tool works, how to do something in one, what a button or setting does, or where its docs are.
 ---
 
 # The EDGE tools
@@ -35,6 +35,7 @@ The copy is from a fixed date, in each page's first line. For something newer (a
 | EDGEfab | An asset maker in VS Code: props from a 3D model or from words, made ready for the game and put into a project; the `edgefab` MCP server (`@edgemodders/edgefab-mcp`) | [wiki/edgefab](wiki/edgefab/index.md) | [edgemodders.github.io/EDGEfab](https://edgemodders.github.io/EDGEfab/) | [Edgemodders/EDGEfab](https://github.com/Edgemodders/EDGEfab) |
 | EDGEhack | A quickhack editor beside REDcode: read, change and make quickhacks, try them in the game; the `edgehack` MCP server (`@edgemodders/edgehack-mcp`) | [wiki/edgehack](wiki/edgehack/index.md) | [edgemodders.github.io/EDGEhack](https://edgemodders.github.io/EDGEhack/) | [Edgemodders/EDGEhack](https://github.com/Edgemodders/EDGEhack) |
 | EDGEquest | A quest maker beside REDcode: the game's quests in plain words, new quests from a story file; the `edgequest` MCP server (`@edgemodders/edgequest-mcp`) | [wiki/edgequest](wiki/edgequest/index.md) | [edgemodders.github.io/EDGEquest](https://edgemodders.github.io/EDGEquest/) | [Edgemodders/EDGEquest](https://github.com/Edgemodders/EDGEquest) |
+| EDGEmap | A map maker in VS Code: a new city for the game's map screen from 3D models, with markers, districts and gangs; the `edgemap` MCP server (`@edgemodders/edgemap-mcp`) | [wiki/edgemap](wiki/edgemap/index.md) | [edgemodders.github.io/EDGEmap](https://edgemodders.github.io/EDGEmap/) | [Edgemodders/EDGEmap](https://github.com/Edgemodders/EDGEmap) |
 | EDGEdirector (was EDGEdir) | A director's tool: scenes of the game's characters and animations on a timeline, in VS Code and in the game (the game app). Scene files end in `.edgedir` and `.edgeseq`. Not released yet | [wiki/edgedirector](wiki/edgedirector/index.md) | [edgemodders.github.io/EDGEdirector](https://edgemodders.github.io/EDGEdirector/) | [Edgemodders/EDGEdirector](https://github.com/Edgemodders/EDGEdirector) |
 | EDGEkit | The EDGEmodders editor app, or an extension pack for VS Code, with the tools built in | [wiki/edgekit](wiki/edgekit/index.md) | [edgemodders.github.io/EDGEkit](https://edgemodders.github.io/EDGEkit/) | [Edgemodders/EDGEkit](https://github.com/Edgemodders/EDGEkit) |
 | REDagent | A modding agent inside the game, powered by Claude | [wiki/redagent](wiki/redagent/index.md) | [edgemodders.github.io/REDagent](https://edgemodders.github.io/REDagent/) | [Edgemodders/REDagent](https://github.com/Edgemodders/REDagent) |
@@ -46,7 +47,7 @@ Every repo has its releases at `https://github.com/Edgemodders/<repo>/releases`.
 
 | Rule | Why |
 |---|---|
-| The user already has this plugin. For connecting Claude Code, send them to `/edge:setup`, not to the wiki's "one server at a time" steps or a tool's own **Connect an Assistant (MCP)** command | Those add each server by hand, beside the plugin's: every tool twice, or the plugin's `rednode` hidden. The plugin has `rednode`, `redcode`, `edgedeck`, `edgemat`, `edgefab`, `edgehack` and `edgequest` |
+| The user already has this plugin. For connecting Claude Code, send them to `/edge:setup`, not to the wiki's "one server at a time" steps or a tool's own **Connect an Assistant (MCP)** command | Those add each server by hand, beside the plugin's: every tool twice, or the plugin's `rednode` hidden. The plugin has `rednode`, `redcode`, `edgedeck`, `edgemat`, `edgefab`, `edgehack`, `edgequest` and `edgemap` |
 | Say what the user does in the tool's own words: the button, the menu, the setting | The wiki is written for users; its names match what they see |
 | Building a REDnode package is the `rednode-mods` skill; a new mod, `new-mod`; a broken one, `check-mod` | This skill explains the tools, not how to make a mod with them |
 | A game fact (paths, file types, versions of the game) comes from the game through the servers, or `archives-and-cr2w` | The wiki describes the tools; the game is checked, not taken from a page |

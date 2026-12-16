@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/making-mods.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/making-mods.html (reviewed 2026-12-01) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/making-mods.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/making-mods.html (reviewed 2026-12-15) -->
 
 # Making mods and apps
 
@@ -397,4 +397,4 @@ Before you upload:
 | Say in `description` why you need each permission | Players decide with it |
 | Test the zip as a player: install it in a game where your working copy is not a development folder | You see what they will see: a package with a NEW badge, switched on or off as your `open` says |
 | On the mod's page, list REDnode as a requirement, the way CET mods list CET | Players need it first |
-| Say which game version you tested on | REDnode's current releases are for game version 2.5 |
+| Say which game version you tested on | REDnode's current release, 0.98.1, is for game version 2.51 |

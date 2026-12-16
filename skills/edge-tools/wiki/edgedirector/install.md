@@ -1,4 +1,4 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/install.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/install.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
 <!-- Live page: https://edgemodders.ai/wiki/edgedirector/install.html (reviewed 2026-12-07) -->
 
 # Install and set up EDGEdirector
@@ -56,7 +56,7 @@ EDGEdirector has its own icon in the activity bar, the strip of icons at the far
 | **Sets** | The sets in use: each EDGEbuilder scene a scene of yours plays on, with those scenes |
 | **Animations** | The game's animations, with search |
 
-(Screenshot on the wiki, "EDGEdirector's side bar": VS Code with EDGEdirector's icon chosen in the activity bar and its four views open: the Desk with two scenes and a sequence, Sets, Library, and Animations with the Game group opened to a few folders.)
+(Screenshot on the wiki, "EDGEdirector's side bar": VS Code with EDGEdirector's icon chosen in the activity bar and its five views open: the Desk with two scenes and a sequence, Project, Library, Sets, and Animations with the Game group opened to a few folders.)
 
 A scene opens in EDGEdirector's own editor when you click it on the Desk. Any file ending in `.edgedir` or `.edgeseq` opens in it too.
 

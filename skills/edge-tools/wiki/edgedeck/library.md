@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedeck/library.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedeck/library.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedeck/library.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedeck/library.html (reviewed 2026-12-10) -->
 
 # Library and disk space
 
@@ -13,7 +13,7 @@ Looking for loadouts? They have [their own page](https://edgemodders.ai/wiki/edg
 
 ## The library
 
-The **library** is the folder where EDGEdeck keeps your mods, outside the game. By default it is `%USERPROFILE%\EDGEdeck` (for most people, `C:\Users\<your name>\EDGEdeck`). **Open library folder** in the Mods view's **`...`** menu opens it.
+The **library** is the folder where EDGEdeck keeps your mods, outside the game. By default it is `%USERPROFILE%\EDGEdeck` (for most people, `C:\Users\<your name>\EDGEdeck`). **Reveal Library in File Explorer** in the Mods view's **`...`** menu opens it.
 
 Every mod in your list, on or off, is a copy kept in this folder. A mod that isn't in the list isn't in the library. The Mods view's top line counts them, for example `Library: 38 mods · Loadout: Default`. On the EDGEdeck page, **Library** at the right of the loadout row shows the count of mods and versions; click it to open the folder.
 
@@ -64,4 +64,4 @@ EDGEdeck shows sizes everywhere: next to every mod, folder and file in the Mods 
 | **Deploy backups** | Yes, usually little | Only if you'll never need **Undo deploy** to restore them |
 | **Old versions** of mods | Yes | Switch to the version you want, then remove the others. See [Versions](https://edgemodders.ai/wiki/edgedeck/adding-mods.html#versions) |
 
-**Largest first** on the EDGEdeck page lists every mod by size, which is the quickest way to find what's using the most space.
+**Largest first** on the EDGEdeck page (or a click on the **Size** heading) lists every mod by size, which is the quickest way to find what's using the most space.

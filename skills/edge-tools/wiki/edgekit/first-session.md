@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgekit/first-session.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgekit/first-session.html (reviewed 2026-11-26) -->
+<!-- Copied from EDGEweb's docs/wiki/edgekit/first-session.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgekit/first-session.html (reviewed 2026-12-13) -->
 
 # Your first session in EDGEkit
 
@@ -31,6 +31,7 @@ Each built-in tool has its own icon in the activity bar. Hover over an icon to s
 | **EDGEquest** | Project Quests and Game Quests | [EDGEquest](https://edgemodders.ai/wiki/edgequest/) |
 | **EDGEhack** | The Desk, the Library and Quickhacks | [EDGEhack](https://edgemodders.ai/wiki/edgehack/) |
 | **EDGEfab** (the **EF** icon) | The Desk and the Library: your props | [EDGEfab](https://edgemodders.ai/wiki/edgefab/) |
+| **EDGEmap** | Maps, Markers, Districts and Gangs: your city maps | [EDGEmap](https://edgemodders.ai/wiki/edgemap/) |
 | **REDsave** | **Saves**: your save games | [REDsave's docs](https://edgemodders.github.io/REDsave/) |
 
 Claude Code adds its own icon once it is installed.
@@ -52,6 +53,7 @@ The other tools set themselves up the first time you use them:
 | EDGEquest | See [Install and set up EDGEquest](https://edgemodders.ai/wiki/edgequest/install.html) |
 | EDGEhack | Reads the game's quickhacks the first time its view opens, about 15 seconds. See [Install and set up EDGEhack](https://edgemodders.ai/wiki/edgehack/install.html) |
 | EDGEfab | Works with a 3D model you bring. To make props from your words it needs a Tripo key, which it asks for the first time. See [Install EDGEfab](https://edgemodders.ai/wiki/edgefab/install.html) |
+| EDGEmap | Click its icon, then **New Map**, or open the Hong Kong starter from the Maps view's menu. See [EDGEmap](https://edgemodders.ai/wiki/edgemap/) |
 
 ## The Welcome walkthrough
 

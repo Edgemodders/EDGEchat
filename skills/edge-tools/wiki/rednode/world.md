@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/rednode/world.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/rednode/world.html (reviewed 2026-12-01) -->
+<!-- Copied from EDGEweb's docs/wiki/rednode/world.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/rednode/world.html (reviewed 2026-12-15) -->
 
 # The world: objects, scenes and pins
 
@@ -11,9 +11,10 @@ The `world` part of the `rednode` package puts things into the running game: a p
 | [Objects far from V](https://edgemodders.ai/wiki/rednode/world.html#objects-far-from-v) | Codeware; REDnode 0.58.0 or later | Passed in game with boxes. Heavier objects and people are untried |
 | [Scenes, and what's near V](https://edgemodders.ai/wiki/rednode/world.html#scenes-and-whats-near-v) | Codeware | Passed in game |
 | [Animations on people you spawn](https://edgemodders.ai/wiki/rednode/world.html#animations-on-people-you-spawn) | Codeware; REDnode 0.67.3 or later. [Your own workspots](https://edgemodders.ai/wiki/rednode/world.html#your-own-workspots) also need REDbridge and two permissions | Passed in game |
+| [Lines spoken by people you spawn](https://edgemodders.ai/wiki/rednode/world.html#lines-spoken-by-people-you-spawn) | Codeware; REDnode 0.97.0 or later; REDbridge and two permissions | Experimental. Passed in game on 2.51 |
 | [V as an actor](https://edgemodders.ai/wiki/rednode/world.html#v-as-an-actor) | Codeware; REDnode 0.81.0 or later. A workspot written for V also needs REDbridge and two permissions | Passed in game. The scene tier option is experimental |
-| [Weather](https://edgemodders.ai/wiki/rednode/world.html#weather) | REDnode 0.67.3 or later | Passed in game |
-| [The world's own objects](https://edgemodders.ai/wiki/rednode/world.html#the-worlds-own-objects) | REDnode 0.67.3 or later | Experimental. Passed in game on static objects; objects placed as entities can't be picked yet |
+| [Weather](https://edgemodders.ai/wiki/rednode/world.html#weather) | REDnode 0.67.3 or later; 0.98.1 or later on game 2.51 | Passed in game, on 2.5 and 2.51 |
+| [The world's own objects](https://edgemodders.ai/wiki/rednode/world.html#the-worlds-own-objects) | REDnode 0.97.0 or later on game 2.51. Streaming round another point needs the `stream` permission | Experimental. Passed in game on 2.51 |
 | [Bones](https://edgemodders.ai/wiki/rednode/world.html#bones) | Codeware; REDnode 0.81.0 or later | Passed in game |
 | [Places by name](https://edgemodders.ai/wiki/rednode/world.html#places-by-name) | REDnode 0.84.0 or later; REDbridge for places far from V | Passed in game |
 | [Pins](https://edgemodders.ai/wiki/rednode/world.html#pins) | REDnode 0.59.1 or later. Styles, pins on objects and `label` need 0.62.4; `goTo` and pin sets 0.65.3 | Passed in game |
@@ -104,7 +105,7 @@ await world.spawn({
 
 | Call | Does |
 |---|---|
-| `world.move(id, position, orientation?, yaw?)` | Moves it, and optionally turns it: `yaw` in degrees, or a full `orientation` |
+| `world.move(id, position, orientation?, yaw?)` | Moves it, and optionally turns it: `yaw` in degrees, or a full `orientation`. Since 0.97.0 a person moves for good, by their AI's own teleport: one in a workspot leaves it, is moved and plays it again there, and the call answers once they stand there (about 1 to 4 s) |
 | `world.remove(id)` | Removes it |
 | `world.spawned()` | Lists what your package spawned, each with `attached`: whether it's in the world now |
 | `world.ray(from, to, { groups })` | Where a line first meets the world's collision, with the group that stopped it. `groups` takes the game's own collision group names (default `Static`); objects baked by EDGEbuilder are in `Dynamic`. Since 0.73.1 |
@@ -222,6 +223,22 @@ await world.jumpWorkspot(id, 'crossed');
 | A T pose, once | Each person shows a brief T pose the first time they play a written workspot. Start it while they are out of view |
 | What a clip can't do | A clip has no in or out point, speed or repeat count. To cut one short, jump to the next on a timer of your own |
 
+## Lines spoken by people you spawn
+
+Experimental, since 0.97.0, for scene tools such as EDGEdirector. A person your package spawned says a line, with voice, lips and subtitle, while a written workspot keeps their body acting.
+
+| Call | Does |
+|---|---|
+| `world.speakSetup({ slots, line? })` | Installs REDnode's speaking slots into the game, once: written on your PC from the game's files through REDbridge. **Restart the game after it**: the game reads its lines only at its start |
+| `world.speak(person, { set, clip, wem, seconds })` | The person says a line made of files on disk: a lip sync set with its clip (REDcode's Animation Tools make one) and the voice as a `.wem`. REDnode puts them into a slot, swaps it in and plays it, and answers once the line has been spoken |
+| `scenes.play(fact, { people, timeoutMs })` | Starts one of your mod's own scenes by its quest fact (EDGEquest writes them), and answers when it ends. It refuses before starting when a person the scene needs isn't in the world, since a line with its speaker missing crashes the game |
+
+| Good to know | |
+|---|---|
+| Permissions | `world.speak` and `world.speakSetup` need **bridge** and **archives**, allowed in the [Mod Manager](https://edgemodders.ai/wiki/rednode/mod-manager.html#permissions) |
+| The subtitle | Shows "…" for now |
+| Who is found | Every person `world.spawn` makes carries a tag of its own, which the slots' scenes find them by |
+
 ## V as an actor
 
 Since 0.81.0 the same calls play a workspot on **V**: pass `"player"` in place of a person's id. It is for directing V in a scene, as EDGEdirector does, or for watching an animation on V, as REDcode's [EDGEanim](https://edgemodders.ai/wiki/redcode/edgeanim.html) does. The workspot can be one of the game's own player workspots, or one you write with `world.writeWorkspot` on V's skeleton.
@@ -248,6 +265,7 @@ await world.stopWorkspot('player');
 | `world.jumpWorkspot("player", name)` | Moves V to another animation at once. `false` when V isn't in a workspot your package started |
 | `world.workspotState("player")` | As for a person, plus V's scene tier |
 | `world.stopWorkspot("player")` | Ends it and gives V back |
+| `world.stopWorkspot("player", { atEnd: true })` | Since 0.98.1, experimental. Lets the animation V is playing finish first (for a looping one, the loop V is in), then gives V back. Jump to the animation by name first, so REDnode knows which one is playing |
 
 **V is always given back:** when the workspot ends by itself, at `stopWorkspot`, when a save loads, and when your package stops, crashes or is switched off. REDnode takes V out of the workspot before it removes anything else your package spawned.
 
@@ -255,9 +273,12 @@ await world.stopWorkspot('player');
 |---|---|
 | First person | V plays it in first person, so you see V's arms. A third-person view of V acting passed a test as a spike, and is not a call yet |
 | V's own workspots | Write them on V's skeleton: `rig: 'base\\characters\\entities\\player\\player_woman_skeleton.rig'`, or `player_man_skeleton.rig` for a man's body, with clips from V's own animation sets under `base\animations\player\`. See [Your own workspots](https://edgemodders.ai/wiki/rednode/world.html#your-own-workspots) |
+| `restrictions` and `blockAim`, experimental, since 0.98.1 | Keep the player from breaking the scene without raising the tier, so the view stays with the animation's own camera. `restrictions: ['GameplayRestriction.NoCombat']` stops V drawing, swapping or firing a weapon; `blockAim: true` stops aiming, which no restriction does and which would take a phone out of V's hand. Both are lifted whenever V is given back, and a save made meanwhile doesn't keep them |
 | `tier`, experimental | Raises V's **scene tier** while the workspot plays, as the game's own scenes do, from 2 to 5. At tier 3 the player can look round but can't walk V out of it or draw a weapon; tiers 4 and 5 only shifted the view slightly in the test. It goes back to tier 1 when V is given back |
 
 ## Weather
+
+On game 2.51 this needs REDnode **0.98.1** or later: 0.97.0 refuses the calls there, and the MCP tools `world_weather` and `world_weather_set`, with the reason.
 
 Set the weather and hold it, as a quest does, then give it back:
 
@@ -283,14 +304,14 @@ await world.resetWeather();                                 // back to the weath
 | Good to know | |
 |---|---|
 | When your mod stops | REDnode gives the weather back the same way. The Console is a package too: closing it gives back what you set from it |
-| Saves | A save made while REDnode held the weather doesn't stay stuck: REDnode lets go when that save loads |
+| Saves | REDnode lets go of a weather it held when a save made meanwhile loads. In one check on 0.98.1 it missed: if the sky stays stuck after a load, `await world.resetWeather()` in the Console lets go |
 | Needs | No permission. V must be in the world |
 | Assistants | `world_weather` reads the weather without asking; `world_weather_set` sets it or gives it back, and asks first |
-| How | Game 2.5 has no script call for the weather. REDnode does what the game's own quest weather does |
+| How | The game has no script call for the weather. REDnode does what the game's own quest weather does |
 
 ## The world's own objects
 
-Experimental, for editors such as EDGEbuilder. Everything above is about what your package spawns. Most of the game's own world (buildings, benches and bins, decals on the ground, lights) isn't made of entities but of **nodes**, placed in **sectors**: the pieces the world streams in as V moves. `world.pick` finds those nodes along the camera's view.
+Experimental, for editors such as EDGEbuilder. Everything above is about what your package spawns. Most of the game's own world (buildings, benches and bins, decals on the ground, lights) isn't made of entities but of **nodes**, placed in **sectors**: the pieces the world streams in as V moves. `world.pick` finds those nodes along the camera's view, and since 0.97.0 the doors, people and cars it hits too. Since 0.97.0 this runs on game 2.51.
 
 ```js
 import { world } from 'rednode';
@@ -306,19 +327,27 @@ await world.setVisible(hits[0].id, false);   // hidden for the session
 | Call | Does |
 |---|---|
 | `world.nodeRegistry()` | Starts REDnode's record of the world's nodes and says how many it knows. Only sectors that load after the first call are known, so load a save after it |
-| `world.pick({ max?, limit?, kinds? })` | The nodes along the camera's view, what you aim at first. Each has its kind, its sector and node, and an `id` that stays the same each time its sector loads |
+| `world.pick({ max?, limit?, kinds?, exclude?, groups? })` | The nodes along the camera's view, what you aim at first. Each has its kind, its sector and node, and an `id` that stays the same each time its sector loads. `physicsHit.object` says what the line hit: an entity (a door, a person, a car), a node, or a shared collision. `exclude` leaves node kinds out; `groups` are the collision groups the line stops at (by default Static, Dynamic, Vehicle, AI and Ragdoll) |
+| `world.nodeKinds()` | The node kinds the registry has seen, for `kinds` and `exclude` |
+| `world.nodes({ at?, radius?, kinds?, exclude? })` | The nodes around a point, nearest first (the camera by default, 30 m) |
+| `world.lookup(text)` | A node by its id, its node reference (`#name` as quest files give it, `$/...`) or its global id |
 | `world.node(id)` | One node again, or `null` when its sector isn't loaded |
-| `world.highlight(id)`, `world.highlight(id, null)` | Outlines a node with the game's own highlight, or takes the outline off |
-| `world.setVisible(id, false)`, `world.setVisible(id, true)` | Hides a node for the session, even when it streams out and back in, or shows it again |
+| `world.highlight(id)`, `world.highlight(id, null)` | Outlines a node, or a whole entity by its id, with the game's own highlight, or takes the outline off |
+| `world.setVisible(id, false)`, `world.setVisible(id, true)` | Hides a node or an entity for the session, even when it streams out and back in, or shows it again. A hidden door comes back as a working door after a save load |
+| `world.observer(point)`, `world.observer(null)` | Makes the game load the world round another point too, such as an editor's free camera, while V's own area stays loaded; `null` gives it back. Needs the **stream** permission: one package at a time, and the launcher shows a STREAM line with **End** while it lasts |
+| `"worldNodes": true` in `rednode-app.json` | Starts the registry with the game while your package is on, so it knows the sectors from the first load |
+
+**A scene's removals.** An EDGEbuilder scene (format 3) can list game objects to remove. `world.load` hides them through this registry and answers `removed` and `pending` (those hidden when their area loads); `world.unload` shows them again, and so does your package stopping. `edits: false` leaves them out.
 
 | Good to know | |
 |---|---|
-| What passed on game 2.5 | Picking, outlining and hiding a bench, and outlining a ground decal. Outlines work on meshes, decals and bent meshes; other kinds answer `false` and say why |
-| Not yet | Objects placed as entities, such as street lamps and traffic lights, can't be picked yet. A field of copies (instanced meshes, foliage) shares one box |
-| Cost | A pick takes about 25 ms of the game's time, the first one after a load up to 0.8 s. Pick on a click, not every frame |
+| What passed on game 2.51 | Picking, outlining and hiding benches, bins, dumpsters, a parked car and a person; lists and lookups; a scene's removals; V's apartment door hidden across a save load and back as a working door; the world streamed 1 km ahead with V still standing |
+| Not yet | A field of copies (instanced meshes, foliage) shares one box |
+| Cost | A pick takes about 40 to 80 ms, the first one after a load too. Pick on a click, not every frame |
+| For assistants | The MCP tools `world_pick`, `world_nodes` and `world_node` read without asking; `world_set_visible` and `world_highlight` ask first. See [Claude Code and other assistants](https://edgemodders.ai/wiki/rednode/agents.html#what-the-tools-do) |
 | When your mod stops | What it hid shows again, and its outlines go |
 | Only when used | Nothing of it runs until a mod calls it |
-| Credit | A port of [RED Hot Tools](https://github.com/psiberx/cp2077-red-hot-tools)' world node registry (MIT licence) to game 2.5 |
+| Credit | A port of [RED Hot Tools](https://github.com/psiberx/cp2077-red-hot-tools)' world node registry (MIT licence) to game 2.5 and 2.51 |
 
 ## Bones
 

@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedeck/install.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedeck/install.html (reviewed 2026-11-13) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedeck/install.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedeck/install.html (reviewed 2026-12-10) -->
 
 # Install and set up EDGEdeck
 
@@ -30,7 +30,7 @@ EDGEdeck is an **extension**: an add-on for [VS Code](https://code.visualstudio.
 1. Open VS Code.
 2. Open the **Extensions** view: click the icon of four squares in the **activity bar** (the strip of icons down the far left edge of the window), or press `Ctrl+Shift+X`.
 3. Type `EDGEdeck` in the search box.
-4. Pick **EDGEdeck** by **Edgemodders** and press **Install**. It is marked **Preview**, which means young.
+4. Pick **EDGEdeck** by **Edgemodders** and press **Install**.
 
 **What you should see:** a new EDGEdeck icon in the activity bar. Click it. The **Mods** view opens beside it and says **No mods yet**, with a button for each thing you can do next.
 

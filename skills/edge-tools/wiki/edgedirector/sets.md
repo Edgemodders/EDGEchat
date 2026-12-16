@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/sets.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedirector/sets.html (reviewed 2026-12-07) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/sets.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedirector/sets.html (reviewed 2026-12-08) -->
 
 # Sets
 
@@ -37,11 +37,13 @@ Each row shows the scene's name and how many people and props it has. Scenes EDG
 
 The **Sets** view lists the sets in use: each EDGEbuilder scene that one of the Desk's scenes plays on, with those scenes under it. It is empty until you make a scene on a set.
 
-(New in 0.0.41, 2026-12-07, and not run in VS Code yet. Before it the Sets view listed every EDGEbuilder scene, used or not.)
+(Since 0.0.41. Before it the Sets view listed every EDGEbuilder scene, used or not.)
 
 ## A new scene on a set
 
 Click the **+** on an EDGEbuilder scene in the Library or Project view, or on a set in the Sets view (**New Scene on This Set**). EDGEdirector makes a scene on the Desk and opens it, with one actor track for each person of the set, already standing where the set has them. The tracks are empty: a person with no clips stands idle.
+
+**This fixes where the scene plays:** where the EDGEbuilder scene is in the world, not in front of V and not at a pin. Such a scene has no place of its own and no [viewpoint](https://edgemodders.ai/wiki/edgedirector/preview.html#the-viewpoint), and the set's people stand where the set has them. **Remove Set** frees it again.
 
 A scene that has no set can be given one later, and a set can be taken off: **Choose Set...** and **Remove Set** are in the inspector's **Set** section. Tracks you added yourself stay.
 

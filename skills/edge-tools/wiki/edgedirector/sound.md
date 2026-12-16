@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/sound.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedirector/sound.html (reviewed 2026-11-26) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/sound.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedirector/sound.html (reviewed 2026-12-08) -->
 
 # Sound
 
@@ -7,7 +7,7 @@
 
 A scene can have sound. A clip on an **audio track** is one of two things: a **sound file** of your own, such as a spoken line or a piece of music, or one of **the game's own sounds**, named by its sound event.
 
-**Not tested in the game yet, and nobody has listened to it yet.** Sound was built on 2026-11-26. In VS Code and against a stand-in for the game, a test by script passed all 14 of its steps the same day: sound files were read and drawn, trimmed, split and sent to the game's side on time. A script cannot hear, so whether the sound comes out of the speakers is still to be checked by hand. WAV, OGG, MP3 and FLAC files were each read and drawn.
+**Not tested in the game yet.** Sound was built on 2026-11-26. In VS Code and against a stand-in for the game, a test by script passed all 14 of its steps the same day: sound files were read and drawn, trimmed, split and sent to the game's side on time. WAV, OGG, MP3 and FLAC files were each read and drawn. By hand, on 2026-12-08: a sound file is heard in the preview, trimmed and faded, and **Hear** plays a game sound.
 
 | On this page | |
 |---|---|
@@ -58,7 +58,7 @@ The game does not say when it does not know a name. It then plays nothing.
 
 Press Space: every sound file is heard as the playhead reaches its clip, in time with the actors. Starting inside a clip starts the sound from that point of the file. Dragging the playhead is silent.
 
-A game sound is **not** heard when the preview plays. Its clip is hatched and says so. Use **Hear**, or play the scene in the game.
+A game sound is heard when the preview plays if [EDGEwave](https://edgemodders.ai/wiki/edgewave/) is installed: one recording of it, from its start, when the playhead reaches the clip's start, and stopped at the clip's end or when play stops. One game sound plays at a time, at its own volume, and the game may pick another recording of the same sound. Starting play part way into the clip does not play it. Without EDGEwave a game sound is silent in the preview: use the game. Its clip is hatched either way. (New in 0.0.51, 2026-12-08. The page's side ran by script as expected; nobody has listened to it yet. The EDGEdirector output channel says when a game sound is played or stopped, and why one was not.)
 
 ## In the game
 

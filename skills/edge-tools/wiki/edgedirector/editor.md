@@ -1,5 +1,5 @@
-<!-- Copied from EDGEweb's docs/wiki/edgedirector/editor.md at 1ebda4b 2026-12-07 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
-<!-- Live page: https://edgemodders.ai/wiki/edgedirector/editor.html (reviewed 2026-12-07) -->
+<!-- Copied from EDGEweb's docs/wiki/edgedirector/editor.md at 7ba6d1b 2026-12-16 by tools/sync-docs.mjs. Do not edit here: change it in EDGEweb. -->
+<!-- Live page: https://edgemodders.ai/wiki/edgedirector/editor.html (reviewed 2026-12-08) -->
 
 # The scene editor
 
@@ -41,7 +41,8 @@ Click a lane's name at the left to select the track. Its **M** button mutes it: 
 | Move | Drag it along the lane, or to another lane of the same kind. Clips on one lane never overlap: a dragged clip stops at its neighbours |
 | Trim | Drag a clip's left or right edge |
 | Split | Put the playhead inside a clip and press **S**, or **Split** |
-| Copy, cut, paste, duplicate | **Ctrl+C**, **Ctrl+X**, **Ctrl+V**, **Ctrl+D** |
+| Copy, cut, paste, duplicate | **Ctrl+C**, **Ctrl+X**, **Ctrl+V**, **Ctrl+D**. What you copy in one scene's tab can be pasted in another's |
+| Copy a whole track | Click the track's name so no clip is selected and press **Ctrl+C**, or click **Copy Track** in the inspector. **Ctrl+V** adds it as a new track, here or in another scene, with its actor, its place and its clips. A copied sound clip takes its file along |
 | Delete | **Delete** |
 | Undo, redo | **Ctrl+Z**, **Ctrl+Y**: every change is one step |
 
@@ -80,7 +81,7 @@ The playhead is the vertical line across the lanes. Click or drag on the ruler t
 
 ## A clip's tooltip
 
-Rest the pointer on a clip for half a second and a small box shows a quick look at it: what it is, when it plays (start to end, and its length), and where it is from. It adds whatever is not as usual: the part of the animation that plays when it is trimmed, a speed, loops, a sound's volume and fades, a rig that does not fit, and how many notes on the game the inspector has. The clip's name is left out when the clip already shows it whole, and shown when the clip is too narrow. The box goes when the pointer leaves the clip, at a press, a scroll or a key. New in 0.0.39 (2026-12-07); seen in a browser, not yet run in VS Code.
+Rest the pointer on a clip for half a second and a small box shows a quick look at it: what it is, when it plays (start to end, and its length), and where it is from. It adds whatever is not as usual: the part of the animation that plays when it is trimmed, a speed, loops, a sound's volume and fades, a rig that does not fit, and how many notes on the game the inspector has. The clip's name is left out when the clip already shows it whole, and shown when the clip is too narrow. The box goes when the pointer leaves the clip, at a press, a scroll or a key. **Speed** and **Loops** each have their own line.
 
 ## The inspector
 
@@ -91,7 +92,7 @@ The inspector shows what is selected, and below that the scene itself.
 | A clip | Its name, start and length; for an animation its numbers and which animation it plays; **In the game** when the game will differ |
 | A transition | Its method and ease, and which two clips it joins: [Transitions](https://edgemodders.ai/wiki/edgedirector/transitions.html) |
 | A track | Its name; for an actor track the actor, their record, appearance and rig, their [mark](https://edgemodders.ai/wiki/edgedirector/preview.html#marks), **Change Actor...** and **Remove Track** |
-| Always, below | **Scene**: name, length, frame rate. **Set**: the stage it plays on ([Sets](https://edgemodders.ai/wiki/edgedirector/sets.html)). **Pins**: its named places ([Adjusting and pins](https://edgemodders.ai/wiki/edgedirector/adjust.html#pins-in-vs-code)) |
+| Always, below | **Scene**: name, length, frame rate. **Set**: the stage it plays on ([Sets](https://edgemodders.ai/wiki/edgedirector/sets.html)). **Viewpoint**: where V stands and looks when the scene starts in front of V ([The 3D preview](https://edgemodders.ai/wiki/edgedirector/preview.html#the-viewpoint)). **Pins**: its named places ([Adjusting and pins](https://edgemodders.ai/wiki/edgedirector/adjust.html#pins-in-vs-code)) |
 
 ## The Desk
 
