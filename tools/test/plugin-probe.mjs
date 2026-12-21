@@ -1,14 +1,23 @@
 // Starts the plugin's stdio servers as .claude-plugin/plugin.json describes them, with no shell, the
-// way Claude Code does: ${CLAUDE_PLUGIN_ROOT} becomes this checkout, and each ${user_config.*} an
-// empty string (an option not set). For each server: initialize, tools/list, then one read when
-// --read is given. Works the same on Windows, Linux and macOS.
+// way Claude Code does: ${CLAUDE_PLUGIN_ROOT} becomes this checkout, and each ${user_config.*} the
+// value given with --set. For each server: initialize, tools/list, then one read when --read is
+// given. Works the same on Windows, Linux and macOS.
 //
-//   node tools/test/plugin-probe.mjs [--read] [--set option=value]... [--timeout <s>] [server]...
+//   node tools/test/plugin-probe.mjs [--real] [--read] [--set option=value]... [--timeout <s>] [server]...
 //
-// With no server named, every stdio server. Prints one line per server and exits 0 only when every
-// server answered tools/list (and the read, with --read) and wrote nothing but JSON to stdout.
-import { spawn } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+// SAFE BY DEFAULT: game_path, edgedeck_library and redbridge_exe point into a scratch folder (an
+// empty fake game folder, an empty library, no REDbridge), so no server reaches the real game folder
+// or mod library. An empty option would not do: the servers then find the real ones themselves
+// (Steam, the library's default folder, REDcode's settings). --real leaves every option empty, as a
+// user with nothing set has it: only with the owner's go, and never with --read.
+//
+// Each server is stopped as an MCP client does it: stdin closed, then its process tree killed if it
+// is still there after 8 s. With no server named, every stdio server. Prints one line per server and
+// exits 0 only when every server answered tools/list (and the read, with --read), wrote nothing but
+// JSON to stdout and exited when asked.
+import { spawn, spawnSync } from 'node:child_process';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,15 +38,33 @@ const READS = {
 const argv = process.argv.slice(2);
 const set = {};
 let read = false;
+let real = false;
 let timeout = 180;
 const wanted = [];
 for (let i = 0; i < argv.length; i++) {
   if (argv[i] === '--read') read = true;
+  else if (argv[i] === '--real') real = true;
   else if (argv[i] === '--set') {
     const [k, ...v] = argv[++i].split('=');
     set[k] = v.join('=');
   } else if (argv[i] === '--timeout') timeout = Number(argv[++i]);
   else wanted.push(argv[i]);
+}
+if (real && read) {
+  console.error('--real with --read would read the real game and library: refused');
+  process.exit(2);
+}
+if (!real) {
+  const scratch = join(tmpdir(), 'edgechat-probe');
+  const defaults = {
+    game_path: join(scratch, 'fake-game'),
+    edgedeck_library: join(scratch, 'library'),
+    redbridge_exe: join(scratch, 'no-redbridge', 'REDbridge.exe'),
+  };
+  for (const [k, v] of Object.entries(defaults)) {
+    set[k] ??= v;
+    if (k !== 'redbridge_exe') mkdirSync(set[k], { recursive: true });
+  }
 }
 
 const fill = (s) =>
@@ -55,18 +82,38 @@ function probe(name, entry) {
     let readResult = null;
     let notJson = 0;
     let finished = false;
+    let exited = false;
+    const killTree = () => {
+      if (exited || !child.pid) return;
+      if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+      else child.kill('SIGKILL');
+    };
     const finish = (verdict, detail) => {
       if (finished) return;
       finished = true;
       clearTimeout(timer);
-      child.kill();
       const seconds = ((Date.now() - started) / 1000).toFixed(1);
-      done({ name, verdict, detail, seconds, tools, readResult, notJson, stderr: err.trim().split('\n').slice(-4).join(' | ') });
+      // Stop it as a client does: close stdin and wait; kill the tree only if it stays.
+      const stopStarted = Date.now();
+      const report = (stopped) => {
+        clearTimeout(force);
+        done({ name, verdict: stopped === 'by itself' || verdict === 'fail' ? verdict : 'fail', detail: [detail, `stopped ${stopped} in ${((Date.now() - stopStarted) / 1000).toFixed(1)} s`].filter(Boolean).join('; '), seconds, tools, readResult, notJson, stderr: err.trim().split('\n').slice(-4).join(' | ') });
+      };
+      const force = setTimeout(() => {
+        killTree();
+        report('only when killed');
+      }, 8000);
+      if (exited) return report('by itself');
+      child.once('exit', () => report('by itself'));
+      child.stdin.end();
     };
     const timer = setTimeout(() => finish('fail', `no answer in ${timeout} s`), timeout * 1000);
     const send = (m) => child.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...m }) + '\n');
     child.on('error', (e) => finish('fail', `could not start ${entry.command}: ${e.code ?? e.message}`));
-    child.on('exit', (code) => finish('fail', `exited with ${code} before answering`));
+    child.on('exit', (code) => {
+      exited = true;
+      finish('fail', `exited with ${code} before answering`);
+    });
     child.stderr.on('data', (d) => (err += d));
     child.stdout.on('data', (d) => {
       out += d;
