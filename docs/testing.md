@@ -17,7 +17,7 @@ Last updated 2026-11-25.
 | [redcode server](#redcode-server) | By hand, over stdio | P1 | 2026-10-27 | Pass (0.4.0, no wrapper); `mesh_items` misses outfit sets |
 | [edgedeck server through the wrapper](#edgedeck-server-through-the-wrapper) | By hand, over stdio | P1 | 2026-11-02 | Pass (0.30.0) |
 | [edgemat server](#edgemat-server) | By hand, over stdio | P1 | 2026-10-23 | Pass |
-| [The launcher](#the-launcher) | By script, Windows and WSL Linux, scratch paths | #9 | 2026-12-21 | Pass on the branch `linux`: 7 servers on Windows, 6 under Linux, stopped with nothing left; not yet in Claude Code or on the owner's Linux laptop |
+| [The launcher](#the-launcher) | By script and `claude mcp list`, Windows and WSL Linux, scratch paths | #9 | 2026-12-21 | Pass on the branch `linux`: 7 servers on Windows (also started by Claude Code itself), 6 under Linux, stopped with nothing left; not yet on the owner's Linux laptop |
 | [edgemap server](#edgemap-server) | By hand, over stdio | P5 | 2026-12-13 | Pass (0.2.0): every option empty; `map_icon` sends the icon as a picture |
 | [edgemap in a session](#edgemap-in-a-session) | By hand, in a session | P5 | | Not run |
 | [0.2.0 servers, every option empty](#020-servers-every-option-empty) | By hand, over stdio | P5 | 2026-11-25 | Pass: all six stdio servers start and answer a read; `mesh_items` finds outfit sets, `cr2w_search` reads material buffers |
@@ -329,11 +329,12 @@ First run 2026-12-21 on the dev PC (Windows 11, Node 24.11.1, nvm4w) and WSL Ubu
 | A planted cache entry pointing at that fake copy | **Pass**: rejected (not in `_npx`), resolved again to npx's cache, the entry rewritten |
 | WSL, the second launcher with edgemap, cache cleared | **Pass**: 8 tools, exit 0, cache entry in `~/.npm/_npx`, `npx-home/package.json` made, nothing left |
 | `plugin-probe.mjs --set game_path=` | Refused: "would let the servers find the real one" |
+| **Claude Code itself**, 2.1.352: a scratch `CLAUDE_CONFIG_DIR`, `claude plugin marketplace add Edgemodders/EDGEchat#linux` (the branch form works), `claude plugin install edge@edgemodders` (edge 0.2.6 with `run.cjs`), the options set to the probe's scratch paths (`claude plugin configure edge@edgemodders --values-stdin`), a scratch folder trusted in that config, then `claude mcp list` from it | **Pass**: redcode, edgedeck, edgemat, edgefab, edgehack, edgequest and edgemap Connected, each started as `node .../scripts/run.cjs @edgemodders/...`; rednode "Needs authentication" (no sign-in in a scratch config); nothing left running 6 s later. In a folder not trusted, `mcp list` checks no stdio server ("folder not trusted") |
 | The first launcher (npx and cmd kept in between, `taskkill /T` at shutdown) | Replaced after the first review: under a client that kills within 2 s a stubborn server stayed on Windows (`taskkill` needs about 3 s); see the design |
 
 The second review's test findings are fixed as above: the probe's tree check counts only processes started after it began and looks again before the stop; the `sdk` mode sends the final SIGKILL; a hard-kill test with a real server was dropped, since Node closes the launcher's stdin when the launcher ends, so the server's own exit and not the launcher's stop cleared it (the stubborn `sigterm` run is the hard-stop test).
 
-Not run yet: Claude Code itself starting the servers through the launcher (a session from the branch's checkout, `/edge:setup`); edgedeck under Linux; macOS; the owner's Pop!_OS laptop (EDGEkit#11), which is the real Linux test.
+Not run yet: a full session from the branch (`/edge:setup` with the model); edgedeck under Linux; macOS; the owner's Pop!_OS laptop (EDGEkit#11), which is the real Linux test.
 
 ### edgemap server
 
