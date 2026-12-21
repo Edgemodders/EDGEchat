@@ -25,6 +25,20 @@ To change one of the plugin's options (`game_path`, `redbridge_exe`, `edgedeck_l
 
 Updates: Claude Code leaves auto-update off for this marketplace, so the user stays on the version they installed. If they want new versions by themselves: the **Marketplaces** tab of `/plugins` (VS Code) or `/plugin` (terminal), select `edgemodders`, then **Enable auto-update**.
 
+## 0. Node.js, when none of the local servers start
+
+Every server but `rednode` starts as `node <plugin>/scripts/run.cjs <package>`, which needs Node.js 20 or newer with npm. If none of `redcode`, `edgedeck`, `edgemat`, `edgefab`, `edgehack`, `edgequest`, `edgemap` has tools, check Node first: run `node --version` if you can run commands, else ask the user to run it in a terminal. The failed server's log in `/mcp` (or `claude mcp list`) shows the launcher's own line:
+
+| Seen | Why | Next step |
+|---|---|---|
+| `node` is not found, or `/mcp` says the command was not found | Node.js is not installed, or not on the PATH Claude Code was started with | Install Node.js 20 or newer (Windows: the installer from nodejs.org; Linux: the distribution's `nodejs` and `npm` packages if they are 20 or newer, else nodejs.org or nvm; macOS: nodejs.org or Homebrew), then restart Claude Code (in VS Code, **Developer: Reload Window**) |
+| `EDGEchat run: Node.js 20 or newer is needed; this is v18...` | An older Node.js comes first on the PATH | Install 20 or newer, or with nvm `nvm install 20` and `nvm alias default 20`, then restart Claude Code |
+| `EDGEchat run: npm was not found beside Node.js ...` | Node.js without npm (some Linux packages split them) | Install npm too (Debian, Ubuntu, Pop!_OS: `sudo apt install npm`), then restart |
+| `EDGEchat run: could not find ...'s program in npx's cache; starting it through npx` | npx's cache is unusual; the server still starts | Nothing, unless the server then fails: report it |
+| Node 20 or newer, and still no tools | The first start downloads each package and can take a minute | Wait, then reconnect from `/mcp` |
+
+On Linux: which servers work there depends on each tool (REDbridge's Linux build, the game under Proton); the plugin itself starts them the same way as on Windows.
+
 ## 1. Servers added by hand
 
 Tools named `mcp__<server>__*`, with no `plugin_edge_` in the name, come from a server the user added by hand before the plugin. The EDGE ones:
@@ -69,7 +83,7 @@ Call `bridge_info` on the redcode server. It returns `version`, `wolvenKit`, `ga
 | `gameLoaded` is true | Connected | Report REDbridge's version and the archive and file counts |
 | `gameLoaded` is false | redcode-mcp does not know the game folder | Set the plugin's `game_path` option to the game's install folder, or REDcode's `redcode.gamePath` setting in VS Code |
 | The call fails starting the bridge | REDbridge is missing or too old, or the .NET 10 runtime is missing | REDbridge is its own download, no extension needed: `REDbridge-<version>-win-x64.zip` from [its releases](https://github.com/Edgemodders/REDbridge/releases), unzipped anywhere, then the plugin's `redbridge_exe` option set to the `REDbridge.exe` in it. It needs the .NET 10 runtime ([dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0)). With REDcode in VS Code, its **Install REDbridge** command does the download instead |
-| No redcode tools | The server did not start | It runs through `npx`, so Node.js must be installed: check `node --version`. The first start downloads the package and can be slow; reconnect from `/mcp` |
+| No redcode tools | The server did not start | Node.js 20 or newer with npm must be installed (step 0). The first start downloads the package and can be slow; reconnect from `/mcp` |
 
 Which REDbridge: 0.10.0 or newer (0.8.0 starts, but redcode's `loc_*` tools need 0.10.0). On game 2.5, 0.10.0 reads everything but 262 of 3,041 quest world sectors, and 0.11.0 (WolvenKit 10 beta) reads them all; `mesh_items` (a mesh to its items) needs 0.11.0, and 0.12.0 for outfit sets; `cr2w_search` looks inside a mesh's material buffer from 0.12.0. On game 2.31, keep 0.10.0: 0.11.0 misreads 2.31's world sectors. Report the version `bridge_info` gives, and point this out only when the user works with world sectors, needs `mesh_items`, or is on 2.31 with 0.11.0 or newer.
 
@@ -175,7 +189,7 @@ A server can mark a tool so that Claude Code asks the user before every call of 
 
 ## Report
 
-End with this table, one row per server, then the next step the user should take first.
+End with this table, one row per server, then the next step the user should take first. When every local server is "not started" for the same Node.js reason (step 0), say that once above the table instead of seven times.
 
 | Server | State | Next step |
 |---|---|---|

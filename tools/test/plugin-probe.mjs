@@ -5,18 +5,20 @@
 //
 //   node tools/test/plugin-probe.mjs [--real] [--read] [--set option=value]... [--timeout <s>] [server]...
 //
-// SAFE BY DEFAULT: game_path, edgedeck_library and redbridge_exe point into a scratch folder (an
-// empty fake game folder, an empty library, no REDbridge), so no server reaches the real game folder
-// or mod library. An empty option would not do: the servers then find the real ones themselves
-// (Steam, the library's default folder, REDcode's settings). --real leaves every option empty, as a
-// user with nothing set has it: only with the owner's go, and never with --read.
+// SAFE BY DEFAULT: game_path, edgedeck_library and redbridge_exe point into a scratch folder: a fake
+// game folder that passes the servers' check (an empty bin/x64/Cyberpunk2077.exe), an empty library,
+// and an empty REDbridge.exe that cannot start. No server then reaches the real game folder, mod
+// library or REDbridge. An empty option, or a path that fails a check, would not do: the servers
+// then find the real ones themselves (Steam, the library's default folder, REDcode's settings).
+// --real leaves every option empty, as a user with nothing set has it: only with the owner's go,
+// and never with --read.
 //
-// Each server is stopped as an MCP client does it: stdin closed, then its process tree killed if it
-// is still there after 8 s. With no server named, every stdio server. Prints one line per server and
-// exits 0 only when every server answered tools/list (and the read, with --read), wrote nothing but
-// JSON to stdout and exited when asked.
-import { spawn, spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync } from 'node:fs';
+// Each server is stopped as the MCP SDK's client does it: stdin closed, 2 s, SIGTERM, 2 s, SIGKILL.
+// A server passes only if it exited by itself when stdin closed and left no process running (the
+// processes under the launcher are noted after initialize). With no server named, every stdio
+// server. Prints one line per server; exits 0 only when every server passed.
+import { execFileSync, spawn } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -55,17 +57,41 @@ if (real && read) {
   process.exit(2);
 }
 if (!real) {
+  // The fake game folder must pass the servers' own check (bin/x64/Cyberpunk2077.exe), and the
+  // REDbridge path must exist: a path that fails a check makes a server fall back to finding the
+  // real game or REDbridge itself (the review of 2026-12-21). Both files are empty, so nothing runs.
   const scratch = join(tmpdir(), 'edgechat-probe');
-  const defaults = {
-    game_path: join(scratch, 'fake-game'),
-    edgedeck_library: join(scratch, 'library'),
-    redbridge_exe: join(scratch, 'no-redbridge', 'REDbridge.exe'),
-  };
-  for (const [k, v] of Object.entries(defaults)) {
-    set[k] ??= v;
-    if (k !== 'redbridge_exe') mkdirSync(set[k], { recursive: true });
-  }
+  set.game_path ??= join(scratch, 'fake-game');
+  set.edgedeck_library ??= join(scratch, 'library');
+  set.redbridge_exe ??= join(scratch, 'no-redbridge', 'REDbridge.exe');
+  mkdirSync(join(set.game_path, 'bin', 'x64'), { recursive: true });
+  const exe = join(set.game_path, 'bin', 'x64', 'Cyberpunk2077.exe');
+  if (!existsSync(exe)) writeFileSync(exe, '');
+  mkdirSync(set.edgedeck_library, { recursive: true });
+  mkdirSync(dirname(set.redbridge_exe), { recursive: true });
+  if (!existsSync(set.redbridge_exe)) writeFileSync(set.redbridge_exe, '');
+  console.log(`scratch paths: game ${set.game_path}, library ${set.edgedeck_library}, REDbridge ${set.redbridge_exe}`);
 }
+
+// The processes under a pid, from the process table (to check later that none is left).
+function descendants(rootPid) {
+  const rows = process.platform === 'win32'
+    ? execFileSync('powershell', ['-NoProfile', '-Command', 'Get-CimInstance Win32_Process | ForEach-Object { "$($_.ProcessId) $($_.ParentProcessId)" }'], { encoding: 'utf8' })
+    : execFileSync('ps', ['-A', '-o', 'pid=,ppid='], { encoding: 'utf8' });
+  const table = rows.trim().split(/\r?\n/).map((l) => l.trim().split(/\s+/).map(Number));
+  const out = [];
+  const walk = (pid) => table.filter(([, ppid]) => ppid === pid).forEach(([p]) => { out.push(p); walk(p); });
+  walk(rootPid);
+  return out;
+}
+const alive = (pid) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+};
 
 const fill = (s) =>
   s.replace(/\$\{CLAUDE_PLUGIN_ROOT\}/g, root).replace(/\$\{user_config\.([a-z_]+)\}/g, (_, k) => set[k] ?? '');
@@ -83,29 +109,36 @@ function probe(name, entry) {
     let notJson = 0;
     let finished = false;
     let exited = false;
-    const killTree = () => {
-      if (exited || !child.pid) return;
-      if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
-      else child.kill('SIGKILL');
-    };
-    const finish = (verdict, detail) => {
+    let tree = [];
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const finish = async (verdict, detail) => {
       if (finished) return;
       finished = true;
       clearTimeout(timer);
       const seconds = ((Date.now() - started) / 1000).toFixed(1);
-      // Stop it as a client does: close stdin and wait; kill the tree only if it stays.
+      // Stop it as the MCP SDK's client does: close stdin, wait 2 s, SIGTERM, wait 2 s, SIGKILL.
+      // Then nothing that ran under the launcher may be left.
+      if (!tree.length && child.pid && !exited) tree = descendants(child.pid);
       const stopStarted = Date.now();
-      const report = (stopped) => {
-        clearTimeout(force);
-        done({ name, verdict: stopped === 'by itself' || verdict === 'fail' ? verdict : 'fail', detail: [detail, `stopped ${stopped} in ${((Date.now() - stopStarted) / 1000).toFixed(1)} s`].filter(Boolean).join('; '), seconds, tools, readResult, notJson, stderr: err.trim().split('\n').slice(-4).join(' | ') });
-      };
-      const force = setTimeout(() => {
-        killTree();
-        report('only when killed');
-      }, 8000);
-      if (exited) return report('by itself');
-      child.once('exit', () => report('by itself'));
+      let how = 'by itself';
       child.stdin.end();
+      for (let t = 0; t < 20 && !exited; t++) await sleep(100);
+      if (!exited) {
+        how = 'after SIGTERM';
+        child.kill('SIGTERM');
+        for (let t = 0; t < 20 && !exited; t++) await sleep(100);
+      }
+      if (!exited) {
+        how = 'only after SIGKILL';
+        child.kill('SIGKILL');
+        for (let t = 0; t < 20 && !exited; t++) await sleep(100);
+      }
+      await sleep(1500);
+      const left = tree.filter(alive);
+      const stopNote = `stopped ${how} in ${((Date.now() - stopStarted) / 1000).toFixed(1)} s${left.length ? `; LEFT RUNNING: ${left.join(', ')}` : ', nothing left'}`;
+      for (const pid of left) try { process.kill(pid, 'SIGKILL'); } catch {}
+      const bad = verdict === 'fail' || how !== 'by itself' || left.length > 0;
+      done({ name, verdict: bad ? 'fail' : 'pass', detail: [detail, stopNote].filter(Boolean).join('; '), seconds, tools, readResult, notJson, stderr: err.trim().split('\n').slice(-4).join(' | ') });
     };
     const timer = setTimeout(() => finish('fail', `no answer in ${timeout} s`), timeout * 1000);
     const send = (m) => child.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...m }) + '\n');
@@ -130,6 +163,7 @@ function probe(name, entry) {
           continue;
         }
         if (m.id === 1) {
+          tree = descendants(child.pid);
           send({ method: 'notifications/initialized' });
           send({ id: 2, method: 'tools/list', params: {} });
         } else if (m.id === 2) {

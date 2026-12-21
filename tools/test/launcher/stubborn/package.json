@@ -1,0 +1,6 @@
+{
+  "name": "stubborn-server",
+  "version": "1.0.0",
+  "private": true,
+  "bin": { "stubborn-server": "bin/server.js" }
+}

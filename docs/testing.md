@@ -17,6 +17,7 @@ Last updated 2026-11-25.
 | [redcode server](#redcode-server) | By hand, over stdio | P1 | 2026-10-27 | Pass (0.4.0, no wrapper); `mesh_items` misses outfit sets |
 | [edgedeck server through the wrapper](#edgedeck-server-through-the-wrapper) | By hand, over stdio | P1 | 2026-11-02 | Pass (0.30.0) |
 | [edgemat server](#edgemat-server) | By hand, over stdio | P1 | 2026-10-23 | Pass |
+| [The launcher](#the-launcher) | By script, Windows and WSL Linux, scratch paths | #9 | 2026-12-21 | Pass on the branch `linux`: 7 servers on Windows, 6 under Linux, stopped with nothing left; not yet in Claude Code or on the owner's Linux laptop |
 | [edgemap server](#edgemap-server) | By hand, over stdio | P5 | 2026-12-13 | Pass (0.2.0): every option empty; `map_icon` sends the icon as a picture |
 | [edgemap in a session](#edgemap-in-a-session) | By hand, in a session | P5 | | Not run |
 | [0.2.0 servers, every option empty](#020-servers-every-option-empty) | By hand, over stdio | P5 | 2026-11-25 | Pass: all six stdio servers start and answer a read; `mesh_items` finds outfit sets, `cr2w_search` reads material buffers |
@@ -253,6 +254,15 @@ Run 2026-11-25 by the owner on the dev PC: game 2.5, REDnode 0.73.1, REDagent 0.
 
 Speaks MCP to the server directly and calls `edgedeck_list`, which only reads. Needs Node.js 20 or newer. With options set, it makes an empty library in the folder it is given, so give it a scratch folder.
 
+**From the launcher on** (branch `linux`, EDGEchat#9) the wrapper is gone: run [the launcher](#the-launcher)'s probe for edgedeck instead, which passes `EDGEDECK_LIBRARY` and `EDGEDECK_GAME` as `--library` and `--game` and leaves out an empty one. By default it gives a scratch library and a scratch fake game folder, never the real ones:
+
+```bash
+node tools/test/plugin-probe.mjs edgedeck
+node tools/test/plugin-probe.mjs --set "edgedeck_library=<scratch>\deck lib (x86) & co" edgedeck
+```
+
+Until the launcher, with the wrapper (never with the real game folder while a hold is on it):
+
 ```bash
 node tools/test/mcp-probe.cjs --empty EDGEDECK_LIBRARY --empty EDGEDECK_GAME "scripts\edgedeck-mcp.cmd" edgedeck_list
 EDGEDECK_LIBRARY='<scratch>\deck lib (x86)' EDGEDECK_GAME='<game folder>' node tools/test/mcp-probe.cjs "scripts\edgedeck-mcp.cmd" edgedeck_list
@@ -290,6 +300,35 @@ First run 2026-10-23 with edgemat-mcp 0.3.1: **pass.**
 |---|---|
 | `mat_library`, every option empty | The library's counts (17,734 setups on the dev PC), "matchesGame: not checked (the bridge is not running)", cache `%LOCALAPPDATA%\EDGEmat`; exit 0. Empty variables are taken as unset |
 | `mat_generate`, no key | "No image service key: set GEMINI_API_KEY or OPENAI_API_KEY ..."; exit 1, and no network call |
+
+### The launcher
+
+`scripts/run.cjs` starts every stdio server on Windows, Linux and macOS ([design](design.html#the-launcher), EDGEchat#9; branch `linux`, not on `main` yet). Three scripts check it. **Scratch paths only**: never a server pointed at the real game folder or mod library (the probe's default), and never with `--real` without the owner's go.
+
+```bash
+node tools/test/plugin-probe.mjs                       # every stdio server: initialize, tools/list, stopped as the client stops it
+node tools/test/launcher/stubborn-test.mjs sdk         # a fake server that ignores stdin closing and SIGTERM and starts a child; also sigterm, close; --node18 under WSL
+EDGEMAP_GAME_PATH=<fake game> REDBRIDGE_EXE=<fake REDbridge> node tools/test/launcher/hardkill-test.mjs scripts/run.cjs @edgemodders/edgemap-mcp@0.2.0   # Windows: the launcher killed with stdin left open
+```
+
+`plugin-probe.mjs` makes the scratch paths itself (`%TEMP%\edgechat-probe`): a fake game folder with an empty `bin\x64\Cyberpunk2077.exe`, so the servers accept it and do not go looking for the real one; an empty library; an empty `REDbridge.exe` that cannot start. It stops each server as the MCP SDK's client does (stdin closed, 2 s, SIGTERM, 2 s, SIGKILL), and passes a server only if it exited by itself when stdin closed and left no process. `stubborn-test.mjs` runs a copy of the launcher (in the same scratch folder) that starts the fake server's program in `tools/test/launcher/stubborn` directly, so only the start and stop are tested. Give `hardkill-test.mjs` the fake paths the probe made.
+
+First run 2026-12-21 on the dev PC (Windows 11, Node 24.11.1, nvm4w) and WSL Ubuntu 24.04 (Node 18.19.1, so a scratch copy with the floor lowered to 18; the real file refuses 18):
+
+| Run | Seen |
+|---|---|
+| `plugin-probe.mjs`, Windows, scratch paths | **Pass**: all 7 (redcode 62 tools, edgedeck 16, edgemat 16, edgefab 12, edgehack 8, edgequest 10, edgemap 8), each stopped by itself when stdin closed, nothing left; no process of the probe running afterwards. Each program's place remembered in `%LOCALAPPDATA%\EDGEchat\run` |
+| The real launcher on Node 18 (WSL) | Refused: "Node.js 20 or newer is needed; this is v18.19.1 at /usr/bin/node ..."; exit 1 |
+| WSL: the six servers whose npm install works on Node 18 (redcode, edgemat, edgefab, edgehack, edgequest, edgemap), fake game folder and REDbridge | **Pass**: each answered initialize and tools/list with only JSON on stdout, exited 0 when stdin closed, nothing left. edgedeck's install fails on Node 18 (it asks for 20), so it is not checked under Linux yet |
+| WSL's PATH `npx` | The retired standalone npx package (`/usr/local/bin/npx`), which knows no `-y`: the first launcher used it and failed. The launcher now takes npm's own (`/usr/share/nodejs/npm/bin/npx-cli.js`) |
+| Stubborn fake server, Windows: close, then the client's SIGTERM 2 s later (`sdk`) | **Pass**, 4 of 4: server and grandchild gone (Node's job object) |
+| Stubborn, Windows: SIGTERM | **Pass** |
+| Stubborn, Linux: `sdk`, SIGTERM | **Pass**: the process group is stopped |
+| Stubborn, Windows and Linux: stdin closed and the launcher never stopped (`close`) | Left running, by design: the launcher does not cut a server short; the client's own stop does |
+| Launcher killed with stdin left open, edgemap and edgedeck, scratch paths | **Pass**: the tree under the launcher is the server alone (one `node.exe`), gone with it. Also with the first launcher (`node`, `cmd`, `node`), since the servers see stdin close |
+| The first launcher (npx and cmd kept in between, `taskkill /T` at shutdown) | Replaced after the review: under a client that kills within 2 s a stubborn server stayed on Windows (`taskkill` needs about 3 s); see the design |
+
+Not run yet: Claude Code itself starting the servers through the launcher (a session from the branch's checkout, `/edge:setup`); edgedeck under Linux; macOS; the owner's Pop!_OS laptop (EDGEkit#11), which is the real Linux test.
 
 ### edgemap server
 
