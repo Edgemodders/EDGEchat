@@ -303,15 +303,14 @@ First run 2026-10-23 with edgemat-mcp 0.3.1: **pass.**
 
 ### The launcher
 
-`scripts/run.cjs` starts every stdio server on Windows, Linux and macOS ([design](design.html#the-launcher), EDGEchat#9; branch `linux`, not on `main` yet). Three scripts check it. **Scratch paths only**: never a server pointed at the real game folder or mod library (the probe's default), and never with `--real` without the owner's go.
+`scripts/run.cjs` starts every stdio server on Windows, Linux and macOS ([design](design.html#the-launcher), EDGEchat#9; branch `linux`, not on `main` yet). Two scripts check it. **Scratch paths only**: never a server pointed at the real game folder or mod library (the probe's default), and never with `--real` without the owner's go.
 
 ```bash
-node tools/test/plugin-probe.mjs                       # every stdio server: initialize, tools/list, stopped as the client stops it
-node tools/test/launcher/stubborn-test.mjs sdk         # a fake server that ignores stdin closing and SIGTERM and starts a child; also sigterm, close; --node18 under WSL
-EDGEMAP_GAME_PATH=<fake game> REDBRIDGE_EXE=<fake REDbridge> node tools/test/launcher/hardkill-test.mjs scripts/run.cjs @edgemodders/edgemap-mcp@0.2.0   # Windows: the launcher killed with stdin left open
+node tools/test/plugin-probe.mjs                  # every stdio server: initialize, tools/list, stopped as the client stops it
+node tools/test/launcher/stubborn-test.mjs sdk    # a fake server that ignores stdin closing and SIGTERM and starts a child; also sigterm, close; --node18 under WSL
 ```
 
-`plugin-probe.mjs` makes the scratch paths itself (`%TEMP%\edgechat-probe`): a fake game folder with an empty `bin\x64\Cyberpunk2077.exe`, so the servers accept it and do not go looking for the real one; an empty library; an empty `REDbridge.exe` that cannot start. It stops each server as the MCP SDK's client does (stdin closed, 2 s, SIGTERM, 2 s, SIGKILL), and passes a server only if it exited by itself when stdin closed and left no process. `stubborn-test.mjs` runs a copy of the launcher (in the same scratch folder) that starts the fake server's program in `tools/test/launcher/stubborn` directly, so only the start and stop are tested. Give `hardkill-test.mjs` the fake paths the probe made.
+`plugin-probe.mjs` makes the scratch paths itself (`%TEMP%\edgechat-probe`): a fake game folder with an empty `bin\x64\Cyberpunk2077.exe`, so the servers accept it and do not go looking for the real one; an empty library; an empty `REDbridge.exe` that cannot start. It refuses an empty `--set` for those three. It stops each server as the MCP SDK's client does (stdin closed, 2 s, SIGTERM, 2 s, SIGKILL), and passes a server only if it exited by itself when stdin closed and left no process: the processes under the launcher are noted after initialize and again just before the stop, counting only those started after the probe began (Windows keeps a dead parent's id and reuses ids). `stubborn-test.mjs` runs a copy of the launcher (in the same scratch folder) that starts the fake server's program in `tools/test/launcher/stubborn` directly, so only the start and stop are tested. Its `sigterm` mode is the hard stop: Node closes the launcher's stdin when the launcher ends, which the fake server ignores, so only the launcher's own stop (the job object, the process group) clears it.
 
 First run 2026-12-21 on the dev PC (Windows 11, Node 24.11.1, nvm4w) and WSL Ubuntu 24.04 (Node 18.19.1, so a scratch copy with the floor lowered to 18; the real file refuses 18):
 
@@ -321,12 +320,18 @@ First run 2026-12-21 on the dev PC (Windows 11, Node 24.11.1, nvm4w) and WSL Ubu
 | The real launcher on Node 18 (WSL) | Refused: "Node.js 20 or newer is needed; this is v18.19.1 at /usr/bin/node ..."; exit 1 |
 | WSL: the six servers whose npm install works on Node 18 (redcode, edgemat, edgefab, edgehack, edgequest, edgemap), fake game folder and REDbridge | **Pass**: each answered initialize and tools/list with only JSON on stdout, exited 0 when stdin closed, nothing left. edgedeck's install fails on Node 18 (it asks for 20), so it is not checked under Linux yet |
 | WSL's PATH `npx` | The retired standalone npx package (`/usr/local/bin/npx`), which knows no `-y`: the first launcher used it and failed. The launcher now takes npm's own (`/usr/share/nodejs/npm/bin/npx-cli.js`) |
-| Stubborn fake server, Windows: close, then the client's SIGTERM 2 s later (`sdk`) | **Pass**, 4 of 4: server and grandchild gone (Node's job object) |
-| Stubborn, Windows: SIGTERM | **Pass** |
-| Stubborn, Linux: `sdk`, SIGTERM | **Pass**: the process group is stopped |
+| Stubborn fake server, Windows: close, then the client's SIGTERM 2 s later (`sdk`) | **Pass**, 4 of 4, then again with the SIGKILL 2 s after: server and grandchild gone (Node's job object) |
+| Stubborn, Windows: SIGTERM (TerminateProcess) | **Pass**: the hard stop, cleared by the job object alone |
+| Stubborn, Linux: `sdk` (with the SIGKILL), SIGTERM | **Pass**: the process group is stopped |
 | Stubborn, Windows and Linux: stdin closed and the launcher never stopped (`close`) | Left running, by design: the launcher does not cut a server short; the client's own stop does |
-| Launcher killed with stdin left open, edgemap and edgedeck, scratch paths | **Pass**: the tree under the launcher is the server alone (one `node.exe`), gone with it. Also with the first launcher (`node`, `cmd`, `node`), since the servers see stdin close |
-| The first launcher (npx and cmd kept in between, `taskkill /T` at shutdown) | Replaced after the review: under a client that kills within 2 s a stubborn server stayed on Windows (`taskkill` needs about 3 s); see the design |
+| Real servers, Windows: the tree under the launcher | The server alone (one `node.exe`); under the first launcher it was `node` (npx), `cmd`, `node` |
+| A scratch project holding its own fake copy of edgemap-mcp 0.2.0 (the pinned version; its program exits with "LOCAL COPY RAN"), cache cleared, the probe run from that folder | Plain `npx` from that folder installs nothing and offers only the project's `node_modules/.bin`. The launcher: **pass**, the published edgemap answered (8 tools), and the cache names the folder in npx's cache (`_npx\3f3d6501a3f6c38b`) |
+| A planted cache entry pointing at that fake copy | **Pass**: rejected (not in `_npx`), resolved again to npx's cache, the entry rewritten |
+| WSL, the second launcher with edgemap, cache cleared | **Pass**: 8 tools, exit 0, cache entry in `~/.npm/_npx`, `npx-home/package.json` made, nothing left |
+| `plugin-probe.mjs --set game_path=` | Refused: "would let the servers find the real one" |
+| The first launcher (npx and cmd kept in between, `taskkill /T` at shutdown) | Replaced after the first review: under a client that kills within 2 s a stubborn server stayed on Windows (`taskkill` needs about 3 s); see the design |
+
+The second review's test findings are fixed as above: the probe's tree check counts only processes started after it began and looks again before the stop; the `sdk` mode sends the final SIGKILL; a hard-kill test with a real server was dropped, since Node closes the launcher's stdin when the launcher ends, so the server's own exit and not the launcher's stop cleared it (the stubborn `sigterm` run is the hard-stop test).
 
 Not run yet: Claude Code itself starting the servers through the launcher (a session from the branch's checkout, `/edge:setup`); edgedeck under Linux; macOS; the owner's Pop!_OS laptop (EDGEkit#11), which is the real Linux test.
 

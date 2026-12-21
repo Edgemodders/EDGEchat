@@ -61,6 +61,12 @@ if (!real) {
   // REDbridge path must exist: a path that fails a check makes a server fall back to finding the
   // real game or REDbridge itself (the review of 2026-12-21). Both files are empty, so nothing runs.
   const scratch = join(tmpdir(), 'edgechat-probe');
+  for (const k of ['game_path', 'edgedeck_library', 'redbridge_exe']) {
+    if (set[k] === '') {
+      console.error(`--set ${k}= (empty) would let the servers find the real one: give a scratch path, or leave it out`);
+      process.exit(2);
+    }
+  }
   set.game_path ??= join(scratch, 'fake-game');
   set.edgedeck_library ??= join(scratch, 'library');
   set.redbridge_exe ??= join(scratch, 'no-redbridge', 'REDbridge.exe');
@@ -73,14 +79,19 @@ if (!real) {
   console.log(`scratch paths: game ${set.game_path}, library ${set.edgedeck_library}, REDbridge ${set.redbridge_exe}`);
 }
 
-// The processes under a pid, from the process table (to check later that none is left).
-function descendants(rootPid) {
+// The processes under a pid, from the process table (to check later that none is left). Only those
+// started after `since` (ms) count: Windows keeps a dead parent's id in ParentProcessId and reuses
+// ids, so an older, unrelated program can look like a child.
+function descendants(rootPid, since) {
+  const now = Date.now();
   const rows = process.platform === 'win32'
-    ? execFileSync('powershell', ['-NoProfile', '-Command', 'Get-CimInstance Win32_Process | ForEach-Object { "$($_.ProcessId) $($_.ParentProcessId)" }'], { encoding: 'utf8' })
-    : execFileSync('ps', ['-A', '-o', 'pid=,ppid='], { encoding: 'utf8' });
-  const table = rows.trim().split(/\r?\n/).map((l) => l.trim().split(/\s+/).map(Number));
+    ? execFileSync('powershell', ['-NoProfile', '-Command', 'Get-CimInstance Win32_Process | ForEach-Object { "$($_.ProcessId) $($_.ParentProcessId) $([long](($_.CreationDate.ToUniversalTime() - [datetime]\'1970-01-01\').TotalMilliseconds))" }'], { encoding: 'utf8' })
+    : execFileSync('ps', ['-A', '-o', 'pid=,ppid=,etimes='], { encoding: 'utf8' });
+  const table = rows.trim().split(/\r?\n/).map((l) => l.trim().split(/\s+/).map(Number))
+    .map(([pid, ppid, t]) => ({ pid, ppid, started: process.platform === 'win32' ? t : now - t * 1000 }))
+    .filter((p) => p.started >= since - 2000); // ps counts whole seconds
   const out = [];
-  const walk = (pid) => table.filter(([, ppid]) => ppid === pid).forEach(([p]) => { out.push(p); walk(p); });
+  const walk = (pid) => table.filter((p) => p.ppid === pid).forEach((p) => { out.push(p.pid); walk(p.pid); });
   walk(rootPid);
   return out;
 }
@@ -118,7 +129,8 @@ function probe(name, entry) {
       const seconds = ((Date.now() - started) / 1000).toFixed(1);
       // Stop it as the MCP SDK's client does: close stdin, wait 2 s, SIGTERM, wait 2 s, SIGKILL.
       // Then nothing that ran under the launcher may be left.
-      if (!tree.length && child.pid && !exited) tree = descendants(child.pid);
+      // A second look just before the stop, for anything the server started since initialize.
+      if (child.pid && !exited) tree = [...new Set([...tree, ...descendants(child.pid, started)])];
       const stopStarted = Date.now();
       let how = 'by itself';
       child.stdin.end();
@@ -163,7 +175,7 @@ function probe(name, entry) {
           continue;
         }
         if (m.id === 1) {
-          tree = descendants(child.pid);
+          tree = descendants(child.pid, started);
           send({ method: 'notifications/initialized' });
           send({ id: 2, method: 'tools/list', params: {} });
         } else if (m.id === 2) {

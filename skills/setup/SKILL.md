@@ -34,6 +34,7 @@ Every server but `rednode` starts as `node <plugin>/scripts/run.cjs <package>`, 
 | `node` is not found, or `/mcp` says the command was not found | Node.js is not installed, or not on the PATH Claude Code was started with | Install Node.js 20 or newer (Windows: the installer from nodejs.org; Linux: the distribution's `nodejs` and `npm` packages if they are 20 or newer, else nodejs.org or nvm; macOS: nodejs.org or Homebrew), then restart Claude Code (in VS Code, **Developer: Reload Window**) |
 | `EDGEchat run: Node.js 20 or newer is needed; this is v18...` | An older Node.js comes first on the PATH | Install 20 or newer, or with nvm `nvm install 20` and `nvm alias default 20`, then restart Claude Code |
 | `EDGEchat run: npm was not found beside Node.js ...` | Node.js without npm (some Linux packages split them) | Install npm too (Debian, Ubuntu, Pop!_OS: `sudo apt install npm`), then restart |
+| `EDGEchat run: npx could not install ...` | The first download failed: no network, a proxy, or the npm registry | Check the connection (and npm's proxy settings, if the user has a proxy), then reconnect from `/mcp` |
 | `EDGEchat run: could not find ...'s program in npx's cache; starting it through npx` | npx's cache is unusual; the server still starts | Nothing, unless the server then fails: report it |
 | Node 20 or newer, and still no tools | The first start downloads each package and can take a minute | Wait, then reconnect from `/mcp` |
 

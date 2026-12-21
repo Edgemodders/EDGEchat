@@ -86,17 +86,25 @@ var cacheDir = process.platform === 'win32'
   : path.join(process.env.XDG_CACHE_HOME || path.join(os.homedir(), '.cache'), 'edgechat', 'run');
 var cacheFile = path.join(cacheDir, pkg.replace(/[^A-Za-z0-9.@-]+/g, '_') + '.json');
 
+// The published package in npx's own cache (`.../_npx/<hash>/node_modules/<name>`), with the right
+// name and version: never a project's own copy (a workspace build or a dependency), which npx would
+// otherwise use when it runs in that project's folder.
+function isPublishedCopy(dir) {
+  if (!/[\\/]_npx[\\/][^\\/]+[\\/]node_modules[\\/]/.test(dir)) return false;
+  try {
+    var json = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
+    return json.name === pkgName && (!pkgVersion || json.version === pkgVersion);
+  } catch (e) {
+    return false;
+  }
+}
+
 function packageDirFromPath(searchPath) {
   var parts = searchPath.split(path.delimiter);
   for (var p = 0; p < parts.length; p++) {
     if (!/node_modules[\\/]\.bin[\\/]?$/.test(parts[p])) continue;
     var dir = path.join.apply(path, [parts[p], '..'].concat(pkgName.split('/')));
-    try {
-      var json = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
-      if (json.name === pkgName && (!pkgVersion || json.version === pkgVersion)) return dir;
-    } catch (e) {
-      // not here
-    }
+    if (isPublishedCopy(dir)) return dir;
   }
   return null;
 }
@@ -113,26 +121,48 @@ function binOf(dir) {
   return /\.(c|m)?js$/.test(file) && fs.existsSync(file) ? file : null;
 }
 
+var installFailed = false;
+
 function resolveServer(npxCli) {
   try {
     var cached = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
-    if (cached.pkg === pkg && fs.existsSync(cached.bin)) return cached.bin;
+    // Checked again each time: the package must still be the published one, at this version.
+    if (cached.pkg === pkg && cached.dir && isPublishedCopy(cached.dir)) {
+      var known = binOf(cached.dir);
+      if (known) return known;
+    }
   } catch (e) {
     // not remembered yet
   }
+  // npx runs in a folder of its own (an empty package.json stops npm looking further up), so a
+  // project's own copy of the server is never found; it installs the published package.
+  var home = path.join(cacheDir, 'npx-home');
+  try {
+    fs.mkdirSync(home, { recursive: true });
+    if (!fs.existsSync(path.join(home, 'package.json'))) fs.writeFileSync(path.join(home, 'package.json'), '{ "name": "edgechat-run", "private": true }\n');
+  } catch (e) {
+    home = os.tmpdir();
+  }
   var r = childProcess.spawnSync(process.execPath, [npxCli, '-y', '-p', pkg, '-c', 'node -p process.env.PATH'], {
+    cwd: home,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'inherit'], // npx's own output stays off the MCP channel
     windowsHide: true,
+    // On Windows, outside this script's job object: a client that stops the launcher during the
+    // first download does not cut npm's install short (as under the old `cmd /c npx`).
+    detached: process.platform === 'win32',
   });
-  if (r.status !== 0 || !r.stdout) return null;
+  if (r.status !== 0 || !r.stdout) {
+    installFailed = true;
+    return null;
+  }
   var dir = packageDirFromPath(r.stdout.trim());
   var file = dir && binOf(dir);
   if (!file) return null;
   if (pkgVersion) {
     try {
       fs.mkdirSync(cacheDir, { recursive: true });
-      fs.writeFileSync(cacheFile, JSON.stringify({ pkg: pkg, bin: file }) + '\n');
+      fs.writeFileSync(cacheFile, JSON.stringify({ pkg: pkg, dir: dir }) + '\n');
     } catch (e) {
       // only a cache
     }
@@ -153,7 +183,9 @@ if (server) {
 } else {
   // Could not find the program: let npx run it (it stays in between, so on Windows a hard stop of
   // this script may leave the server running until it sees stdin close).
-  say('could not find ' + pkg + "'s program in npx's cache; starting it through npx");
+  say(installFailed
+    ? 'npx could not install ' + pkg + " (see npm's lines above: often no network, a proxy, or the registry); trying once more through npx"
+    : 'could not find ' + pkg + "'s program in npx's cache; starting it through npx");
   args = [npxCli, '-y', pkg].concat(serverArgs.length ? ['--'].concat(serverArgs) : []);
 }
 

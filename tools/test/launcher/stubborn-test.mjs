@@ -4,8 +4,10 @@
 //   node tools/test/launcher/stubborn-test.mjs <close|sdk|sigterm> [--node18]
 //
 //   close    the client closes stdin and never stops the launcher: the server stays, by design
-//   sdk      as the MCP SDK's client: stdin closed, 2 s, SIGTERM (TerminateProcess on Windows)
-//   sigterm  SIGTERM to the launcher with stdin left open
+//   sdk      as the MCP SDK's client: stdin closed, 2 s, SIGTERM (TerminateProcess on Windows), 2 s, SIGKILL
+//   sigterm  SIGTERM to the launcher (TerminateProcess on Windows) without closing stdin first: the
+//            fake server ignores the stdin close Node does when the launcher ends, so only the
+//            launcher's own stop (the job object on Windows, the process group on POSIX) clears it
 //   --node18 lower the launcher's Node floor to 18 in the test copy (WSL's distro Node)
 //
 // It runs a copy of the launcher, written next to this file's scratch folder, that starts the fake
@@ -65,9 +67,12 @@ child.on('exit', (code, signal) => (launcherExit = `${code ?? signal}`));
 const t0 = Date.now();
 if (how === 'close') child.stdin.end();
 else if (how === 'sdk') {
+  // As the MCP SDK's client: stdin closed, 2 s, SIGTERM, 2 s, SIGKILL.
   child.stdin.end();
   await sleep(2000);
   if (launcherExit === null) child.kill('SIGTERM');
+  await sleep(2000);
+  if (launcherExit === null) child.kill('SIGKILL');
 } else child.kill('SIGTERM');
 for (let i = 0; i < 40 && launcherExit === null; i++) await sleep(250);
 for (let i = 0; i < 40 && (alive(server) || alive(grandchild)); i++) await sleep(250);
