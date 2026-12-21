@@ -54,24 +54,24 @@
       "url": "http://127.0.0.1:41820/mcp"
     },
     "redcode": {
-      "command": "cmd",
-      "args": ["/c", "npx", "-y", "@edgemodders/redcode-mcp@0.7.0"],
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/run.mjs", "@edgemodders/redcode-mcp@0.7.0"],
       "env": {
         "REDCODE_GAME_PATH": "${user_config.game_path}",
         "REDBRIDGE_EXE": "${user_config.redbridge_exe}"
       }
     },
     "edgedeck": {
-      "command": "cmd",
-      "args": ["/c", "${CLAUDE_PLUGIN_ROOT}/scripts/edgedeck-mcp.cmd"],
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/run.mjs", "@edgemodders/edgedeck-mcp@0.36.0", "EDGEDECK_LIBRARY:--library", "EDGEDECK_GAME:--game"],
       "env": {
         "EDGEDECK_LIBRARY": "${user_config.edgedeck_library}",
         "EDGEDECK_GAME": "${user_config.game_path}"
       }
     },
     "edgemat": {
-      "command": "cmd",
-      "args": ["/c", "npx", "-y", "@edgemodders/edgemat-mcp@0.3.4"],
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/run.mjs", "@edgemodders/edgemat-mcp@0.3.4"],
       "env": {
         "EDGEMAT_GAME_PATH": "${user_config.game_path}",
         "REDBRIDGE_EXE": "${user_config.redbridge_exe}",
@@ -81,8 +81,8 @@
       }
     },
     "edgefab": {
-      "command": "cmd",
-      "args": ["/c", "npx", "-y", "@edgemodders/edgefab-mcp@0.2.1"],
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/run.mjs", "@edgemodders/edgefab-mcp@0.2.1"],
       "env": {
         "EDGEFAB_REDBRIDGE": "${user_config.redbridge_exe}",
         "OPENAI_API_KEY": "${user_config.openai_api_key}",
@@ -90,24 +90,24 @@
       }
     },
     "edgehack": {
-      "command": "cmd",
-      "args": ["/c", "npx", "-y", "@edgemodders/edgehack-mcp@0.1.3"],
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/run.mjs", "@edgemodders/edgehack-mcp@0.1.3"],
       "env": {
         "EDGEHACK_GAME_PATH": "${user_config.game_path}",
         "REDBRIDGE_EXE": "${user_config.redbridge_exe}"
       }
     },
     "edgequest": {
-      "command": "cmd",
-      "args": ["/c", "npx", "-y", "@edgemodders/edgequest-mcp@0.1.1"],
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/run.mjs", "@edgemodders/edgequest-mcp@0.1.1"],
       "env": {
         "EDGEQUEST_GAME_PATH": "${user_config.game_path}",
         "REDBRIDGE_EXE": "${user_config.redbridge_exe}"
       }
     },
     "edgemap": {
-      "command": "cmd",
-      "args": ["/c", "npx", "-y", "@edgemodders/edgemap-mcp@0.2.0"],
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/run.mjs", "@edgemodders/edgemap-mcp@0.2.0"],
       "env": {
         "EDGEMAP_GAME_PATH": "${user_config.game_path}",
         "REDBRIDGE_EXE": "${user_config.redbridge_exe}"
