@@ -18,6 +18,7 @@ Last updated 2026-11-25.
 | [edgedeck server through the wrapper](#edgedeck-server-through-the-wrapper) | By hand, over stdio | P1 | 2026-11-02 | Pass (0.30.0) |
 | [edgemat server](#edgemat-server) | By hand, over stdio | P1 | 2026-10-23 | Pass |
 | [edgemap server](#edgemap-server) | By hand, over stdio | P5 | 2026-12-13 | Pass (0.2.0): every option empty; `map_icon` sends the icon as a picture |
+| [Newer server versions](#newer-server-versions) | By script, over stdio, fake paths | after 0.2.6 | 2026-12-24 | redcode-mcp 0.10.0 asks before `game_start` and `game_stop`; edgedeck 0.37.0, edgemat 0.5.0, edgehack 0.1.5 ask as before |
 | [edgemap in a session](#edgemap-in-a-session) | By hand, in a session | P5 | | Not run |
 | [0.2.0 servers, every option empty](#020-servers-every-option-empty) | By hand, over stdio | P5 | 2026-11-25 | Pass: all six stdio servers start and answer a read; `mesh_items` finds outfit sets, `cr2w_search` reads material buffers |
 | [0.2.0 in a session](#020-in-a-session) | By hand, in a session | P5 | 2026-11-25 | Pass: all seven steps (step 7 with plugin 0.2.1: `fab_add` finds REDbridge through the plugin's `redbridge_exe` alone) |
@@ -313,6 +314,22 @@ First run 2026-12-13 with edgemap-mcp 0.2.0 (EDGEmap's first release, the same d
 Then the plugin at 0.2.6 from the checkout in a scratch config with Claude Code 2.1.332 ([install from the checkout](#install-from-the-checkout)): `details` lists eight servers, `edgemap` last, always-on cost about 739 tokens; `claude mcp list` connects `plugin:edge:edgemap` (`cmd /c npx -y @edgemodders/edgemap-mcp@0.2.0`) and the other stdio servers (`rednode` refused, game closed).
 
 Not run: `map_bake`, which needs the game, REDbridge and a WolvenKit project, and writes into it. Not checked: which folder the server gets in Claude Code (its first root, else the folder it runs in); the [edgemap in a session](#edgemap-in-a-session) test does.
+
+### Newer server versions
+
+Before a pin is raised: start the newer version with fake paths only (a fake game folder with an empty `bin\x64\Cyberpunk2077.exe`, an empty library, an empty `REDbridge.exe`), list its tools, and check which carry `anthropic/requiresUserInteraction`. Never with the real game folder or library.
+
+Run 2026-12-24 by script from the EDGEchat session, through the branch `linux`'s launcher, the game closed. The pins stay as they are until 0.2.6 is out, so its tests stay valid; these go into the version after it.
+
+| Server | Plugin pins | Newest on npm | Seen |
+|---|---|---|---|
+| redcode-mcp | 0.7.0 | 0.10.0 | 72 tools; `game_start` and `game_stop` ask (REDcode#44 is in a release now), nothing else; every tool annotated |
+| edgedeck-mcp | 0.36.0 | 0.37.0 | 16 tools; `edgedeck_deploy`, `edgedeck_undo`, `edgedeck_remove` ask; six tools without annotations (`add`, `install_project`, `move`, `rename`, `loadout`, `vortex`: they change only the library), which matters for Codex (EDGEdeck#20 is about the library path, not this) |
+| edgemat-mcp | 0.3.4 | 0.5.0 | 19 tools (new: `mat_layer_part`, `mat_compose`, `mat_mesh_decal` and others); none asks, as before (they write into a WolvenKit project, never the game); every tool annotated |
+| edgehack-mcp | 0.1.3 | 0.1.5 | 8 tools; new, edit, script, pack and try ask, as before |
+| edgefab-mcp, edgequest-mcp, edgemap-mcp | 0.2.1, 0.1.1, 0.2.0 | the same | No newer version |
+
+Each answered with only JSON on stdout and exited when stdin closed; nothing was left running. Not checked yet: a read from each newer version, and what changed in their tools' descriptions (the skills name some tools).
 
 ### edgemap in a session
 
