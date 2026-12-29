@@ -1,6 +1,6 @@
 {
   "name": "edge",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "EDGEchat: Cyberpunk 2077 modding with the EDGE tools: modding knowledge as skills, the REDnode, REDcode, EDGEdeck, EDGEmat, EDGEfab, EDGEhack, EDGEquest and EDGEmap MCP servers, and modding commands.",
   "author": { "name": "EDGEmodders", "url": "https://github.com/Edgemodders" },
   "homepage": "https://edgemodders.github.io/EDGEchat/",
@@ -55,7 +55,7 @@
     },
     "redcode": {
       "command": "cmd",
-      "args": ["/c", "npx", "-y", "@edgemodders/redcode-mcp@0.7.0"],
+      "args": ["/c", "npx", "-y", "@edgemodders/redcode-mcp@0.10.0"],
       "env": {
         "REDCODE_GAME_PATH": "${user_config.game_path}",
         "REDBRIDGE_EXE": "${user_config.redbridge_exe}"
@@ -71,7 +71,7 @@
     },
     "edgemat": {
       "command": "cmd",
-      "args": ["/c", "npx", "-y", "@edgemodders/edgemat-mcp@0.3.4"],
+      "args": ["/c", "npx", "-y", "@edgemodders/edgemat-mcp@0.5.0"],
       "env": {
         "EDGEMAT_GAME_PATH": "${user_config.game_path}",
         "REDBRIDGE_EXE": "${user_config.redbridge_exe}",
@@ -91,7 +91,7 @@
     },
     "edgehack": {
       "command": "cmd",
-      "args": ["/c", "npx", "-y", "@edgemodders/edgehack-mcp@0.1.3"],
+      "args": ["/c", "npx", "-y", "@edgemodders/edgehack-mcp@0.1.5"],
       "env": {
         "EDGEHACK_GAME_PATH": "${user_config.game_path}",
         "REDBRIDGE_EXE": "${user_config.redbridge_exe}"

@@ -18,7 +18,7 @@ Last updated 2026-11-25.
 | [edgedeck server through the wrapper](#edgedeck-server-through-the-wrapper) | By hand, over stdio | P1 | 2026-11-02 | Pass (0.30.0) |
 | [edgemat server](#edgemat-server) | By hand, over stdio | P1 | 2026-10-23 | Pass |
 | [edgemap server](#edgemap-server) | By hand, over stdio | P5 | 2026-12-13 | Pass (0.2.0): every option empty; `map_icon` sends the icon as a picture |
-| [Newer server versions](#newer-server-versions) | By script, over stdio, fake paths | after 0.2.6 | 2026-12-24 | redcode-mcp 0.10.0 asks before `game_start` and `game_stop`; edgedeck 0.37.0, edgemat 0.5.0, edgehack 0.1.5 ask as before |
+| [Newer server versions](#newer-server-versions) | By script, over stdio, fake paths | 0.2.7 | 2026-12-29 | Pass: redcode-mcp 0.10.0 (asks before game_start and game_stop), edgedeck 0.37.0, edgemat 0.5.0, edgehack 0.1.5; pins raised in 0.2.7 |
 | [edgemap in a session](#edgemap-in-a-session) | By hand, in a session | P5 | | Not run |
 | [0.2.0 servers, every option empty](#020-servers-every-option-empty) | By hand, over stdio | P5 | 2026-11-25 | Pass: all six stdio servers start and answer a read; `mesh_items` finds outfit sets, `cr2w_search` reads material buffers |
 | [0.2.0 in a session](#020-in-a-session) | By hand, in a session | P5 | 2026-11-25 | Pass: all seven steps (step 7 with plugin 0.2.1: `fab_add` finds REDbridge through the plugin's `redbridge_exe` alone) |
@@ -319,7 +319,7 @@ Not run: `map_bake`, which needs the game, REDbridge and a WolvenKit project, an
 
 Before a pin is raised: start the newer version with fake paths only (a fake game folder with an empty `bin\x64\Cyberpunk2077.exe`, an empty library, an empty `REDbridge.exe`), list its tools, and check which carry `anthropic/requiresUserInteraction`. Never with the real game folder or library.
 
-Run 2026-12-24 by script from the EDGEchat session, through the branch `linux`'s launcher, the game closed. The pins stay as they are until 0.2.6 is out, so its tests stay valid; these go into the version after it.
+Run 2026-12-24 by script from the EDGEchat session, through the branch `linux`'s launcher, the game closed. First planned for the version after 0.2.6; raised in 0.2.7 instead (2026-12-29), before 0.2.6 was released, since EDGEdeck asked for its REDmod fix to reach users and no hand test of 0.2.6 depends on these servers (EC6 tests edgemap; the evals start no server).
 
 | Server | Plugin pins | Newest on npm | Seen |
 |---|---|---|---|
@@ -329,7 +329,18 @@ Run 2026-12-24 by script from the EDGEchat session, through the branch `linux`'s
 | edgehack-mcp | 0.1.3 | 0.1.5 | 8 tools; new, edit, script, pack and try ask, as before |
 | edgefab-mcp, edgequest-mcp, edgemap-mcp | 0.2.1, 0.1.1, 0.2.0 | the same | No newer version |
 
-Each answered with only JSON on stdout and exited when stdin closed; nothing was left running. Not checked yet: a read from each newer version, and what changed in their tools' descriptions (the skills name some tools).
+Each answered with only JSON on stdout and exited when stdin closed; nothing was left running.
+
+Run again 2026-12-29 through `main`'s own launch (`cmd /c npx`, `scripts/edgedeck-mcp.cmd` at 0.37.0, `tools/test/mcp-probe.cjs`), fake paths only, before the pins were raised (plugin 0.2.7): **pass**.
+
+| Server | Read | Seen |
+|---|---|---|
+| edgedeck-mcp 0.37.0, through the wrapper | `edgedeck_list` | `no mods`, the scratch library and fake game named: the wrapper passes both flags |
+| edgemat-mcp 0.5.0 | `mat_library` | The library's counts (386 templates, 17,867 setups) |
+| redcode-mcp 0.10.0 | `game_status` | "spawn EFTYPE": it tried the fake (empty) REDbridge it was given and stopped there, no fallback to the real one |
+| edgehack-mcp 0.1.5 | `hack_effects` | The same: the fake REDbridge and fake game from its variables |
+
+Tools added since the old pins: redcode-mcp `game_status`, `game_start`, `game_stop`, `lipsync_write`, `sector_find`, `sector_entries`, `sector_build`, `sector_overlaps`, `world_things`, `world_index_status`; edgemat-mcp `mat_layer_part`, `mat_compose`, `mat_mesh_decal`; edgehack-mcp none; none removed. The skills name none of the new tools, and none they name is gone.
 
 ### edgemap in a session
 

@@ -165,6 +165,7 @@ A server can mark a tool so that Claude Code asks the user before every call of 
 | edgemat `mat_generate`, `mat_restyle` with patterns, `mat_reshape` step change | Send words or a picture to Google Gemini or OpenAI (and Tripo for a reshape's model), billed to the user's key | No. Say which service it will use, and that it costs, before the first call |
 | edgefab `fab_picture` | Draws the object with OpenAI's GPT Image: a few cents of the user's OpenAI credit | No. Say so before the first call |
 | edgefab `fab_make` from `picture` or `tripo` | Makes the 3D model with Tripo: about 50 to 80 Tripo credits a model (EDGEfab 0.2.1) | No. Say the cost and get the user's yes first; `fab_tripo` gives the balance |
+| redcode `game_start`, `game_stop` | Start or close the game | Yes (checked in redcode-mcp 0.10.0, plugin 0.2.7) |
 | redcode `anim_generate` | An animation from words through Uthana, billed to the user's Uthana account by the second | No. Say the cost and get the user's yes first, as its description says |
 | redcode `script_write`, `script_run` | Write a sector script, and run one as the user (any Node code); `apply: true` writes the changes into a project's sector | No. Run only scripts the user knows or asked for; try without `apply` first |
 | The servers' project writes (redcode's edits and pack, edgemat's apply, edgefab's `fab_add`, edgequest's `quest_new`, `quest_edit`, `quest_make`, edgemap's `map_bake`) | Write into a WolvenKit project, never the game folder | No. They are the user's project files, as Claude Code's own edits are |
