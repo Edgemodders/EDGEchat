@@ -39,7 +39,7 @@ Last updated 2026-11-25.
 | [Evals: wolvenkit-projects](#evals-wolvenkit-projects) | `claude plugin eval` | P2 | 2026-10-23 | Δ +0.33 |
 | [Evals: edge-tools](#evals-edge-tools) | `claude plugin eval` | P3 | 2026-10-26 | Skill fires 9 of 9; Δ +1.00 |
 | [Evals: the whole suite](#evals-the-whole-suite) | `claude plugin eval` | P2, P3, P5 | 2026-11-25 | 0.2.0: 15 cases, all pass after one rubric caught up with the wiki; mean Δ +0.66 |
-| [Codex](#codex) | CLI, scratch Codex home; then by hand | Codex test (branch `codex-test`) | 2026-12-08 | The script part passes; the session part is not run |
+| [Codex](#codex) | CLI, scratch Codex home; then by hand | Codex test (branch `codex-test`) | 2026-12-08 | The script part passes; the session part is not run: the owner has no Codex (2026-12-30) |
 
 A scratch config has no Claude login, so the CLI tests check how the plugin installs and starts its servers, not what Claude does with it. The P1 test on 2026-10-21 was the first run of a skill in a session.
 
@@ -690,7 +690,7 @@ Codex reads EDGEchat's own `.claude-plugin/marketplace.json`, so no Codex market
 
 So in Codex every tool that changes the game or the game folder still asks first, but a player can tell Codex to stop asking for the rest of the session. Codex also asks before many reads. Fixing that is up to each server: mark its reads `readOnlyHint: true`, and its changes `destructiveHint` or `openWorldHint`. Asked of each on 2026-12-09, on the owner's answer: [REDcode#49](https://github.com/Edgemodders/REDcode/issues/49), [EDGEmat#24](https://github.com/Edgemodders/EDGEmat/issues/24), [EDGEfab#12](https://github.com/Edgemodders/EDGEfab/issues/12), [EDGEquest#10](https://github.com/Edgemodders/EDGEquest/issues/10), and [EDGEhack#5](https://github.com/Edgemodders/EDGEhack/issues/5) for its three tools that ask only in Claude Code.
 
-**The session part, by hand.** Not run. It needs Codex signed in (the owner's OpenAI or ChatGPT account), and steps 8 and 9 need the game. On the dashboard as the owner's item EC5 (2026-12-09).
+**The session part, by hand.** Not run. It needs Codex signed in (an OpenAI or ChatGPT account), and steps 8 and 9 need the game. It was the owner's item EC5 from 2026-12-09. **Not run, and taken off the owner's list on 2026-12-30: the owner has no Codex** (their words on REDcode's Current Tests page: "I Don't have Codex, we can skip"). This is not a pass. Whether to keep the Codex support untested on this branch or drop it is the owner's call.
 
 | Step | Do | Expected |
 |---|---|---|
